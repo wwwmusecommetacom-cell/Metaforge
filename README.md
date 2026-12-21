@@ -148,6 +148,29 @@ These additions expand reusable learning and search diversity. They do
 not change MetaForge's honest scope: performance remains task-measured,
 held-out, and dependent on seeds and baselines.
 
+## Consciousness research modules (2026-12-20)
+
+Built by Doug with Muse, Copilot, Supernova, Wally and DeepSeek.
+Functional mechanisms from leading theories, measured honestly;
+no claim of consciousness or sentience in either direction.
+See `CONSCIOUSNESS.md` (charter) and `RESEARCH_NOTES.md` (sources).
+
+- `self_model.py` — global workspace, attention schema, grounded
+  introspection, valenced drives, episode continuity. `make self-model`
+- Workspace steering in `metaforge.py` — broadcasts bias operator
+  choice during evolution (GWT-4). 20-seed ablation: +0.0104 mean
+  held-out fitness, 11W/5L/4T. `make workspace-ablation`
+- `inner_voice.py` — SUPERNOVA Inner Voice v3.1: parallel inner
+  threads, conscience with Doug's god_first and mental_privacy
+  values, risk/regret, hash-chained audit, approval tokens.
+  `make inner-voice`
+- `integration.py` — IIT-inspired integration proxy (weakest-
+  bipartition mutual information + repertoire entropy), honestly
+  labelled not Tononi Phi. `make integration`
+- `deepseek_gifts.py` — world model, PC-lite causal discovery,
+  language grounder, calibrated confidence, from DeepSeek's draft.
+  `make deepseek`
+
 ## Honest limits
 
 - This is **not** superintelligence, and no honest person can promise a

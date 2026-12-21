@@ -1,4 +1,4 @@
-.PHONY: workspace-ablation test demo report benchmark experiments curriculum dashboard brief memory self-model all
+.PHONY: workspace-ablation inner-voice integration deepseek test demo report benchmark experiments curriculum dashboard brief memory self-model all
 
 test:
 	python3 -m unittest discover -s tests -v
@@ -34,3 +34,12 @@ all: test report benchmark experiments curriculum dashboard brief
 
 workspace-ablation:
 	python3 workspace_ablation.py --seeds 20 --generations 40
+
+inner-voice:
+	python3 inner_voice.py
+
+integration:
+	python3 integration.py
+
+deepseek:
+	python3 deepseek_gifts.py
