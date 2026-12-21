@@ -94,7 +94,7 @@ MAX_FILE_BYTES = 1_000_000
 ACTION_COSTS = {"evolve": 10, "parallel-evolve": 10, "forge": 4,
                 "investigate": 3, "evidence": 3, "warn": 2,
                 "protect": 2, "learn": 2, "reflect": 1,
-                "rest": 0, "recall": 1}
+                "rest": 0, "recall": 1, "self-enhance": 3}
 # Her own daily rhythm. She rotates; state remembers where she was.
 try:
     from mission import MISSION_SCHEDULE as SCHEDULE
@@ -780,6 +780,16 @@ class MachineV2:
                                   "per recipient before anything "
                                   "leaves her home",
                           "mission_priority": action}
+            elif action == "self-enhance":
+                # She searches the world for better code and
+                # proposes; Doug approves. Never self-merges.
+                try:
+                    from self_enhance import SelfEnhance
+                    result = SelfEnhance().run_cycle(
+                        machine_status=self.status())
+                except Exception as e:
+                    result = {"action": action, "ok": False,
+                              "error": type(e).__name__}
             elif action == "learn":
                 result = self._learn()
             elif action == "recall":
