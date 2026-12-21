@@ -1,0 +1,31 @@
+{
+  "seeds": 20,
+  "generations": 40,
+  "unsteered": {
+    "mean": 0.9812,
+    "median": 0.9861
+  },
+  "fixed_steering": {
+    "mean": 0.9778,
+    "median": 0.9862
+  },
+  "schema_steering": {
+    "mean": 0.9778,
+    "median": 0.9862
+  },
+  "fixed_steering_vs_unsteered": {
+    "mean_diff": -0.0034,
+    "median_diff": 0.0,
+    "wins": 9,
+    "losses": 8,
+    "ties": 3
+  },
+  "schema_steering_vs_unsteered": {
+    "mean_diff": -0.0034,
+    "median_diff": 0.0,
+    "wins": 9,
+    "losses": 8,
+    "ties": 3
+  },
+  "honesty_note": "Schema arm currently guides via bandit priors; full per-generation bid control is the next iteration. Numbers are held-out, paired-seed, reported win/loss/median."
+}
