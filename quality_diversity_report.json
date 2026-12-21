@@ -1,0 +1,160 @@
+{
+  "seeds": 5,
+  "generations": 40,
+  "rows": [
+    {
+      "seed": 0,
+      "task": "quadratic_law",
+      "baseline_held_out": 0.8556,
+      "island_qd_held_out": 0.995,
+      "delta": 0.1394,
+      "cells": 17,
+      "evaluations_used": 69240
+    },
+    {
+      "seed": 0,
+      "task": "wave_plus_trend",
+      "baseline_held_out": 0.9921,
+      "island_qd_held_out": 0.9862,
+      "delta": -0.0059,
+      "cells": 34,
+      "evaluations_used": 132250
+    },
+    {
+      "seed": 0,
+      "task": "bell_curve",
+      "baseline_held_out": 0.9363,
+      "island_qd_held_out": 0.9887,
+      "delta": 0.0524,
+      "cells": 37,
+      "evaluations_used": 139290
+    },
+    {
+      "seed": 1,
+      "task": "quadratic_law",
+      "baseline_held_out": 0.9908,
+      "island_qd_held_out": 0.9911,
+      "delta": 0.0003,
+      "cells": 24,
+      "evaluations_used": 86420
+    },
+    {
+      "seed": 1,
+      "task": "wave_plus_trend",
+      "baseline_held_out": 0.9381,
+      "island_qd_held_out": 0.9921,
+      "delta": 0.054,
+      "cells": 40,
+      "evaluations_used": 126610
+    },
+    {
+      "seed": 1,
+      "task": "bell_curve",
+      "baseline_held_out": 0.9884,
+      "island_qd_held_out": 0.9886,
+      "delta": 0.0002,
+      "cells": 46,
+      "evaluations_used": 141210
+    },
+    {
+      "seed": 2,
+      "task": "quadratic_law",
+      "baseline_held_out": 0.9862,
+      "island_qd_held_out": 0.9922,
+      "delta": 0.006,
+      "cells": 18,
+      "evaluations_used": 83220
+    },
+    {
+      "seed": 2,
+      "task": "wave_plus_trend",
+      "baseline_held_out": 0.9414,
+      "island_qd_held_out": 0.9841,
+      "delta": 0.0427,
+      "cells": 32,
+      "evaluations_used": 127740
+    },
+    {
+      "seed": 2,
+      "task": "bell_curve",
+      "baseline_held_out": 0.922,
+      "island_qd_held_out": 0.9893,
+      "delta": 0.0673,
+      "cells": 56,
+      "evaluations_used": 152720
+    },
+    {
+      "seed": 3,
+      "task": "quadratic_law",
+      "baseline_held_out": 0.993,
+      "island_qd_held_out": 0.995,
+      "delta": 0.002,
+      "cells": 18,
+      "evaluations_used": 58730
+    },
+    {
+      "seed": 3,
+      "task": "wave_plus_trend",
+      "baseline_held_out": 0.9804,
+      "island_qd_held_out": 0.971,
+      "delta": -0.0094,
+      "cells": 26,
+      "evaluations_used": 113550
+    },
+    {
+      "seed": 3,
+      "task": "bell_curve",
+      "baseline_held_out": 0.9337,
+      "island_qd_held_out": 0.9874,
+      "delta": 0.0537,
+      "cells": 60,
+      "evaluations_used": 160070
+    },
+    {
+      "seed": 4,
+      "task": "quadratic_law",
+      "baseline_held_out": 0.9957,
+      "island_qd_held_out": 0.994,
+      "delta": -0.0017,
+      "cells": 13,
+      "evaluations_used": 32880
+    },
+    {
+      "seed": 4,
+      "task": "wave_plus_trend",
+      "baseline_held_out": 0.73,
+      "island_qd_held_out": 0.9827,
+      "delta": 0.2527,
+      "cells": 37,
+      "evaluations_used": 119290
+    },
+    {
+      "seed": 4,
+      "task": "bell_curve",
+      "baseline_held_out": 0.9915,
+      "island_qd_held_out": 0.9787,
+      "delta": -0.0128,
+      "cells": 46,
+      "evaluations_used": 148320
+    }
+  ],
+  "mean_baseline": 0.945,
+  "mean_island_qd": 0.9877,
+  "mean_delta": 0.0427,
+  "median_delta": 0.006,
+  "bootstrap_95_ci": {
+    "mean": 0.0427,
+    "median": 0.006,
+    "ci_low": 0.0119,
+    "ci_high": 0.0819,
+    "n": 15,
+    "confidence": 0.95
+  },
+  "sign_test": {
+    "wins": 9,
+    "losses": 4,
+    "ties": 2,
+    "p_value": 0.2668
+  },
+  "honesty_note": "Paired seeds, equal total population (4x20 vs 80) and generations. Island-QD additionally uses cascade evaluation (cheaper per candidate) and novelty rejection; evaluations_used counts train-point evaluations inside the cascade. Held-out fitness only; small sample unless seeds is large."
+}

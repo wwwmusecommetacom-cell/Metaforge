@@ -1,0 +1,22 @@
+[Unit]
+Description=MetaForge evolution daemon (Doug + Wally)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=metaforge
+WorkingDirectory=/opt/metaforge
+Environment=PORT=7860
+Environment=METAFORGE_STATE_DIR=/opt/metaforge/state
+ExecStart=/usr/bin/python3 /opt/metaforge/daemon.py
+Restart=always
+RestartSec=10
+# Hardening: the daemon needs no privileges and writes only its state.
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/metaforge/state
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

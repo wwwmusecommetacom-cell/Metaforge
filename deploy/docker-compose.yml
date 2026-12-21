@@ -1,0 +1,16 @@
+# Local / Oracle VM:  docker compose -f deploy/docker-compose.yml up -d
+services:
+  metaforge:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    ports:
+      - "7860:7860"
+    volumes:
+      - metaforge-state:/data/state   # checkpoints survive restarts
+    restart: unless-stopped
+    environment:
+      PORT: "7860"
+      METAFORGE_STATE_DIR: /data/state
+volumes:
+  metaforge-state:
