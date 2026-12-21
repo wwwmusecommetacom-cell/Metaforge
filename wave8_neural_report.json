@@ -1,0 +1,62 @@
+{
+  "kan_vs_mlp": {
+    "mean": 0.00625,
+    "ci95": [
+      0.00385,
+      0.00865
+    ],
+    "wins": 15,
+    "n": 15
+  },
+  "moe_vs_mlp": {
+    "mean": 0.00612,
+    "ci95": [
+      0.00371,
+      0.00852
+    ],
+    "wins": 15,
+    "n": 15
+  },
+  "reservoir_vs_persist": {
+    "mean": 0.01063,
+    "ci95": [
+      0.0095,
+      0.01176
+    ],
+    "wins": 15,
+    "n": 15
+  },
+  "liquid_vs_persist": {
+    "mean": -0.03502,
+    "ci95": [
+      -0.06085,
+      -0.0092
+    ],
+    "wins": 6,
+    "n": 15
+  },
+  "ode_vs_euler_const": {
+    "mean": 0.48948,
+    "ci95": [
+      0.48948,
+      0.48948
+    ],
+    "wins": 15,
+    "n": 15
+  },
+  "quant8_err": {
+    "mean": 4e-05,
+    "ci95": [
+      3e-05,
+      4e-05
+    ],
+    "wins": 15,
+    "n": 15
+  },
+  "caveats": "Synthetic paired seeds vs MLP/persistence baselines; mechanisms, no intelligence/consciousness claims.",
+  "sources": [
+    "KAN Liu et al 2024 pykan MIT; China S-KAN/DKAN adaptive",
+    "Taiwan NTU Bayesian MoE, Soochow MoE laggard supervision, AICoE MoE+linear attention",
+    "Korea KIISE liquid state machine DA-STDP"
+  ]
+}

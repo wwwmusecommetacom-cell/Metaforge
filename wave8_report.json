@@ -1,0 +1,48 @@
+{
+  "gp_mse_reduction_vs_const": {
+    "mean": 0.8998,
+    "ci95": [
+      0.8344,
+      0.9651
+    ],
+    "wins": 20,
+    "n": 20
+  },
+  "nn_mse_reduction": {
+    "mean": 0.4769,
+    "ci95": [
+      0.4738,
+      0.48
+    ],
+    "wins": 20,
+    "n": 20
+  },
+  "rl_imagination_gain": {
+    "mean": 0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "wins": 0,
+    "n": 20
+  },
+  "society_skill_gain": {
+    "mean": 0.0595,
+    "ci95": [
+      0.031,
+      0.088
+    ],
+    "wins": 16,
+    "n": 20
+  },
+  "active_inference_novel_choice": {
+    "mean": 1.0,
+    "ci95": [
+      1.0,
+      1.0
+    ],
+    "wins": 20,
+    "n": 20
+  },
+  "caveats": "Synthetic paired seeds; mechanisms not consciousness/intelligence claims; live LLM integration needs matched-compute measurement."
+}
