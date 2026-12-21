@@ -136,3 +136,9 @@ tool-forge:
 
 knowledge:
 	python3 knowledge_base.py
+
+machine-v2:
+	python3 machine_v2.py --cycles 9
+
+machine-benchmark:
+	python3 machine_v2.py --benchmark
