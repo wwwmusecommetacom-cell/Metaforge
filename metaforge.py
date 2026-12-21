@@ -28,6 +28,8 @@ import argparse, copy, json, math, random, statistics
 from pathlib import Path
 from dataclasses import dataclass, field
 
+from self_model import GlobalWorkspace, SelfModel, Signal
+
 # ---------------------------------------------------------------- programs
 # A program is a nested tuple: ("const", v) | ("var",) | (op, left, right)
 #                              | (op, child) for unary ops
@@ -388,13 +390,37 @@ def fitness(prog, data) -> float:
     return 1.0 / (1.0 + mse + 0.001 * size(prog))
 
 # --------------------------------------------------------------- evolution
+# Workspace steering (GWT-4): specialist modules bid for the global
+# workspace each generation; the broadcast winner biases operator
+# choice in the next generation. Awareness integrated into the search,
+# not sitting beside it. Ablated in workspace_ablation.py.
+STEERING_BIAS = {
+    "critic": "explore",        # stagnation -> big structural change
+    "diversity": "explore",     # collapsing diversity -> explore
+    "exploiter": "tune",        # progress -> refine what works
+    "simplifier": "simplify",   # bloat -> remove complexity
+    "recombiner": "recombine",  # rich archive -> mix building blocks
+}
+
 def evolve(task: Task, bandit: OperatorBandit, rng: random.Random,
-           generations: int = 60, population: int = 120) -> dict:
+           generations: int = 60, population: int = 120,
+           workspace_steering: bool = False) -> dict:
     pop = [random_tree(rng, rng.randint(2, 4)) for _ in range(population)]
     scored = sorted(((fitness(p, task.train), p) for p in pop), reverse=True, key=lambda t: t[0])
     best_fit, best = scored[0]
     reflection_log, stale, low_diversity_generations = [], 0, 0
     mutation_pressure = 1.0
+    workspace = GlobalWorkspace() if workspace_steering else None
+    self_model = SelfModel() if workspace_steering else None
+    steering_bias = None
+    steering_counts = {}
+    workspace_log = []
+    heard = {}
+    if workspace is not None:
+        for module in ("perception", "memory", "planner", "critic", "drives"):
+            workspace.register(
+                module,
+                lambda sig, m=module: heard.setdefault(m, []).append(sig.content))
     # MAP-Elites-lite archive: best program found at each size bucket.
     # Preserves diverse building blocks that pure elitism would discard;
     # mates are sometimes drawn from the archive (dynamic diversity).
@@ -419,7 +445,11 @@ def evolve(task: Task, bandit: OperatorBandit, rng: random.Random,
             contexts = ["expression", f"expression:{phase}",
                         f"{task.name}:{phase}"]
             strategy = bandit.choose_strategy(rng, contexts)
-            if strategy is None:
+            if steering_bias and rng.random() < 0.5:
+                op_name = steering_bias
+                strategy = (op_name,)
+                steering_counts[op_name] = steering_counts.get(op_name, 0) + 1
+            elif strategy is None:
                 op_name = bandit.choose(rng, contexts=contexts)
                 strategy = (op_name,)
                 if rng.random() < 0.15:
@@ -469,6 +499,27 @@ def evolve(task: Task, bandit: OperatorBandit, rng: random.Random,
             stale = 0
             low_diversity_generations = 0
 
+        if workspace is not None:
+            signals = [
+                Signal("critic", f"stagnation {stale} generations",
+                       min(1.0, stale / 6), -0.3),
+                Signal("diversity", f"population diversity {diversity:.0%}",
+                       max(0.0, 0.35 - diversity), -0.2),
+                Signal("exploiter", "recent progress, refine the best",
+                       0.55 if stale == 0 else 0.15, 0.5),
+                Signal("simplifier", f"best program size {size(best)}",
+                       min(1.0, size(best) / 40), 0.0),
+                Signal("recombiner", f"archive holds {len(archive)} niches",
+                       min(1.0, len(archive) / 25), 0.3),
+            ]
+            self_model.predict_attention(signals)
+            winner = workspace.compete(signals)
+            self_model.observe_attention(winner)
+            steering_bias = STEERING_BIAS[winner.source]
+            workspace_log.append(
+                {"generation": gen, "winner": winner.source,
+                 "content": winner.content, "bias": steering_bias})
+
     return {
         "task": task.name,
         "description": task.description,
@@ -478,6 +529,8 @@ def evolve(task: Task, bandit: OperatorBandit, rng: random.Random,
         "held_out_test_fitness": round(fitness(best, task.test), 4),
         "reflection_log": reflection_log,
         "archive_size": len(archive),
+        "workspace_log": workspace_log,
+        "steering_counts": steering_counts,
     }
 
 def main():

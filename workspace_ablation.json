@@ -1,0 +1,111 @@
+{
+  "rows": [
+    {
+      "seed": 0,
+      "steered": 0.9839,
+      "unsteered": 0.9914
+    },
+    {
+      "seed": 1,
+      "steered": 0.981,
+      "unsteered": 0.9726
+    },
+    {
+      "seed": 2,
+      "steered": 0.9819,
+      "unsteered": 0.9627
+    },
+    {
+      "seed": 3,
+      "steered": 0.9308,
+      "unsteered": 0.9884
+    },
+    {
+      "seed": 4,
+      "steered": 0.9754,
+      "unsteered": 0.9745
+    },
+    {
+      "seed": 5,
+      "steered": 0.9766,
+      "unsteered": 0.9794
+    },
+    {
+      "seed": 6,
+      "steered": 0.9583,
+      "unsteered": 0.9377
+    },
+    {
+      "seed": 7,
+      "steered": 0.9864,
+      "unsteered": 0.9774
+    },
+    {
+      "seed": 8,
+      "steered": 0.9875,
+      "unsteered": 0.9653
+    },
+    {
+      "seed": 9,
+      "steered": 0.9829,
+      "unsteered": 0.9928
+    },
+    {
+      "seed": 10,
+      "steered": 0.9839,
+      "unsteered": 0.9723
+    },
+    {
+      "seed": 11,
+      "steered": 0.9864,
+      "unsteered": 0.9152
+    },
+    {
+      "seed": 12,
+      "steered": 0.9863,
+      "unsteered": 0.9114
+    },
+    {
+      "seed": 13,
+      "steered": 0.9861,
+      "unsteered": 0.973
+    },
+    {
+      "seed": 14,
+      "steered": 0.9557,
+      "unsteered": 0.9674
+    },
+    {
+      "seed": 15,
+      "steered": 0.9872,
+      "unsteered": 0.9874
+    },
+    {
+      "seed": 16,
+      "steered": 0.9853,
+      "unsteered": 0.941
+    },
+    {
+      "seed": 17,
+      "steered": 0.9872,
+      "unsteered": 0.9879
+    },
+    {
+      "seed": 18,
+      "steered": 0.9897,
+      "unsteered": 0.9875
+    },
+    {
+      "seed": 19,
+      "steered": 0.9921,
+      "unsteered": 0.9921
+    }
+  ],
+  "mean_steered": 0.97923,
+  "mean_unsteered": 0.9688700000000001,
+  "median_difference": 0.005299999999999971,
+  "wins": 11,
+  "losses": 5,
+  "ties": 4,
+  "verdict": "workspace steering helped"
+}

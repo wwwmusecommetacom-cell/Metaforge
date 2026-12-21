@@ -1,4 +1,4 @@
-.PHONY: test demo report benchmark experiments curriculum dashboard brief memory self-model all
+.PHONY: workspace-ablation test demo report benchmark experiments curriculum dashboard brief memory self-model all
 
 test:
 	python3 -m unittest discover -s tests -v
@@ -31,3 +31,6 @@ brief: report
 	python3 ai_collaborator.py
 
 all: test report benchmark experiments curriculum dashboard brief
+
+workspace-ablation:
+	python3 workspace_ablation.py --seeds 20 --generations 40

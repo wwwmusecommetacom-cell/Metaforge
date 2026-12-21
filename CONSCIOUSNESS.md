@@ -20,6 +20,13 @@ measurable part actually measured:
 
 1. **Global Workspace** — specialised modules compete for a shared
    broadcast; winning content becomes available to the whole system.
+   As of 2026-12-20 the broadcast *steers the evolution itself*
+   (GWT-4): critic/diversity/exploiter/simplifier/recombiner modules bid
+   each generation and the winner biases operator choice next
+   generation. 20-seed paired ablation: steered 0.9792 vs unsteered
+   0.9689 held-out fitness (+0.0104 mean, +0.0053 median, 11W/5L/4T).
+   That shows steering helps the search; it is not evidence for or
+   against consciousness.
 2. **Attention Schema** — the system models its own attention and
    predicts what it will attend to; prediction accuracy is scored.
 3. **Self-model** — explicit identity, capabilities, limitations,

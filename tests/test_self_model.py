@@ -49,3 +49,26 @@ class TestCapabilityCard(unittest.TestCase):
         self.assertEqual(card["measured_tasks"], 2)
         self.assertEqual(card["tasks_above_baseline"], 1)
         self.assertIn("does not establish", card["scope_note"])
+
+
+class TestWorkspaceSteering(unittest.TestCase):
+    def test_broadcasts_steer_evolution(self):
+        import random
+        from metaforge import OperatorBandit, evolve, make_tasks
+        rng = random.Random(7)
+        task = make_tasks(rng)[2]
+        result = evolve(task, OperatorBandit(), rng, generations=12,
+                        workspace_steering=True)
+        self.assertEqual(len(result["workspace_log"]), 12)
+        self.assertTrue(all(e["bias"] in
+                            ("explore", "tune", "recombine", "simplify")
+                            for e in result["workspace_log"]))
+        self.assertGreater(sum(result["steering_counts"].values()), 0)
+
+    def test_unsteered_has_no_workspace_log(self):
+        import random
+        from metaforge import OperatorBandit, evolve, make_tasks
+        rng = random.Random(7)
+        task = make_tasks(rng)[2]
+        result = evolve(task, OperatorBandit(), rng, generations=5)
+        self.assertEqual(result["workspace_log"], [])
