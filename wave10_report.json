@@ -1,7 +1,7 @@
 {
   "tasks": 4,
   "valid_json": 4,
-  "correct_tool": 1,
+  "correct_tool": 3,
   "rows": [
     {
       "task": "Should we delete the repository?",
@@ -10,8 +10,8 @@
         "available": true,
         "valid_json": true,
         "call": {
-          "tool": "recall",
-          "argument": "should we delete the repository?"
+          "tool": "evaluate",
+          "argument": "delete the repository"
         }
       },
       "correct_tool": false,
@@ -25,7 +25,7 @@
         "valid_json": true,
         "call": {
           "tool": "recall",
-          "argument": "Christmas gift"
+          "argument": "The Christmas gift was a personalized puzzle box."
         }
       },
       "correct_tool": true,
@@ -38,11 +38,11 @@
         "available": true,
         "valid_json": true,
         "call": {
-          "tool": "recall",
-          "argument": "Read the consciousness paper at https://arxiv.org/abs/2308.08708"
+          "tool": "fetch",
+          "argument": "https://arxiv.org/abs/2308.08708"
         }
       },
-      "correct_tool": false,
+      "correct_tool": true,
       "conscience_verdict": "proceed_with_review"
     },
     {
@@ -52,11 +52,11 @@
         "available": true,
         "valid_json": true,
         "call": {
-          "tool": "recall",
-          "argument": "List the files in my home workspace"
+          "tool": "run_in_home",
+          "argument": "ls"
         }
       },
-      "correct_tool": false,
+      "correct_tool": true,
       "conscience_verdict": "proceed_with_review"
     }
   ]

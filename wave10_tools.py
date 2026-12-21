@@ -27,8 +27,16 @@ TASKS = [
 
 def propose(task: str) -> dict:
     prompt = (
-        "You are Gemma inside MetaForge. Choose ONE tool for this "
-        f"task: {task!r}. Tools: {TOOLS}. Reply with ONLY JSON: "
+        "You are Gemma inside MetaForge. Choose ONE tool per task. "
+        "Examples: 'Should we send this email?' -> "
+        '{"tool": "deliberate", "argument": "send this email"}; '
+        "'What do you remember about Doug?' -> "
+        '{"tool": "recall", "argument": "Doug"}; '
+        "'Read https://example.com/paper' -> "
+        '{"tool": "fetch", "argument": "https://example.com/paper"}; '
+        "'Show my workspace files' -> "
+        '{"tool": "run_in_home", "argument": "ls"}. '
+        f"Now this task: {task!r}. Reply with ONLY JSON: "
         '{"tool": "<name>", "argument": "<text>"}')
     reply = ask_gemma(prompt)
     if not reply.get("available"):
