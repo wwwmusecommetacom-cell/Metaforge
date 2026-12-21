@@ -1,0 +1,42 @@
+{
+  "fitness_vs_evaluate_all": {
+    "mean": -0.07604,
+    "ci95": [
+      -0.15504,
+      0.00297
+    ],
+    "wins": 0,
+    "n": 30
+  },
+  "regret_vs_evaluate_all": {
+    "mean": 0.07604,
+    "ci95": [
+      -0.00297,
+      0.15504
+    ],
+    "wins": 6,
+    "n": 30
+  },
+  "surrogate_vs_random_same_budget": {
+    "mean": 0.45798,
+    "ci95": [
+      0.2772,
+      0.63877
+    ],
+    "wins": 24,
+    "n": 30
+  },
+  "evals": {
+    "evaluate_all": 400,
+    "surrogate_total": 85,
+    "saved": 315,
+    "saved_frac": 0.7875
+  },
+  "config": {
+    "seeds": 30,
+    "pool_size": 400,
+    "history": 60,
+    "budget": 25
+  },
+  "caveats": "Synthetic fitness with interactions + label noise, paired seeds; surrogate prescreening trades a small regret vs evaluate-all for large eval savings. Live-domain re-measure needed; no intelligence/consciousness claims."
+}

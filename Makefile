@@ -88,3 +88,6 @@ gemma:
 
 wave6:
 	python3 wave6_power.py
+
+wave9:
+	python3 wave9_neural_live.py
