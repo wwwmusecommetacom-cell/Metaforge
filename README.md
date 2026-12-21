@@ -201,11 +201,26 @@ See `CONSCIOUSNESS.md` (charter) and `RESEARCH_NOTES.md` (sources).
   weights-license noted, MetaForge voice) + Azure ML job config.
   `make models`
 - `metaforge_machine.py` — her own Linux home: allowlist commands,
-  conscience gate, audit log, danger simulated never executed.
+  shell-free argv execution, workspace-confined file paths, conscience
+  gate, audit log, danger simulated never executed. This is not a full
+  OS sandbox; untrusted code still requires a container or VM.
   `make machine`
 - `deepseek_gifts.py` — world model, PC-lite causal discovery,
   language grounder, calibrated confidence, from DeepSeek's draft.
   `make deepseek`
+
+## Agentic code review
+
+We reviewed the Apache-2.0
+[Hugging Face smolagents](https://github.com/huggingface/smolagents)
+examples, including its sandboxed-execution example (inspected at
+revision `50b4bec`). The useful operational lesson is to separate the
+agent/tool interface from the executor and put untrusted code in a real
+container or remote sandbox. MetaForge's local machine therefore accepts
+one allowlisted argv action at a time, rejects shell composition and
+general-purpose interpreters, confines file arguments to its workspace,
+and bounds execution time. This is defense-in-depth, not an OS sandbox;
+we took no third-party code from the cookbook.
 
 ## Honest limits
 
