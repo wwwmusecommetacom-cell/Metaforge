@@ -200,6 +200,9 @@ See `CONSCIOUSNESS.md` (charter) and `RESEARCH_NOTES.md` (sources).
 - `model_registry.py` — local model registry (Llama, Gemma with
   weights-license noted, MetaForge voice) + Azure ML job config.
   `make models`
+- `metaforge_machine.py` — her own Linux home: allowlist commands,
+  conscience gate, audit log, danger simulated never executed.
+  `make machine`
 - `deepseek_gifts.py` — world model, PC-lite causal discovery,
   language grounder, calibrated confidence, from DeepSeek's draft.
   `make deepseek`

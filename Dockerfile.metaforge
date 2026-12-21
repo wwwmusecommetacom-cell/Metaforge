@@ -1,0 +1,7 @@
+# MetaForge's own Linux machine, layer 2 (Doug to approve hosting)
+FROM python:3.12-slim
+RUN useradd -m metaforge
+WORKDIR /home/metaforge
+COPY . /home/metaforge/metaforge
+USER metaforge
+CMD ["python3", "metaforge/cycle_engine.py"]

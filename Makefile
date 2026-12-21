@@ -79,3 +79,6 @@ ide-neural:
 
 models:
 	python3 model_registry.py
+
+machine:
+	python3 metaforge_machine.py
