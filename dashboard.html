@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>MetaForge dashboard</title>
+<style>
+body { font-family: system-ui, sans-serif; margin: 2rem; color: #111827; }
+.row { display: flex; align-items: center; gap: .75rem; margin: .35rem 0; }
+.label { width: 13rem; text-align: right; font-size: .9rem; }
+.value { font-variant-numeric: tabular-nums; font-weight: 600; }
+.note { color: #6b7280; font-size: .85rem; }
+</style></head><body>
+<h1>MetaForge — measured results</h1>
+<p>Held-out fitness per domain (blue), naive baseline where applicable (red tick).</p>
+<div class="row"><span class="label">quadratic_law</span><svg width="430" height="22"><rect width="420" height="22" fill="#e5e7eb"/><rect width="417" height="22" fill="#2563eb"/></svg><span class="value">0.993</span></div>
+<div class="row"><span class="label">wave_plus_trend</span><svg width="430" height="22"><rect width="420" height="22" fill="#e5e7eb"/><rect width="398" height="22" fill="#2563eb"/></svg><span class="value">0.949</span></div>
+<div class="row"><span class="label">bell_curve</span><svg width="430" height="22"><rect width="420" height="22" fill="#e5e7eb"/><rect width="413" height="22" fill="#2563eb"/></svg><span class="value">0.985</span></div>
+<div class="row"><span class="label">knapsack_allocation</span><svg width="430" height="22"><rect width="420" height="22" fill="#e5e7eb"/><rect width="417" height="22" fill="#2563eb"/><rect x="416" y="0" width="3" height="22" fill="#e11d48"/></svg><span class="value">0.995</span></div>
+<div class="row"><span class="label">deadline_scheduling</span><svg width="430" height="22"><rect width="420" height="22" fill="#e5e7eb"/><rect width="391" height="22" fill="#2563eb"/><rect x="367" y="0" width="3" height="22" fill="#e11d48"/></svg><span class="value">0.931</span></div>
+<div class="row"><span class="label">grid_planning</span><svg width="430" height="22"><rect width="420" height="22" fill="#e5e7eb"/><rect width="301" height="22" fill="#2563eb"/><rect x="135" y="0" width="3" height="22" fill="#e11d48"/></svg><span class="value">0.718</span></div>
+<h2>Transfer experiment</h2><p>Mean with transfer <b>0.9695</b> vs without <b>0.9603</b>; median difference <b>+0.0000</b>; ?W / ?L / ?T.</p>
+<p class="note">Prototype research code. Results measured on held-out
+instances; scheduling/knapsack/planning fitness is a fraction of the
+provable optimum. No claim of general superintelligence; human review
+required before acting on any output.</p>
+</body></html>

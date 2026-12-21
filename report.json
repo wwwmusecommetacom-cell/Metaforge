@@ -5,89 +5,94 @@
     {
       "task": "quadratic_law",
       "description": "discover a polynomial law from samples",
-      "discovered_program": "((x - ((x - -0.5) * (-2 / x))) * x)",
-      "program_size": 11,
-      "train_fitness": 0.9891,
-      "held_out_test_fitness": 0.9891,
+      "discovered_program": "((x - -0.928) * (x + 1.07))",
+      "program_size": 7,
+      "train_fitness": 0.993,
+      "held_out_test_fitness": 0.993,
       "reflection_log": [
-        "gen 15: no improvement for 8 generations (diversity 82%); raising mutation pressure and favouring operators the meta-learner rates highest",
-        "gen 16: progress resumed; mutation pressure back to normal",
-        "gen 41: no improvement for 8 generations (diversity 78%); raising mutation pressure and favouring operators the meta-learner rates highest",
-        "gen 46: progress resumed; mutation pressure back to normal",
-        "gen 54: no improvement for 8 generations (diversity 75%); raising mutation pressure and favouring operators the meta-learner rates highest"
-      ]
+        "gen 40: no improvement for 8 generations (diversity 55%); raising mutation pressure and favouring operators the meta-learner rates highest",
+        "gen 56: progress resumed; mutation pressure back to normal"
+      ],
+      "archive_size": 6
     },
     {
       "task": "wave_plus_trend",
       "description": "discover a periodic signal with a trend",
-      "discovered_program": "(0.536 * ((cos(0.39) * (x + sin(x))) + sin(x)))",
-      "program_size": 12,
-      "train_fitness": 0.9878,
-      "held_out_test_fitness": 0.9877,
-      "reflection_log": []
+      "discovered_program": "((1.06 * x) * cos((x * -0.326)))",
+      "program_size": 8,
+      "train_fitness": 0.9476,
+      "held_out_test_fitness": 0.9489,
+      "reflection_log": [
+        "gen 34: no improvement for 8 generations (diversity 92%); raising mutation pressure and favouring operators the meta-learner rates highest",
+        "gen 43: progress resumed; mutation pressure back to normal",
+        "gen 55: no improvement for 8 generations (diversity 72%); raising mutation pressure and favouring operators the meta-learner rates highest",
+        "gen 59: progress resumed; mutation pressure back to normal"
+      ],
+      "archive_size": 7
     },
     {
       "task": "bell_curve",
       "description": "discover a peaked response curve",
-      "discovered_program": "cos((x / -1.74))",
-      "program_size": 4,
-      "train_fitness": 0.9578,
-      "held_out_test_fitness": 0.9306,
+      "discovered_program": "(cos((cos((0.421 * x)) * x)) * cos((-0.507 * x)))",
+      "program_size": 12,
+      "train_fitness": 0.9854,
+      "held_out_test_fitness": 0.9848,
       "reflection_log": [
-        "gen 14: no improvement for 8 generations (diversity 2%); raising mutation pressure and favouring operators the meta-learner rates highest",
-        "gen 20: progress resumed; mutation pressure back to normal",
-        "gen 28: no improvement for 8 generations (diversity 5%); raising mutation pressure and favouring operators the meta-learner rates highest",
-        "gen 56: progress resumed; mutation pressure back to normal"
-      ]
+        "gen 12: no improvement for 8 generations (diversity 12%); raising mutation pressure and favouring operators the meta-learner rates highest",
+        "gen 24: progress resumed; mutation pressure back to normal",
+        "gen 32: no improvement for 8 generations (diversity 35%); raising mutation pressure and favouring operators the meta-learner rates highest",
+        "gen 34: progress resumed; mutation pressure back to normal"
+      ],
+      "archive_size": 4
     },
     {
       "task": "knapsack_allocation",
       "description": "allocate a limited budget across items for maximum value (optimisation)",
-      "discovered_program": "score = +1.84*value_density -0.70*lightness -0.39*value_per_weight_sq",
+      "discovered_program": "score = +1.98*value_density +0.63*value +1.10*lightness -0.52*value_per_weight_sq",
       "weights": [
-        1.836,
-        0.0,
-        -0.699,
-        -0.391
+        1.982,
+        0.632,
+        1.101,
+        -0.522
       ],
-      "train_fitness": 0.9985,
-      "held_out_test_fitness": 0.9943,
-      "naive_baseline_test_fitness": 0.9947,
+      "train_fitness": 0.998,
+      "held_out_test_fitness": 0.9949,
+      "naive_baseline_test_fitness": 0.9924,
       "reflection_log": [
-        "gen 14: stagnant for 8 generations; raising exploration pressure"
+        "gen 8: stagnant for 8 generations; raising exploration pressure"
       ]
     },
     {
       "task": "deadline_scheduling",
       "description": "choose which jobs to run before their deadlines for maximum profit (operations)",
-      "discovered_program": "score = +0.35*profit +1.31*earliness +0.36*brevity +0.84*urgent_profit",
+      "discovered_program": "score = +0.44*profit_rate -0.48*profit +0.91*earliness -0.38*brevity +1.64*urgent_profit",
       "weights": [
-        0.0,
-        0.353,
-        1.307,
-        0.359,
-        0.837
+        0.441,
+        -0.484,
+        0.906,
+        -0.382,
+        1.636
       ],
-      "train_fitness": 0.9793,
-      "held_out_test_fitness": 0.9377,
-      "naive_baseline_test_fitness": 0.8471,
+      "train_fitness": 0.9606,
+      "held_out_test_fitness": 0.9314,
+      "naive_baseline_test_fitness": 0.8752,
       "reflection_log": [
-        "gen 29: stagnant for 8 generations; raising exploration pressure"
+        "gen 28: stagnant for 8 generations; raising exploration pressure"
       ]
     },
     {
       "task": "grid_planning",
       "description": "navigate to a goal around obstacles, efficiently (planning)",
-      "discovered_program": "score = +1.17*goal_closeness +1.46*novelty -0.30*openness +0.24*avoid_revisits",
+      "discovered_program": "score = +0.35*goal_closeness -0.09*novelty +1.03*avoid_revisits",
       "weights": [
-        1.172,
-        1.464,
-        -0.302,
-        0.241
+        0.352,
+        -0.087,
+        0.044,
+        1.026
       ],
-      "train_fitness": 0.9445,
-      "held_out_test_fitness": 0.9352,
-      "naive_baseline_test_fitness": 0.4406,
+      "train_fitness": 0.9771,
+      "held_out_test_fitness": 0.7181,
+      "naive_baseline_test_fitness": 0.3219,
       "reflection_log": [
         "gen 7: stagnant for 8 generations; raising exploration pressure"
       ]
@@ -95,20 +100,20 @@
   ],
   "meta_learner": {
     "explore": {
-      "pulls": 1827,
-      "mean_reward": -0.0821
+      "pulls": 3567,
+      "mean_reward": -0.0757
     },
     "tune": {
-      "pulls": 8152,
-      "mean_reward": -0.047
+      "pulls": 9593,
+      "mean_reward": -0.046
     },
     "recombine": {
-      "pulls": 3155,
-      "mean_reward": -0.0544
+      "pulls": 11169,
+      "mean_reward": -0.0368
     },
     "simplify": {
-      "pulls": 22866,
-      "mean_reward": -0.0256
+      "pulls": 11671,
+      "mean_reward": -0.0419
     }
   }
 }

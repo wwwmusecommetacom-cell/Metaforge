@@ -28,7 +28,7 @@ better — across many different problem domains?
 4. **Proves it on held-out data.** Every discovered program is scored on
    test data it never saw during evolution.
 
-## Domains (v0.2, measured 2026-12-20, seed 7)
+## Domains (measured 2026-12-20, seed 7)
 
 One generating engine, one shared meta-learner, six domains. Fitness is
 measured on held-out instances; for the last three it is a fraction of
@@ -36,17 +36,18 @@ the **provable optimum** (dynamic programming / breadth-first search).
 
 | Task | Held-out fitness | Naive baseline |
 |---|---|---|
-| Polynomial law discovery | 0.989 | — |
-| Periodic signal + trend | 0.988 | — |
-| Peaked response curve | 0.931 | — |
-| Knapsack allocation (optimisation) | **0.994 of optimum** | 0.995 |
-| Deadline scheduling (operations) | **0.938 of optimum** | 0.847 |
-| Grid planning (navigation) | **0.935** | 0.441 |
+| Polynomial law discovery | 0.993 | — |
+| Periodic signal + trend | 0.949 | — |
+| Peaked response curve | 0.985 | — |
+| Knapsack allocation (optimisation) | **0.995 of optimum** | 0.992 |
+| Deadline scheduling (operations) | **0.931 of optimum** | 0.875 |
+| Grid planning (navigation) | **0.718** | 0.322 |
 
-Honest notes: on knapsack, MetaForge essentially rediscovered the
-classic value-density heuristic and matched it — a good validation, not
-a breakthrough. On scheduling it beat the naive heuristic by ~9 points
-of optimum, and on planning it more than doubled it.
+Honest notes: run-to-run variance is real — grid planning scored 0.935
+in the v0.2 seed-7 run and 0.718 in v0.3's, while bell curve jumped
+0.931 -> 0.985. Across 5 seeds grid planning averages 0.88. Single-seed
+numbers are snapshots, not verdicts; that is why the benchmark and
+ablation managers exist.
 
 **Transfer experiment** (`benchmark.py`, 5 seeds): a meta-learner that
 first learned how to generate on knapsack + scheduling, then tackled
@@ -67,12 +68,45 @@ claim this project exists to test at larger scale.
 ## Run it
 
 ```bash
-make test        # 8 unit tests
+make test        # 13 unit tests
 make report      # all six domains -> REPORT.md
 make benchmark   # transfer experiment -> BENCHMARK.md
+make experiments # ablation: what actually helps?
+make curriculum  # dynamic difficulty co-adaptation
+make dashboard   # dashboard.html from latest results
+make brief       # COPILOT_BRIEF.md for the next AI collaborator
 ```
 
 No dependencies beyond the Python 3 standard library.
+
+## v0.3: everything dynamic, everything meta (2026-12-20)
+
+- **Context-conditioned hierarchical meta-learner.** Strategy knowledge
+  is tracked globally, per genome type, per search phase, and per task,
+  blended by evidence (hierarchical shrinkage) — driven by a 20-seed
+  transfer check that showed global averages were too coarse
+  (+0.0058 mean but 8W/11L/1T, median ~0).
+- **Meta-meta adaptation.** The exploration rate itself adapts: exploit
+  when rewards improve, explore when stuck.
+- **MAP-Elites-lite archive.** Diverse elite programs preserved by size
+  bucket and used as mates, fighting premature convergence.
+- **Dynamic curriculum** (`curriculum.py`). The system generates its own
+  tasks and adapts difficulty to solver ability, targeting ~75% of
+  optimum — problem-maker and problem-solver co-adapting. First run:
+  difficulty climbed 0.30 -> 0.43 over 8 rounds while held-out fitness
+  stayed in the learning zone.
+- **Ablation manager** (`experiments.py`). Design decisions by evidence:
+  at 10 seeds, contextual vs global-only meta-learner transfer was
+  +0.0056 (median +0.0059, 5W/4L/1T) vs +0.0084 (median +0.0136,
+  5W/3L/2T) — **context conditioning has not yet proven itself** at this
+  scale, and we say so. Absolute with-transfer fitness was marginally
+  higher contextual (0.961 vs 0.960). More seeds and variance reduction
+  are the next step, not bigger claims.
+- **AI-collaboration automation.** `.github/muse-instructions.md`
+  onboards Copilot and other LLMs; `ai_collaborator.py` auto-generates
+  `COPILOT_BRIEF.md` from the latest results, weakest domains first.
+- **Dashboard** (`dashboard.py`): self-contained HTML/SVG results page,
+  regenerated from data.
 
 ## Honest limits
 

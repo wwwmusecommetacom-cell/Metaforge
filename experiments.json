@@ -1,0 +1,128 @@
+{
+  "contextual_meta_learner": {
+    "summary": {
+      "mean_with": 0.961,
+      "mean_without": 0.9555,
+      "mean_difference": 0.0056,
+      "median_difference": 0.0059,
+      "wins": 5,
+      "losses": 4,
+      "ties": 1
+    },
+    "rows": [
+      {
+        "seed": 0,
+        "with_transfer": 0.9226,
+        "without_transfer": 0.9869
+      },
+      {
+        "seed": 1,
+        "with_transfer": 0.988,
+        "without_transfer": 0.9628
+      },
+      {
+        "seed": 2,
+        "with_transfer": 0.9893,
+        "without_transfer": 0.9523
+      },
+      {
+        "seed": 3,
+        "with_transfer": 0.9467,
+        "without_transfer": 0.9477
+      },
+      {
+        "seed": 4,
+        "with_transfer": 0.9884,
+        "without_transfer": 0.9551
+      },
+      {
+        "seed": 5,
+        "with_transfer": 0.9868,
+        "without_transfer": 0.8888
+      },
+      {
+        "seed": 6,
+        "with_transfer": 0.97,
+        "without_transfer": 0.9913
+      },
+      {
+        "seed": 7,
+        "with_transfer": 0.922,
+        "without_transfer": 0.985
+      },
+      {
+        "seed": 8,
+        "with_transfer": 0.9415,
+        "without_transfer": 0.9298
+      },
+      {
+        "seed": 9,
+        "with_transfer": 0.955,
+        "without_transfer": 0.955
+      }
+    ]
+  },
+  "global_only_v0.2_style": {
+    "summary": {
+      "mean_with": 0.96,
+      "mean_without": 0.9516,
+      "mean_difference": 0.0084,
+      "median_difference": 0.0136,
+      "wins": 5,
+      "losses": 3,
+      "ties": 2
+    },
+    "rows": [
+      {
+        "seed": 0,
+        "with_transfer": 0.9537,
+        "without_transfer": 0.9192
+      },
+      {
+        "seed": 1,
+        "with_transfer": 0.9862,
+        "without_transfer": 0.9591
+      },
+      {
+        "seed": 2,
+        "with_transfer": 0.9884,
+        "without_transfer": 0.9599
+      },
+      {
+        "seed": 3,
+        "with_transfer": 0.9861,
+        "without_transfer": 0.9497
+      },
+      {
+        "seed": 4,
+        "with_transfer": 0.9248,
+        "without_transfer": 0.947
+      },
+      {
+        "seed": 5,
+        "with_transfer": 0.9906,
+        "without_transfer": 0.8888
+      },
+      {
+        "seed": 6,
+        "with_transfer": 0.9071,
+        "without_transfer": 0.9644
+      },
+      {
+        "seed": 7,
+        "with_transfer": 0.985,
+        "without_transfer": 0.985
+      },
+      {
+        "seed": 8,
+        "with_transfer": 0.9231,
+        "without_transfer": 0.9875
+      },
+      {
+        "seed": 9,
+        "with_transfer": 0.9548,
+        "without_transfer": 0.955
+      }
+    ]
+  }
+}

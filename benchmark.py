@@ -18,10 +18,11 @@ from domains import evolve_weights, make_knapsack, make_scheduling
 from metaforge import OperatorBandit, evolve, make_tasks
 
 
-def transfer_experiment(seed: int, generations: int) -> dict:
+def transfer_experiment(seed: int, generations: int,
+                        contextual: bool = True) -> dict:
     # Experienced meta-learner: learns on knapsack + scheduling first.
     rng = random.Random(seed)
-    experienced = OperatorBandit()
+    experienced = OperatorBandit(contextual=contextual)
     evolve_weights(make_knapsack(rng), experienced, rng, generations=generations)
     evolve_weights(make_scheduling(rng), experienced, rng, generations=generations)
     bell = make_tasks(random.Random(seed + 10_000))[2]
@@ -30,7 +31,7 @@ def transfer_experiment(seed: int, generations: int) -> dict:
 
     # Fresh meta-learner: same target task, no prior experience.
     bell_fresh = make_tasks(random.Random(seed + 10_000))[2]
-    without_transfer = evolve(bell_fresh, OperatorBandit(),
+    without_transfer = evolve(bell_fresh, OperatorBandit(contextual=contextual),
                               random.Random(seed + 20_000),
                               generations=generations)
     return {"seed": seed,
@@ -47,6 +48,11 @@ def main():
 
     rows = [transfer_experiment(seed, args.generations)
             for seed in range(args.seeds)]
+    diffs = [r["with_transfer"] - r["without_transfer"] for r in rows]
+    wins = sum(1 for d in diffs if d > 0.001)
+    losses = sum(1 for d in diffs if d < -0.001)
+    ties = len(diffs) - wins - losses
+    median_diff = statistics.median(diffs)
     mean_with = statistics.fmean(r["with_transfer"] for r in rows)
     mean_without = statistics.fmean(r["without_transfer"] for r in rows)
     diff = mean_with - mean_without
@@ -69,6 +75,8 @@ def main():
               f"Mean with transfer: **{mean_with:.4f}**  ",
               f"Mean without transfer: **{mean_without:.4f}**  ",
               f"Difference: **{diff:+.4f}** — {verdict}.",
+              f"Median difference: **{median_diff:+.4f}**; "
+              f"per-seed **{wins}W / {losses}L / {ties}T**.",
               "",
               "Reported as measured. A negative or null result is information, "
               "not failure: it tells us where the meta-learner needs to improve.",
@@ -77,7 +85,9 @@ def main():
         f.write("\n".join(lines))
     with open("benchmark.json", "w") as f:
         json.dump({"rows": rows, "mean_with_transfer": mean_with,
-                   "mean_without_transfer": mean_without, "verdict": verdict},
+                   "mean_without_transfer": mean_without, "verdict": verdict,
+                   "median_difference": median_diff,
+                   "wins": wins, "losses": losses, "ties": ties},
                   f, indent=2)
     print("\n".join(lines[-6:]))
     print(f"wrote {args.output} and benchmark.json")

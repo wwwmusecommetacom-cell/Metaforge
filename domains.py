@@ -22,7 +22,7 @@ import copy, math, random, statistics
 from collections import deque
 from dataclasses import dataclass
 
-from metaforge import OperatorBandit
+from metaforge import OperatorBandit, search_phase
 
 # ------------------------------------------------------------ weight genomes
 def _explore(rng, genome, _mate=None):
@@ -79,11 +79,14 @@ def evolve_weights(task: WeightTask, bandit: OperatorBandit, rng: random.Random,
         while len(children) < population:
             parent_fit, parent = rng.choice(scored[:35])
             mate = rng.choice(scored[:35])[1]
-            op_name = bandit.choose(rng)
+            phase = search_phase(gen, generations)
+            contexts = ["weights", f"weights:{phase}",
+                        f"{task.name}:{phase}"]
+            op_name = bandit.choose(rng, contexts=contexts)
             child = WEIGHT_OPERATORS[op_name](rng, copy.deepcopy(parent), mate)
             if pressure > 1.0 and rng.random() < 0.4:
                 child = _explore(rng, child)
-            bandit.update(op_name, task.evaluate(child, "train") - parent_fit)
+            bandit.update(op_name, task.evaluate(child, "train") - parent_fit, contexts=contexts)
             children.append(child)
         scored = sorted(((task.evaluate(g, "train"), g) for g in children),
                         reverse=True, key=lambda t: t[0])

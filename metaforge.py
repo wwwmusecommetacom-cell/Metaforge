@@ -124,29 +124,94 @@ OPERATORS = {
 # ------------------------------------------------- meta-learner (bandit)
 @dataclass
 class OperatorBandit:
-    """Learns which generation operators pay off. This is the
-    'learning about learning' layer: knowledge persists across tasks."""
+    """Context-conditioned hierarchical meta-learner.
+
+    v0.3 upgrade, driven by the 20-seed transfer check: global strategy
+    averages were too coarse (mean +0.0058 but 8W/11L/1T, median ~0).
+    Now knowledge is tracked at several levels of context at once --
+    e.g. ["weights", "weights:early", "knapsack_allocation:early"] --
+    and choice blends every level, weighted by how much evidence each
+    level has (hierarchical shrinkage). Lessons that are universal
+    transfer everywhere; lessons that are local stay local instead of
+    being averaged away.
+
+    Meta-meta layer: the exploration rate (epsilon) itself adapts.
+    When recent rewards are improving, exploit more; when the search
+    stagnates, explore more. The system tunes how it tunes itself.
+    """
     pulls: dict = field(default_factory=lambda: {k: 0 for k in OPERATORS})
     reward: dict = field(default_factory=lambda: {k: 0.0 for k in OPERATORS})
+    contexts: dict = field(default_factory=dict)   # ctx -> {op: [pulls, reward]}
+    contextual: bool = True                        # False = v0.2 ablation mode
+    epsilon: float = 0.15
+    _reward_ema: float = 0.0
+    _updates: int = 0
 
-    def choose(self, rng: random.Random, epsilon: float = 0.15) -> str:
-        if rng.random() < epsilon or any(v == 0 for v in self.pulls.values()):
+    def _ctx_stats(self, ctx):
+        return self.contexts.setdefault(
+            ctx, {k: [0, 0.0] for k in OPERATORS})
+
+    def choose(self, rng: random.Random, epsilon: float = None,
+               contexts: list = None) -> str:
+        eps = self.epsilon if epsilon is None else epsilon
+        if rng.random() < eps or any(v == 0 for v in self.pulls.values()):
             return rng.choice(list(OPERATORS))
         total = sum(self.pulls.values())
-        def ucb(k):
-            mean = self.reward[k] / max(1, self.pulls[k])
+        levels = [(self.pulls, self.reward, 1.0)]
+        if self.contextual and contexts:
+            for i, ctx in enumerate(contexts):
+                stats = self.contexts.get(ctx)
+                if stats:
+                    # Deeper (more specific) contexts weigh more.
+                    levels.append(({k: v[0] for k, v in stats.items()},
+                                   {k: v[1] for k, v in stats.items()},
+                                   1.5 ** (i + 1)))
+        def score(k):
+            weighted, weights = 0.0, 0.0
+            for pulls, reward, level_weight in levels:
+                n = pulls[k]
+                if n == 0:
+                    continue
+                # Shrinkage: trust a level in proportion to its evidence.
+                trust = level_weight * n / (n + 25)
+                weighted += trust * (reward[k] / n)
+                weights += trust
+            mean = weighted / weights if weights else 0.0
             return mean + 0.7 * math.sqrt(math.log(total + 1) / self.pulls[k])
-        return max(OPERATORS, key=ucb)
+        return max(OPERATORS, key=score)
 
-    def update(self, op: str, improvement: float):
+    def update(self, op: str, improvement: float, contexts: list = None):
+        clipped = max(-0.1, min(1.0, improvement * 5))
         self.pulls[op] += 1
-        # Reward improvement, mildly penalise harm; clip outliers.
-        self.reward[op] += max(-0.1, min(1.0, improvement * 5))
+        self.reward[op] += clipped
+        if self.contextual and contexts:
+            for ctx in contexts:
+                stats = self._ctx_stats(ctx)[op]
+                stats[0] += 1
+                stats[1] += clipped
+        # Meta-meta adaptation of exploration rate.
+        self._updates += 1
+        self._reward_ema = 0.98 * self._reward_ema + 0.02 * clipped
+        if self._updates % 200 == 0:
+            if self._reward_ema > 0.005:
+                self.epsilon = max(0.05, self.epsilon * 0.9)   # exploit success
+            elif self._reward_ema < -0.02:
+                self.epsilon = min(0.35, self.epsilon * 1.15)  # explore when stuck
 
     def summary(self):
         return {k: {"pulls": self.pulls[k],
                     "mean_reward": round(self.reward[k] / max(1, self.pulls[k]), 4)}
                 for k in OPERATORS}
+
+    def context_summary(self):
+        return {ctx: {k: {"pulls": v[0],
+                          "mean_reward": round(v[1] / max(1, v[0]), 4)}
+                      for k, v in stats.items() if v[0] > 0}
+                for ctx, stats in sorted(self.contexts.items())}
+
+def search_phase(generation: int, generations: int) -> str:
+    frac = generation / max(1, generations)
+    return "early" if frac < 0.33 else "mid" if frac < 0.75 else "late"
 
 # ------------------------------------------------------------------- tasks
 @dataclass
@@ -192,24 +257,42 @@ def evolve(task: Task, bandit: OperatorBandit, rng: random.Random,
     best_fit, best = scored[0]
     reflection_log, stale = [], 0
     mutation_pressure = 1.0
+    # MAP-Elites-lite archive: best program found at each size bucket.
+    # Preserves diverse building blocks that pure elitism would discard;
+    # mates are sometimes drawn from the archive (dynamic diversity).
+    archive = {}
+    def archive_add(fit, prog):
+        bucket = min(size(prog) // 4, 8)
+        if bucket not in archive or fit > archive[bucket][0]:
+            archive[bucket] = (fit, prog)
+    for fit, prog in scored[:20]:
+        archive_add(fit, prog)
 
     for gen in range(generations):
         elites = [p for _, p in scored[:10]]
         children = list(elites)
         while len(children) < population:
             parent_fit, parent = rng.choice(scored[:40])
-            mate = rng.choice(scored[:40])[1]
-            op_name = bandit.choose(rng)
+            if archive and rng.random() < 0.25:
+                mate = rng.choice(list(archive.values()))[1]
+            else:
+                mate = rng.choice(scored[:40])[1]
+            phase = search_phase(gen, generations)
+            contexts = ["expression", f"expression:{phase}",
+                        f"{task.name}:{phase}"]
+            op_name = bandit.choose(rng, contexts=contexts)
             child = OPERATORS[op_name](rng, copy.deepcopy(parent), mate)
             if mutation_pressure > 1.0 and rng.random() < 0.4:
                 child = op_subtree_mutation(rng, child)  # extra shake-up
             child_fit = fitness(child, task.train)
-            bandit.update(op_name, child_fit - parent_fit)
+            bandit.update(op_name, child_fit - parent_fit, contexts=contexts)
             children.append(child)
 
         scored = sorted(((fitness(p, task.train), p) for p in children),
                         reverse=True, key=lambda t: t[0])
         diversity = len({to_str(p) for _, p in scored[:40]}) / 40
+        for fit, prog in scored[:20]:
+            archive_add(fit, prog)
 
         # ---- reflection: think about how the search itself is going ----
         if scored[0][0] > best_fit + 1e-6:
@@ -235,6 +318,7 @@ def evolve(task: Task, bandit: OperatorBandit, rng: random.Random,
         "train_fitness": round(best_fit, 4),
         "held_out_test_fitness": round(fitness(best, task.test), 4),
         "reflection_log": reflection_log,
+        "archive_size": len(archive),
     }
 
 def main():

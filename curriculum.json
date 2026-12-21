@@ -1,0 +1,102 @@
+{
+  "seed": 7,
+  "rounds": [
+    {
+      "round": 0,
+      "difficulty": 0.3,
+      "held_out_fitness": 0.7763,
+      "discovered": "sin(((((0.502 + 1.23) * 1.73) * neg(sin((-1.06 * sin((-0.733 / x)))))) / -1.26))"
+    },
+    {
+      "round": 1,
+      "difficulty": 0.306,
+      "held_out_fitness": 0.9303,
+      "discovered": "((sin(x) / ((x * x) + (sin(x) + 1.54))) - sin((-1.62 / x)))"
+    },
+    {
+      "round": 2,
+      "difficulty": 0.35,
+      "held_out_fitness": 0.8232,
+      "discovered": "sin((sin(x) - (-0.732 / x)))"
+    },
+    {
+      "round": 3,
+      "difficulty": 0.367,
+      "held_out_fitness": 0.8595,
+      "discovered": "(cos((0.122 * (x * x))) * sin(x))"
+    },
+    {
+      "round": 4,
+      "difficulty": 0.393,
+      "held_out_fitness": 0.8496,
+      "discovered": "((x / x) / ((x - sin(sin(x))) + (0.452 / x)))"
+    },
+    {
+      "round": 5,
+      "difficulty": 0.417,
+      "held_out_fitness": 0.7391,
+      "discovered": "sin((1.22 / x))"
+    },
+    {
+      "round": 6,
+      "difficulty": 0.415,
+      "held_out_fitness": 0.8885,
+      "discovered": "((cos(-0.428) * x) + (x * cos(x)))"
+    },
+    {
+      "round": 7,
+      "difficulty": 0.448,
+      "held_out_fitness": 0.6804,
+      "discovered": "(0.252 * (x - 0.535))"
+    }
+  ],
+  "final_difficulty": 0.431,
+  "meta_learner": {
+    "explore": {
+      "pulls": 3570,
+      "mean_reward": -0.0777
+    },
+    "tune": {
+      "pulls": 14550,
+      "mean_reward": -0.0547
+    },
+    "recombine": {
+      "pulls": 9358,
+      "mean_reward": -0.0485
+    },
+    "simplify": {
+      "pulls": 3322,
+      "mean_reward": -0.0761
+    }
+  },
+  "contexts_learned": [
+    "expression",
+    "expression:early",
+    "expression:late",
+    "expression:mid",
+    "wave_difficulty_0.30:early",
+    "wave_difficulty_0.30:late",
+    "wave_difficulty_0.30:mid",
+    "wave_difficulty_0.31:early",
+    "wave_difficulty_0.31:late",
+    "wave_difficulty_0.31:mid",
+    "wave_difficulty_0.35:early",
+    "wave_difficulty_0.35:late",
+    "wave_difficulty_0.35:mid",
+    "wave_difficulty_0.37:early",
+    "wave_difficulty_0.37:late",
+    "wave_difficulty_0.37:mid",
+    "wave_difficulty_0.39:early",
+    "wave_difficulty_0.39:late",
+    "wave_difficulty_0.39:mid",
+    "wave_difficulty_0.41:early",
+    "wave_difficulty_0.41:late",
+    "wave_difficulty_0.41:mid",
+    "wave_difficulty_0.42:early",
+    "wave_difficulty_0.42:late",
+    "wave_difficulty_0.42:mid",
+    "wave_difficulty_0.45:early",
+    "wave_difficulty_0.45:late",
+    "wave_difficulty_0.45:mid"
+  ]
+}

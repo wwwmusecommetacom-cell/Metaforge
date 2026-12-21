@@ -1,4 +1,4 @@
-.PHONY: test demo report benchmark all
+.PHONY: test demo report benchmark experiments curriculum dashboard brief all
 
 test:
 	python3 -m unittest discover -s tests -v
@@ -10,6 +10,18 @@ report:
 	python3 run_all.py --seed 7 --generations 60
 
 benchmark:
-	python3 benchmark.py --seeds 5 --generations 40
+	python3 benchmark.py --seeds 10 --generations 40
 
-all: test report benchmark
+experiments:
+	python3 experiments.py --seeds 10 --generations 40
+
+curriculum:
+	python3 curriculum.py --seed 7 --rounds 8
+
+dashboard: report
+	python3 dashboard.py
+
+brief: report
+	python3 ai_collaborator.py
+
+all: test report benchmark experiments curriculum dashboard brief
