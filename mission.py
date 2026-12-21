@@ -41,7 +41,7 @@ MISSION_PRIORITIES = ("investigate", "evidence", "warn", "protect",
 # Machine schedule weighted to mission (investigate/evidence recur).
 MISSION_SCHEDULE = ("investigate", "evolve", "evidence", "forge",
                     "investigate", "learn", "warn", "reflect",
-                    "evolve", "protect", "recall", "rest")
+                    "evolve", "protect", "self-enhance", "recall", "rest")
 INVESTIGATOR_SOP_PRIORITIES = [
     {"step": "collect", "priority": 1,
      "note": "public records: courts, IRS 990, contracts, SEC"},
