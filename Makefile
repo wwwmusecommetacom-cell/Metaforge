@@ -127,3 +127,12 @@ nexus:
 
 investigator:
 	python3 investigator.py
+
+wave3:
+	python3 benchmark_wave3.py
+
+tool-forge:
+	python3 tool_forge.py
+
+knowledge:
+	python3 knowledge_base.py
