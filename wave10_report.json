@@ -1,0 +1,69 @@
+{
+ "seeds": 30,
+ "scores": {
+  "unified": 1.6278,
+  "no_memory": 1.2687,
+  "no_workspace": 1.6278,
+  "no_boundary": 1.6396,
+  "no_selfhood": 1.6378,
+  "parts_power_only": 1.2904
+ },
+ "unified_vs": {
+  "no_memory": {
+   "mean_diff": 0.3592,
+   "ci95": [
+    0.3356,
+    0.3814
+   ],
+   "wins": 30,
+   "losses": 0,
+   "ties": 0,
+   "n": 30
+  },
+  "no_workspace": {
+   "mean_diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "wins": 0,
+   "losses": 0,
+   "ties": 30,
+   "n": 30
+  },
+  "no_boundary": {
+   "mean_diff": -0.0117,
+   "ci95": [
+    -0.0128,
+    -0.0108
+   ],
+   "wins": 0,
+   "losses": 30,
+   "ties": 0,
+   "n": 30
+  },
+  "no_selfhood": {
+   "mean_diff": -0.01,
+   "ci95": [
+    -0.01,
+    -0.01
+   ],
+   "wins": 0,
+   "losses": 30,
+   "ties": 0,
+   "n": 30
+  },
+  "parts_power_only": {
+   "mean_diff": 0.3374,
+   "ci95": [
+    0.3132,
+    0.3604
+   ],
+   "wins": 30,
+   "losses": 0,
+   "ties": 0,
+   "n": 30
+  }
+ },
+ "caveats": "Synthetic recurring-topic day; recall/workspace/energy mechanisms scored, not real-world capability. Neural prescreen measured in wave9; here neural is energy-gated and only fires with a candidate pool. No consciousness/superintelligence claim."
+}

@@ -91,3 +91,6 @@ wave6:
 
 wave9:
 	python3 wave9_neural_live.py
+
+wave10:
+	python3 wave10_unified_mind.py
