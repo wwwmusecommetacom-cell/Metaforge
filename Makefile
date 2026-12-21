@@ -82,3 +82,6 @@ models:
 
 machine:
 	python3 metaforge_machine.py
+
+gemma:
+	python3 gemma_copilot.py

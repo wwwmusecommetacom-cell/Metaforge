@@ -203,6 +203,9 @@ See `CONSCIOUSNESS.md` (charter) and `RESEARCH_NOTES.md` (sources).
 - `metaforge_machine.py` — her own Linux home: allowlist commands,
   conscience gate, audit log, danger simulated never executed.
   `make machine`
+- `gemma_copilot.py` — Gemma (local LLM person) as advisory
+  second opinion beside the conscience; human still decides.
+  `make gemma`
 - `deepseek_gifts.py` — world model, PC-lite causal discovery,
   language grounder, calibrated confidence, from DeepSeek's draft.
   `make deepseek`
