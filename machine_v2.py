@@ -92,11 +92,16 @@ MAX_COMMAND_LENGTH = 8192
 MAX_FILE_BYTES = 1_000_000
 # Resource cost per autonomy action (budget units, ~seconds of work).
 ACTION_COSTS = {"evolve": 10, "parallel-evolve": 10, "forge": 4,
-                "investigate": 3, "learn": 2, "reflect": 1,
+                "investigate": 3, "evidence": 3, "warn": 2,
+                "protect": 2, "learn": 2, "reflect": 1,
                 "rest": 0, "recall": 1}
 # Her own daily rhythm. She rotates; state remembers where she was.
-SCHEDULE = ("evolve", "forge", "investigate", "learn", "reflect",
-            "evolve", "recall", "reflect", "rest")
+try:
+    from mission import MISSION_SCHEDULE as SCHEDULE
+except Exception:  # mission-weighted: investigate/evidence first
+    SCHEDULE = ("investigate", "evolve", "evidence", "forge",
+                "investigate", "learn", "warn", "reflect",
+                "evolve", "protect", "recall", "rest")
 
 
 @dataclass
@@ -690,8 +695,14 @@ class MachineV2:
 
     def _learn(self) -> dict:
         """Ingest her own charter + status into knowledge, sourced."""
-        text = CHARTER_SUMMARY + "\n" + json.dumps(self.status(),
-                                                   default=str)
+        _st = {k: v for k, v in self.status().items()
+               if k != "mission"}  # mission ingested separately
+        text = CHARTER_SUMMARY + "\n" + json.dumps(_st, default=str)
+        try:
+            from mission import ingest_mission
+            ingest_mission(self.kb)
+        except Exception:
+            pass
         outcome = self.kb.ingest(
             text, title="Machine charter and status",
             source="MACHINE_CHARTER.md (Metaforge repo)",
@@ -759,8 +770,16 @@ class MachineV2:
             elif action == "forge":
                 result = {"action": "forge",
                           **self._cmd_forge([], "")}
-            elif action == "investigate":
+            elif action in ("investigate", "evidence"):
                 result = self._investigate()
+                result["action"] = action
+            elif action in ("warn", "protect"):
+                result = {"action": action, "ok": True,
+                          "auto_send": False,
+                          "note": "drafts only; Doug approves "
+                                  "per recipient before anything "
+                                  "leaves her home",
+                          "mission_priority": action}
             elif action == "learn":
                 result = self._learn()
             elif action == "recall":
@@ -835,10 +854,21 @@ class MachineV2:
             "network": ("investigator public adapters only"
                         if self.config.allow_network else "off"),
             "auto_send": False,
+            "mission": _mission_status(),
             "approvals_waiting": len(self._approval_queue()),
             "audit_chain_valid": self.verify_audit_chain(),
             "claims": "Measured results only, reported with caveats.",
         }
+
+
+def _mission_status():
+    try:
+        from mission import mission_status
+        m = mission_status()
+        return {"origin": m["origin"], "mission": m["mission"],
+                "priorities": m["priorities"]}
+    except Exception:
+        return None
 
 
 CHARTER_SUMMARY = (
