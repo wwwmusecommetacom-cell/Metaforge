@@ -1,0 +1,30 @@
+{
+  "seeds": 30,
+  "generations": 40,
+  "fresh": {
+    "mean": 0.9685,
+    "median": 0.9728
+  },
+  "dissimilar": {
+    "mean": 0.9696,
+    "median": 0.9793
+  },
+  "similar": {
+    "mean": 0.9618,
+    "median": 0.9819
+  },
+  "dissimilar_vs_fresh": {
+    "mean_diff": 0.0011,
+    "median_diff": 0.0011,
+    "wins": 15,
+    "losses": 12,
+    "ties": 3
+  },
+  "similar_vs_fresh": {
+    "mean_diff": -0.0067,
+    "median_diff": -0.0019,
+    "wins": 10,
+    "losses": 16,
+    "ties": 4
+  }
+}
