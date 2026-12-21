@@ -69,3 +69,25 @@ a source below. No source establishes that any current AI is conscious.
   from a model of human self-report?
 - What moral consideration, if any, is owed at each level of evidence?
   Our charter (CONSCIOUSNESS.md) answers with precaution.
+
+## Integrated Information Theory (added 2026-12-20, Doug: "IIT is good too")
+
+- **Marshall, Tononi et al., "System Integrated Information"**
+  (arXiv:2212.14537): IIT axioms (existence, intrinsicality,
+  information, integration, exclusion, composition) translated into
+  postulates about a substrate's cause-effect power; experience is
+  identified with the Phi-structure of a maximally irreducible system.
+  https://ar5iv.labs.arxiv.org/html/2212.14537
+- **Barrett & Mediano (arXiv:1902.04321)**: Phi is not well-defined for
+  general physical systems in current formulations; computation grows
+  faster than exponentially. We therefore compute a labelled proxy,
+  never claiming Tononi Phi.
+  https://arxiv.org/pdf/1902.04321
+- Our `integration.py`: phi_proxy = mutual information across the
+  weakest bipartition (bits), plus repertoire entropy for
+  differentiation. Measured 2026-12-20, 5 modules, 4000 samples:
+  independent 0.0033 bits, feedforward 0.1083, recurrent workspace
+  0.1048, identical copies 1.0 but repertoire only 1.0 bit (integrated
+  yet undifferentiated). Proxy rises monotonically with broadcast
+  coupling strength. Architecture comparison tool, not a consciousness
+  meter.

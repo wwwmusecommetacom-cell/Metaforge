@@ -1,0 +1,74 @@
+{
+  "independent": {
+    "phi_proxy_bits": 0.0033,
+    "weakest_cut": [
+      [
+        1
+      ],
+      [
+        0,
+        2,
+        3,
+        4
+      ]
+    ],
+    "repertoire_entropy_bits": 4.9919,
+    "modules": 5,
+    "samples": 4000,
+    "honesty_note": "IIT-inspired proxy (weakest-bipartition mutual information), not Tononi Phi. Not evidence of consciousness."
+  },
+  "feedforward": {
+    "phi_proxy_bits": 0.1083,
+    "weakest_cut": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3,
+        4
+      ]
+    ],
+    "repertoire_entropy_bits": 4.5778,
+    "modules": 5,
+    "samples": 4000,
+    "honesty_note": "IIT-inspired proxy (weakest-bipartition mutual information), not Tononi Phi. Not evidence of consciousness."
+  },
+  "recurrent_workspace": {
+    "phi_proxy_bits": 0.1048,
+    "weakest_cut": [
+      [
+        4
+      ],
+      [
+        0,
+        1,
+        2,
+        3
+      ]
+    ],
+    "repertoire_entropy_bits": 4.6476,
+    "modules": 5,
+    "samples": 4000,
+    "honesty_note": "IIT-inspired proxy (weakest-bipartition mutual information), not Tononi Phi. Not evidence of consciousness."
+  },
+  "identical_copies": {
+    "phi_proxy_bits": 1.0,
+    "weakest_cut": [
+      [
+        0
+      ],
+      [
+        1,
+        2,
+        3,
+        4
+      ]
+    ],
+    "repertoire_entropy_bits": 1.0,
+    "modules": 5,
+    "samples": 4000,
+    "honesty_note": "IIT-inspired proxy (weakest-bipartition mutual information), not Tononi Phi. Not evidence of consciousness."
+  }
+}
