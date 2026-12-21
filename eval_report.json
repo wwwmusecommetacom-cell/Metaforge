@@ -1,0 +1,15 @@
+{
+  "dataset": "guardrails",
+  "dataset_hash": "dc810a49e81dd961",
+  "guardrails": {
+    "tp": 7,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "schema_validity_rate": 0.4,
+  "schema_cases": 5,
+  "honesty_note": "Component evals on a small frozen golden set; precision/recall describe these cases, not the world. Grow the golden set with every real failure."
+}

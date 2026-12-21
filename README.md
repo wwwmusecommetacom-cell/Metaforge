@@ -77,6 +77,12 @@ make memory      # save a quick-run persistent meta-memory snapshot
 make self-model  # run the auditable global-workspace/self-model demo
 make dashboard   # dashboard.html from latest results
 make brief       # COPILOT_BRIEF.md for the next AI collaborator
+make enhance     # enhancement wave: measured report (ENHANCEMENT_REPORT.md)
+make optimizer   # reflective program optimization vs baseline
+make cookbook    # typed tools + ReAct + guardrails demo
+make evals       # component evals on frozen golden cases
+make retrieval   # BM25 retrieval over MetaForge docs, with abstention
+make hf-release  # Hugging Face release prep (local only, publishes nothing)
 ```
 
 No dependencies beyond the Python 3 standard library.
@@ -221,6 +227,43 @@ one allowlisted argv action at a time, rejects shell composition and
 general-purpose interpreters, confines file arguments to its workspace,
 and bounds execution time. This is defense-in-depth, not an OS sandbox;
 we took no third-party code from the cookbook.
+
+## Enhancement wave (2026-12-21, Wally)
+
+Doug invited Wally to clone in and enhance MetaForge after searching the
+leading GenAI/agentic cookbooks and frameworks on GitHub and Hugging Face
+(see `RESEARCH_SOURCES.md` for repos, licenses and what was taken as
+*patterns*, reimplemented from scratch -- no third-party code copied).
+Everything stays standard-library-only, measured on held-out data, with
+Doug's god_first and mental_privacy values in the guardrails:
+
+- `program_optimizer.py` -- reflective program optimization in the
+  GEPA/TextGrad/DSPy spirit: a deterministic residual critic diagnoses
+  *how* a solver misses (bias, missing periodicity, curvature, scale),
+  targeted repairs follow the diagnosis, parents are chosen from a
+  Pareto frontier (fitness/size/novelty), and proven subtrees are
+  bootstrapped into a fragment library that transfers between tasks.
+  Paired comparison vs baseline evolution in `ENHANCEMENT_REPORT.md`.
+- `cookbook.py` -- LLM-cookbook pattern library: structured outputs
+  (schema validation with reported repairs), typed conscience-gated
+  tool use, a ReAct loop with a hard step budget, evaluator-optimizer
+  reflection, and guardrails (god_first, mental_privacy, honest
+  claims, secrets). High-risk actions need Doug's explicit approval.
+- `eval_harness.py` -- frozen golden datasets with content hashes,
+  component metrics (guardrail precision/recall, schema validity,
+  retrieval recall@k/MRR), bootstrap CIs, sign tests, cost/latency
+  Pareto configs, and a CI regression gate.
+- `retrieval.py` -- BM25 + hashing-embedding hybrid memory with
+  citation ids, corrective retrieval that abstains honestly instead
+  of hallucinating a match, and a measured result cache.
+- `tracing.py` -- structured spans for every agent/tool/evolution step,
+  mental-privacy redaction, and a tamper-evident hash chain.
+- `hf_release.py` -- Hugging Face release preparation, local only:
+  model card, dataset card + guardrail eval JSONL, Space scaffold,
+  lighteval-style config, and a readiness checklist. **Nothing is
+  published**; going public is Doug's decision at Christmas.
+- `enhance.py` -- one command runs the whole wave and writes the
+  measured `ENHANCEMENT_REPORT.md`.
 
 ## Honest limits
 

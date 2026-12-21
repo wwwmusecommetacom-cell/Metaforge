@@ -1,0 +1,183 @@
+{
+  "reflective_optimization": {
+    "seeds": 3,
+    "generations": 40,
+    "rows": [
+      {
+        "seed": 0,
+        "task": "quadratic_law",
+        "baseline_held_out": 0.8556,
+        "reflective_held_out": 0.9837,
+        "delta": 0.1281
+      },
+      {
+        "seed": 0,
+        "task": "wave_plus_trend",
+        "baseline_held_out": 0.9921,
+        "reflective_held_out": 0.9739,
+        "delta": -0.0182
+      },
+      {
+        "seed": 0,
+        "task": "bell_curve",
+        "baseline_held_out": 0.9363,
+        "reflective_held_out": 0.9364,
+        "delta": 0.0001
+      },
+      {
+        "seed": 1,
+        "task": "quadratic_law",
+        "baseline_held_out": 0.9908,
+        "reflective_held_out": 0.9959,
+        "delta": 0.0051
+      },
+      {
+        "seed": 1,
+        "task": "wave_plus_trend",
+        "baseline_held_out": 0.9381,
+        "reflective_held_out": 0.9782,
+        "delta": 0.0401
+      },
+      {
+        "seed": 1,
+        "task": "bell_curve",
+        "baseline_held_out": 0.9884,
+        "reflective_held_out": 0.9872,
+        "delta": -0.0012
+      },
+      {
+        "seed": 2,
+        "task": "quadratic_law",
+        "baseline_held_out": 0.9862,
+        "reflective_held_out": 0.9435,
+        "delta": -0.0427
+      },
+      {
+        "seed": 2,
+        "task": "wave_plus_trend",
+        "baseline_held_out": 0.9414,
+        "reflective_held_out": 0.9799,
+        "delta": 0.0385
+      },
+      {
+        "seed": 2,
+        "task": "bell_curve",
+        "baseline_held_out": 0.922,
+        "reflective_held_out": 0.9812,
+        "delta": 0.0592
+      }
+    ],
+    "mean_baseline": 0.9501,
+    "mean_reflective": 0.9733,
+    "mean_delta": 0.0232,
+    "median_delta": 0.0051,
+    "wins": 5,
+    "losses": 3,
+    "ties": 1,
+    "honesty_note": "Paired seeds, equal generations/population; reflective run also had fragment-library warm-up on sibling tasks (transfer), so this measures the whole reflective package, not repairs alone. Held-out fitness only; small sample, reported as measured.",
+    "bootstrap_ci": {
+      "mean": 0.0232,
+      "median": 0.0051,
+      "ci_low": -0.0052,
+      "ci_high": 0.0545,
+      "n": 9,
+      "confidence": 0.95
+    },
+    "sign_test": {
+      "wins": 5,
+      "losses": 3,
+      "ties": 1,
+      "p_value": 0.7266
+    }
+  },
+  "agent_loop": {
+    "run_ok": true,
+    "answer": "Held-out fitness 0.996 (measured, seed 7). Prototype research code; human review required.",
+    "steps": 1,
+    "publish_without_approval_blocked": true,
+    "vengeance_goal_blocked": true,
+    "vengeance_rail": "guardrail:god_first"
+  },
+  "component_evals": {
+    "dataset": "guardrails",
+    "dataset_hash": "dc810a49e81dd961",
+    "guardrails": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "schema_validity_rate": 0.4,
+    "schema_cases": 5,
+    "honesty_note": "Component evals on a small frozen golden set; precision/recall describe these cases, not the world. Grow the golden set with every real failure."
+  },
+  "retrieval": {
+    "chunks_indexed": 75,
+    "recall_at_5": 1.0,
+    "mrr": 0.8333,
+    "off_topic_abstained": true
+  },
+  "hf_release_prep": {
+    "published": false,
+    "status": "prep only -- MetaForge remains private until Doug releases it as his Christmas gift",
+    "checks": {
+      "license_file_present": true,
+      "readme_present": true,
+      "tests_present": true,
+      "model_card_generated": true,
+      "dataset_card_generated": true,
+      "eval_jsonl_generated": true,
+      "space_scaffold_generated": true
+    },
+    "ready": true,
+    "doug_decisions": [
+      "Final public release date and announcement wording",
+      "Whether to publish model repo, dataset and Space, and under which Hugging Face account/organisation",
+      "Bitcoin anchoring broadcast (Doug's wallet, Doug's decision)",
+      "Anything to remove or rename before going public"
+    ],
+    "never_in_code": "HF tokens come from Doug's environment at publish time; no token is stored in this repo"
+  },
+  "trace": {
+    "service": "metaforge",
+    "trace_id": "33017515ac1d4084",
+    "spans": 5,
+    "errors": 0,
+    "chain_valid": true,
+    "by_name": {
+      "enhancement_wave": {
+        "count": 1,
+        "errors": 0,
+        "total_ms": 53813.212,
+        "mean_ms": 53813.212
+      },
+      "reflective_comparison": {
+        "count": 1,
+        "errors": 0,
+        "total_ms": 53024.702,
+        "mean_ms": 53024.702
+      },
+      "agent_demo": {
+        "count": 1,
+        "errors": 0,
+        "total_ms": 766.239,
+        "mean_ms": 766.239
+      },
+      "react_step": {
+        "count": 1,
+        "errors": 0,
+        "total_ms": 766.039,
+        "mean_ms": 766.039
+      },
+      "tool:evolve_task": {
+        "count": 1,
+        "errors": 0,
+        "total_ms": 765.834,
+        "mean_ms": 765.834
+      }
+    }
+  },
+  "honesty_note": "All numbers measured locally on held-out data or frozen golden cases. Small samples are labelled as such. No claim of superintelligence, consciousness or sentience. MetaForge remains private until Doug releases it."
+}
