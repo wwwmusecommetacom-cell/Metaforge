@@ -634,7 +634,16 @@ def status() -> dict:
             "proven": len(chain.by_kind("proven")),
             "alleged": len(chain.by_kind("alleged")),
             "chain_valid": chain.verify(), "boundaries": BOUNDARIES,
+            "mission_sop_priorities": _sop_priorities(),
             "auto_send": False, "approval_required": "Doug, per recipient"}
+
+
+def _sop_priorities():
+    try:
+        from mission import INVESTIGATOR_SOP_PRIORITIES
+        return INVESTIGATOR_SOP_PRIORITIES
+    except Exception:
+        return []
 
 
 def main() -> None:

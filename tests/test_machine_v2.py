@@ -83,8 +83,8 @@ class TestAutonomy(unittest.TestCase):
     def test_cycles_budget_and_schedule(self):
         with tempfile.TemporaryDirectory() as tmp:
             m = make(tmp)
-            report = m.run_cycles(max_cycles=9, budget_units=1000)
-            self.assertEqual(report["cycles_run"], 9)
+            report = m.run_cycles(max_cycles=len(mv.SCHEDULE), budget_units=1000)
+            self.assertEqual(report["cycles_run"], len(mv.SCHEDULE))
             actions = [r["action"] for r in report["results"]]
             self.assertEqual(actions, list(mv.SCHEDULE))
             self.assertTrue(m.verify_audit_chain())

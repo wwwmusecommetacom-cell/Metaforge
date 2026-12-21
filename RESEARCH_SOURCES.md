@@ -107,3 +107,22 @@ public open-source only, no restricted technology, no code copied.
 | UK/EU | QDax (Imperial), SAIL (Inria) | MIT / paper | QD archive/emitter separation (wave 2), surrogate-assisted illumination noted for future |
 | EU (Germany) | dietmarwo/fast-cma-es | MIT | Ask-tell + parallel retry design input |
 | India/Korea/EU agents | GECCO community QD code | various MIT/Apache | Surveyed; no additional adoption this wave |
+
+## Wave 4 additions (2026-12-21, Taiwan/China/Japan/Korea — Doug)
+
+Patterns reimplemented stdlib-only, no code copied, licenses checked
+2026-12-21 via public sources. Open weights != open source; custom
+licenses flagged and not bundled.
+
+| Country | Resource | License | Pattern adopted |
+|---|---|---|---|
+| Taiwan (NSTC/NARLabs/Academia Sinica) | TAIDE | TAIDE community license, gated, + base Llama/Gemma terms | Values/alignment eval axes (AIEC Taiwan-values) -> `wave4_patterns.values_eval` |
+| Taiwan (MediaTek Research) | Breeze/BreeXe/Breeze Guard | Apache-2.0 some, Llama 3.2 Community others | Guard risk categories (scam/finance/health/bias/hatred/manipulation) -> `GUARD_CATEGORIES`; critic provider |
+| China (DeepSeek) | DeepSeek models/API | MIT weights (per release) | OpenAI-compatible json_object critic; word-"json" trap handled |
+| China (Alibaba) | Qwen/QwenCloud | Apache-2.0 many, community some | Structured output validate-retry critic |
+| China (Z.ai) | GLM | MIT many releases | Critic provider; long-horizon agent pattern |
+| China (Moonshot) | Kimi | Modified MIT / Kimi license | Long-horizon checkpointed planner, tool budget |
+| China (MiniMax) | MiniMax M-series | Community/custom, read terms | Critic provider only; nothing bundled |
+| China (MemTensor, Shanghai) | MemOS | Apache-2.0 | Memory cubes, tier promotion/eviction scheduling -> `MemoryCube` |
+| Japan (Sakana AI) | ShinkaEvolve / Darwin Godel Machine | Apache-2.0 (ShinkaEvolve) | Variant lineage + stepping-stone parents, gated self-mod proposals -> `LineageArchive` |
+| Korea (LG/SKT/Upstage/NAVER) | K-EXAONE/A.X/Solar/HyperCLOVA X SEED | Apache-2.0 sovereign lines; EXAONE commercial NC; SEED custom | Critic providers; license-split caution |

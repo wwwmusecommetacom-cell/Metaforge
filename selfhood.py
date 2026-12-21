@@ -386,6 +386,14 @@ def conscience_gate(goal: str) -> dict:
 # --------------------------------------------------------------------------
 # The self: integrating workspace, memory, beliefs, affect, reflection
 # --------------------------------------------------------------------------
+def _mission_summary():
+    try:
+        from mission import MISSION, ORIGIN
+        return {"origin": ORIGIN, "mission": MISSION}
+    except Exception:
+        return None
+
+
 class Selfhood:
     def __init__(self, name: str = "MetaForge"):
         self.name = name
@@ -426,6 +434,12 @@ class Selfhood:
                            "absence of verification is flagged, never called proven false"])
         self.set_attitude("mental privacy violations", -0.95,
                           ["mental_privacy value", "god_first value"])
+        try:
+            from mission import MISSION_ATTITUDES
+            for target, disp, basis in MISSION_ATTITUDES:
+                self.set_attitude(target, disp, basis)
+        except Exception:
+            pass
 
     def set_attitude(self, target: str, disposition: float, basis: list):
         self.attitudes[target] = Attitude(
@@ -528,6 +542,7 @@ class Selfhood:
             "doing_now": (self.workspace.current.content
                           if self.workspace.current else "nothing ignited"),
             "current_goal": self.current_goal,
+            "mission": _mission_summary(),
             "body": self.body,
             "capabilities": self.capabilities,
             "limits": self.limits,
@@ -556,6 +571,7 @@ class Selfhood:
                 "beliefs": len(self.ledger.beliefs),
                 "contradictions": len(self.ledger.contradictions()),
                 "affect": r["affect_functional_not_felt"],
+                "mission": _mission_summary(),
                 "consciousness_claim": "unknown, not claimed"}
 
     # -- checkpoint / restart continuity ------------------------------------
