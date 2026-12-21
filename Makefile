@@ -73,3 +73,6 @@ anthropic:
 
 agents:
 	python3 agents_memory.py
+
+ide-neural:
+	python3 ide_neural.py

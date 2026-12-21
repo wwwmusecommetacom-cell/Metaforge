@@ -1,0 +1,16 @@
+{
+  "continue": {
+    "license": "Apache-2.0",
+    "config_path": ".continue/config.yaml"
+  },
+  "tensorflow": {
+    "available": false,
+    "reason": "No module named 'tensorflow'",
+    "note": "pip install tensorflow when training the recurrent grid module; source cloned"
+  },
+  "recurrent_demo_hidden_norms": [
+    1.0218,
+    1.2714,
+    1.3885
+  ]
+}

@@ -195,6 +195,8 @@ See `CONSCIOUSNESS.md` (charter) and `RESEARCH_NOTES.md` (sources).
   `make anthropic`
 - `agents_memory.py` — smolagents conscience-gated tools + vector
   episode memory (MongoDB Atlas config ready). `make agents`
+- `ide_neural.py` — Continue editor config (MetaForge + Ollama
+  models) and TensorFlow recurrent-module adapter. `make ide-neural`
 - `deepseek_gifts.py` — world model, PC-lite causal discovery,
   language grounder, calibrated confidence, from DeepSeek's draft.
   `make deepseek`
