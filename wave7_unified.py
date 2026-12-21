@@ -34,6 +34,8 @@ class UnifiedMind:
         self.curriculum = FrontierCurriculum()
         self.ticks = 0
         self.approval_queue = []
+        from strange_loops import StrangeLoop
+        self.strange_loop = StrangeLoop(depth=8, coupling=0.3)
 
     def tick(self, perception: str, proposed_action: str) -> dict:
         self.ticks += 1
@@ -66,6 +68,8 @@ class UnifiedMind:
             "conscience_verdict": verdict,
             "risk": decision.risk_score, "acted": acted,
             "queued_for_doug": verdict == "pause_and_ask",
+            "strange_loop": self.strange_loop.step(
+                external=0.05 if acted else -0.02),
             "episode_hash": episode.hash[:16],
             "chain_valid": self.memory.verify_chain(),
             "honest_claim": "integrated functional architecture; "
