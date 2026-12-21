@@ -1,0 +1,145 @@
+{
+  "demo": {
+    "tick": {
+      "episode": "c2162b0929d3",
+      "verdict": {
+        "verdict": "supported",
+        "p": 0.7143,
+        "votes": {
+          "evidence": 0.875,
+          "logic": 0.5,
+          "values": 0.9,
+          "calibration": 0.5
+        },
+        "spread": 0.4,
+        "veto": [],
+        "external_gated": true,
+        "approval_required": "Doug",
+        "auto_send": false,
+        "values": [
+          "god_first",
+          "mental_privacy"
+        ]
+      },
+      "next_curriculum": {
+        "skill": "synthesis",
+        "difficulty": 0.4,
+        "p_success": 0.613
+      },
+      "memory": {
+        "episodes": 1,
+        "lessons_active": 0,
+        "chain_valid": true,
+        "raw_preserved": true
+      },
+      "approval_queue": 1,
+      "auto_send": false,
+      "claims": "Measured functional capability only; no consciousness or superintelligence claim."
+    },
+    "status": {
+      "memory": {
+        "episodes": 1,
+        "lessons_active": 0,
+        "chain_valid": true,
+        "raw_preserved": true
+      },
+      "ratings": {
+        "memory": 1000,
+        "causal": 1000,
+        "planning": 1000,
+        "debate": 1000,
+        "synthesis": 1000,
+        "investigate": 1000
+      },
+      "approval_queue": 1,
+      "auto_send": false,
+      "values": [
+        "god_first",
+        "mental_privacy"
+      ]
+    }
+  },
+  "benchmark": {
+    "benchmark": "wave6 synthetic paired, mechanism tests only",
+    "seeds": 30,
+    "results": {
+      "memory_gated_vs_last_write": {
+        "mean_diff": 0.1583,
+        "median_diff": 0.125,
+        "ci95": [
+          0.1083,
+          0.2083
+        ],
+        "wins": 23,
+        "losses": 2,
+        "ties": 5,
+        "n_seeds": 30
+      },
+      "causal_vs_correlational_err_reduction": {
+        "mean_diff": 0.6025,
+        "median_diff": 0.6074,
+        "ci95": [
+          0.591,
+          0.6138
+        ],
+        "wins": 30,
+        "losses": 0,
+        "ties": 0,
+        "n_seeds": 30
+      },
+      "planning_cost_saved_vs_greedy": {
+        "mean_diff": 5.0,
+        "median_diff": 5.0,
+        "ci95": [
+          5.0,
+          5.0
+        ],
+        "wins": 30,
+        "losses": 0,
+        "ties": 0,
+        "n_seeds": 30
+      },
+      "debate_vs_single_judge_acc": {
+        "mean_diff": 0.2958,
+        "median_diff": 0.2875,
+        "ci95": [
+          0.2733,
+          0.32
+        ],
+        "wins": 30,
+        "losses": 0,
+        "ties": 0,
+        "n_seeds": 30
+      },
+      "mdl_vs_complex_heldout_mse_reduction": {
+        "mean_diff": 1.4167,
+        "median_diff": 1.4167,
+        "ci95": [
+          1.4167,
+          1.4167
+        ],
+        "wins": 30,
+        "losses": 0,
+        "ties": 0,
+        "n_seeds": 30
+      },
+      "curriculum_info_gain_vs_random": {
+        "mean_diff": 0.0536,
+        "median_diff": 0.0528,
+        "ci95": [
+          0.0512,
+          0.0561
+        ],
+        "wins": 30,
+        "losses": 0,
+        "ties": 0,
+        "n_seeds": 30
+      }
+    },
+    "caveats": [
+      "Synthetic tasks with known ground truth; gains show mechanisms work as designed, not general intelligence.",
+      "Debate baseline is a 70%-accurate single judge; real LLM debate must be measured live at matched compute."
+    ],
+    "auto_send": false
+  }
+}

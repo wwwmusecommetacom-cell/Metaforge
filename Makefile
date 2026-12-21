@@ -85,3 +85,6 @@ machine:
 
 gemma:
 	python3 gemma_copilot.py
+
+wave6:
+	python3 wave6_power.py
