@@ -255,7 +255,7 @@ def evolve(task: Task, bandit: OperatorBandit, rng: random.Random,
     pop = [random_tree(rng, rng.randint(2, 4)) for _ in range(population)]
     scored = sorted(((fitness(p, task.train), p) for p in pop), reverse=True, key=lambda t: t[0])
     best_fit, best = scored[0]
-    reflection_log, stale = [], 0
+    reflection_log, stale, low_diversity_generations = [], 0, 0
     mutation_pressure = 1.0
     # MAP-Elites-lite archive: best program found at each size bucket.
     # Preserves diverse building blocks that pure elitism would discard;
@@ -293,6 +293,9 @@ def evolve(task: Task, bandit: OperatorBandit, rng: random.Random,
         diversity = len({to_str(p) for _, p in scored[:40]}) / 40
         for fit, prog in scored[:20]:
             archive_add(fit, prog)
+        low_diversity_generations = (
+            low_diversity_generations + 1 if diversity < 0.2 else 0
+        )
 
         # ---- reflection: think about how the search itself is going ----
         if scored[0][0] > best_fit + 1e-6:
@@ -302,13 +305,20 @@ def evolve(task: Task, bandit: OperatorBandit, rng: random.Random,
                 reflection_log.append(f"gen {gen}: progress resumed; mutation pressure back to normal")
         else:
             stale += 1
-        if stale >= 8 and mutation_pressure == 1.0:
+        if (stale >= 8 or low_diversity_generations >= 3) and mutation_pressure == 1.0:
             mutation_pressure = 1.8
+            reasons = []
+            if stale >= 8:
+                reasons.append(f"no improvement for {stale} generations")
+            if low_diversity_generations >= 3:
+                reasons.append(
+                    f"low diversity {diversity:.0%} for "
+                    f"{low_diversity_generations} generations")
             reflection_log.append(
-                f"gen {gen}: no improvement for {stale} generations "
-                f"(diversity {diversity:.0%}); raising mutation pressure and "
+                f"gen {gen}: {' and '.join(reasons)}; raising mutation pressure and "
                 f"favouring operators the meta-learner rates highest")
             stale = 0
+            low_diversity_generations = 0
 
     return {
         "task": task.name,

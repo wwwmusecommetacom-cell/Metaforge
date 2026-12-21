@@ -1,5 +1,6 @@
 import random, sys, unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 import metaforge as mf
@@ -29,6 +30,22 @@ class TestMetaForge(unittest.TestCase):
         task = mf.make_tasks(rng)[0]
         result = mf.evolve(task, mf.OperatorBandit(), rng, generations=40)
         self.assertGreater(result["held_out_test_fitness"], 0.8)
+
+    def test_sustained_low_diversity_increases_mutation_pressure(self):
+        rng = random.Random(8)
+        task = mf.Task("constant", "constant fitness", [], [])
+
+        def identity(_rng, prog, _mate=None):
+            return prog
+
+        with patch.object(mf, "random_tree", return_value=("var",)), \
+                patch.object(mf, "fitness", return_value=1.0), \
+                patch.dict(mf.OPERATORS, {name: identity for name in mf.OPERATORS}):
+            result = mf.evolve(
+                task, mf.OperatorBandit(), rng, generations=3, population=40)
+
+        self.assertTrue(
+            any("low diversity" in line for line in result["reflection_log"]))
 
 
 if __name__ == "__main__":
