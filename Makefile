@@ -94,3 +94,6 @@ wave9:
 
 wave10:
 	python3 wave10_unified_mind.py
+
+wave11:
+	python3 wave11_epic.py
