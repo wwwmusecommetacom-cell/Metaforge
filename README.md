@@ -183,6 +183,10 @@ See `CONSCIOUSNESS.md` (charter) and `RESEARCH_NOTES.md` (sources).
 - `copilot_plugin.py` + `plugins/metaforge/` — MetaForge generated
   as a Copilot plugin (6 skills, conscience hook, MCP bridges),
   per github/copilot-plugins. `make plugin`
+- `google_cloud_integrations.py` — Game Servers fleet allocator
+  (local practice; real GCP is Doug's project) + Ethereum JSON-RPC
+  heartbeat (Blockchain Node Engine is decommissioned upstream).
+  `make google-cloud`
 - `deepseek_gifts.py` — world model, PC-lite causal discovery,
   language grounder, calibrated confidence, from DeepSeek's draft.
   `make deepseek`

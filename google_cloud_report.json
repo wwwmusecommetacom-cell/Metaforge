@@ -1,0 +1,44 @@
+{
+  "game_servers": {
+    "license": "Apache-2.0",
+    "local_fleet_demo": {
+      "replicas": 4,
+      "ready": 2,
+      "allocated": 2,
+      "servers": [
+        {
+          "id": "worker-0",
+          "state": "allocated",
+          "task": "cycle-1 evolution"
+        },
+        {
+          "id": "worker-1",
+          "state": "allocated",
+          "task": "benchmark sweep"
+        },
+        {
+          "id": "worker-2",
+          "state": "ready",
+          "task": null
+        },
+        {
+          "id": "worker-3",
+          "state": "ready",
+          "task": null
+        }
+      ]
+    },
+    "allocated": [
+      "worker-0",
+      "worker-1"
+    ],
+    "real_gcp": "needs Doug's project/credentials; spending = pause_and_ask"
+  },
+  "blockchain_node_engine": {
+    "license": "Apache-2.0",
+    "service_status": "decommissioned per upstream README; not built upon",
+    "replacement": "plain Ethereum JSON-RPC, read-only",
+    "default_endpoint": "https://ethereum-sepolia-rpc.publicnode.com",
+    "sepolia_block": 12380589
+  }
+}

@@ -61,3 +61,6 @@ external:
 
 plugin:
 	python3 copilot_plugin.py
+
+google-cloud:
+	python3 google_cloud_integrations.py --rpc
