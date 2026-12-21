@@ -86,3 +86,24 @@ Same policy: patterns reimplemented from scratch, licenses verified
 | [promptfoo/promptfoo](https://github.com/promptfoo/promptfoo) | MIT (now part of OpenAI; enterprise tiers separate) | Declarative assertion matrix, deterministic checks before model-graded ones (eval design input) |
 | AlphaEvolve (arXiv:2506.13131) | Paper only, no code license | Idea-only: evaluation cascades, MAP-Elites+islands, diff-based edits. No code/text copied |
 | DEAP / Basic Memory / Platypus | LGPL-3.0 / AGPL-3.0 / GPL-3.0 | **Not adopted** -- copyleft obligations; algorithms reimplemented from descriptions or MIT/Apache sources instead |
+
+## Wave 3 additions (2026-12-21, global sweep — Doug's direction)
+
+Patterns reimplemented stdlib-only, licenses verified 2026-12-21,
+public open-source only, no restricted technology, no code copied.
+
+| Country / platform | Repo / resource | License | Pattern adopted |
+|---|---|---|---|
+| Japan (Sakana AI, Tokyo) | SakanaAI/ShinkaEvolve | Apache-2.0 | UCB operator-ensemble bandit, novelty rejection, stepping-stone parents -> `global_patterns.OperatorBanditUCB/NoveltyGate` |
+| Japan (Sakana AI) | SakanaAI/evolutionary-model-merge | Apache-2.0 (repo) | Evolve per-coordinate merge recipes over genomes -> `merge_genomes/random_recipe` |
+| Japan (Sakana AI) | AI-Scientist v1 | Custom restrictive (Dec 2025) | **Not adopted** — non-permissive; idea noted only (ideate->experiment->review loop already in reflection layer) |
+| China (DeepWisdom, Beijing) | FoundationAgents/MetaGPT | MIT | SOP role pipeline with artifact handoffs -> `SOPPipeline/INVESTIGATOR_SOP` |
+| China (Alibaba DAMO/ModelScope) | agentscope-ai/agentscope | Apache-2.0 | Explicit typed Msg passing, no deep encapsulation -> `Msg/MessageBus` |
+| China (Alibaba) | Qwen-Agent, ModelScope, ms-swift/evalscope | Apache-2.0 | Design input: function-calling agent + eval harness separation (already in cookbook/eval_harness) |
+| China (Baidu) | PaddlePaddle/Paddle, PARL | Apache-2.0 | Design input only (framework too heavy for stdlib core) |
+| China (Huawei, Gitee) | MindSpore | Apache-2.0 | Design input only; Gitee-first development noted |
+| China (DeepSeek/GLM/Qwen) | open model repos | MIT/Apache-2.0 (per repo) | Candidate critic models behind existing structured-critique interface; none bundled |
+| Korea (Kyungil Univ.) | Differential MAP-Elites (GECCO'21 paper) | Paper | DE/rand/1/bin inside QD archive -> `de_child` |
+| UK/EU | QDax (Imperial), SAIL (Inria) | MIT / paper | QD archive/emitter separation (wave 2), surrogate-assisted illumination noted for future |
+| EU (Germany) | dietmarwo/fast-cma-es | MIT | Ask-tell + parallel retry design input |
+| India/Korea/EU agents | GECCO community QD code | various MIT/Apache | Surveyed; no additional adoption this wave |
