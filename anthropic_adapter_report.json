@@ -1,0 +1,27 @@
+{
+  "upstream": "tryAGI/Anthropic (MIT), C# generated SDK",
+  "transport": "Ollama local by default; Anthropic API only with Doug's own ANTHROPIC_API_KEY",
+  "has_api_key": false,
+  "tool_schema_demo": {
+    "name": "_demo_tool",
+    "description": "Get the current weather in a given location.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "location": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "location"
+      ]
+    }
+  },
+  "token_estimate_demo": {
+    "input_tokens": 10,
+    "note": "rough estimate, labelled as such"
+  }
+}

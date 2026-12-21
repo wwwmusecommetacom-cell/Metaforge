@@ -67,3 +67,6 @@ google-cloud:
 
 genai-ollama:
 	python3 genai_ollama.py
+
+anthropic:
+	python3 anthropic_adapter.py

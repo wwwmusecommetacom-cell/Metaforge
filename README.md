@@ -190,6 +190,9 @@ See `CONSCIOUSNESS.md` (charter) and `RESEARCH_NOTES.md` (sources).
 - `genai_ollama.py` — google.genai Client shape rewired to local
   Ollama: conscience gate, audit hash, honest availability.
   `make genai-ollama`
+- `anthropic_adapter.py` — Anthropic Messages shape + tool-schema
+  generation (tryAGI/Anthropic ideas), Ollama transport.
+  `make anthropic`
 - `deepseek_gifts.py` — world model, PC-lite causal discovery,
   language grounder, calibrated confidence, from DeepSeek's draft.
   `make deepseek`
