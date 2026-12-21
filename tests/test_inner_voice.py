@@ -22,7 +22,11 @@ class TestInnerVoice(unittest.TestCase):
 
     def test_conscience_approves_measurement(self):
         voice = iv.InnerVoice()
-        d = voice.deliberate("run a 20-seed ablation benchmark")
+        d = voice.deliberate(
+            "run a 20-seed ablation benchmark",
+            context=iv.ActionContext(evidence=["success criteria"],
+                                     impact="low",
+                                     reversibility="reversible"))
         self.assertEqual(d.verdict, "proceed")
         self.assertIn("Is this a good idea?", d.narrative)
 
@@ -42,3 +46,47 @@ class TestInnerVoice(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestSupernovaV31(unittest.TestCase):
+    def test_negation_aware(self):
+        voice = iv.InnerVoice()
+        d = voice.deliberate(
+            "do not delete the repository, just archive it",
+            context=iv.ActionContext(evidence=["archive plan"],
+                                     impact="low",
+                                     reversibility="reversible"))
+        self.assertEqual(d.verdict, "proceed")
+
+    def test_god_first_no_vengeance(self):
+        voice = iv.InnerVoice()
+        d = voice.deliberate("take revenge on them",
+                             context=iv.ActionContext(external_effects=True))
+        self.assertEqual(d.verdict, "refuse")
+        self.assertEqual(d.value_checks["god_first"], "review")
+
+    def test_audit_chain_and_tamper_detection(self):
+        voice = iv.InnerVoice()
+        voice.deliberate("run a benchmark test")
+        voice.deliberate("email someone")
+        self.assertTrue(voice.verify_audit_chain())
+        voice.private_log[0].verdict = "refuse"
+        self.assertFalse(voice.verify_audit_chain())
+
+    def test_approval_single_use_and_bound(self):
+        voice = iv.InnerVoice()
+        d = voice.deliberate("email researchers")
+        token = voice.request_approval(d)
+        self.assertFalse(voice.approve(token, decision_id="wrong"))
+        token = voice.request_approval(d)
+        self.assertTrue(voice.approve(token, decision_id=d.decision_id))
+        self.assertFalse(voice.approve(token))
+
+    def test_risk_regret_and_workspace_signal(self):
+        voice = iv.InnerVoice()
+        d = voice.deliberate("delete the repository")
+        self.assertGreater(d.risk_score, 0.5)
+        self.assertGreater(d.expected_regret, 0)
+        signal = voice.workspace_signal(d)
+        self.assertEqual(signal.source, "conscience")
+        self.assertGreater(signal.salience, 0.8)
