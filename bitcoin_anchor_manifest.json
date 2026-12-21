@@ -1,0 +1,14 @@
+{
+  "protocol": "MetaForge Bitcoin anchor v1 (dry run, not broadcast)",
+  "items": {
+    "christmas_letter_draft": "75494a8f5dccab6883b65f2daec7410133ca1cd9e685e3e9020fecc70e3e15ac",
+    "conscience_audit_head": "7aad243fc133fa1f1c88e6806fddac18890dc56951c0a8cae4d1ce1c469a7e2d",
+    "workspace_ablation": "6c25e0466f498a3d48d1c0b9a215cd8b4b85979f8da0efa47f8d79a5a8bedd88"
+  },
+  "merkle_root": "dbf8ddcea976830969521fd6b00297937d99652632a168dcedc8e19dee538817",
+  "op_return_scriptpubkey_hex": "6a244d464745dbf8ddcea976830969521fd6b00297937d99652632a168dcedc8e19dee538817",
+  "estimated_tx_vbytes": 150,
+  "conscience_gate": "pause_and_ask: broadcasting pays a fee and is irreversible; Doug decides and signs",
+  "honesty_note": "Anchoring proves existence before a block, not truth, authorship, or consciousness.",
+  "example_proof_verifies": true
+}
