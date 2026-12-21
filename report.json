@@ -1,0 +1,62 @@
+{
+  "seed": 7,
+  "results": [
+    {
+      "task": "quadratic_law",
+      "description": "discover a polynomial law from samples",
+      "discovered_program": "((x - ((x - -0.5) * (-2 / x))) * x)",
+      "program_size": 11,
+      "train_fitness": 0.9891,
+      "held_out_test_fitness": 0.9891,
+      "reflection_log": [
+        "gen 15: no improvement for 8 generations (diversity 82%); raising mutation pressure and favouring operators the meta-learner rates highest",
+        "gen 16: progress resumed; mutation pressure back to normal",
+        "gen 41: no improvement for 8 generations (diversity 78%); raising mutation pressure and favouring operators the meta-learner rates highest",
+        "gen 46: progress resumed; mutation pressure back to normal",
+        "gen 54: no improvement for 8 generations (diversity 75%); raising mutation pressure and favouring operators the meta-learner rates highest"
+      ]
+    },
+    {
+      "task": "wave_plus_trend",
+      "description": "discover a periodic signal with a trend",
+      "discovered_program": "(0.536 * ((cos(0.39) * (x + sin(x))) + sin(x)))",
+      "program_size": 12,
+      "train_fitness": 0.9878,
+      "held_out_test_fitness": 0.9877,
+      "reflection_log": []
+    },
+    {
+      "task": "bell_curve",
+      "description": "discover a peaked response curve",
+      "discovered_program": "cos((x / -1.74))",
+      "program_size": 4,
+      "train_fitness": 0.9578,
+      "held_out_test_fitness": 0.9306,
+      "reflection_log": [
+        "gen 14: no improvement for 8 generations (diversity 2%); raising mutation pressure and favouring operators the meta-learner rates highest",
+        "gen 20: progress resumed; mutation pressure back to normal",
+        "gen 28: no improvement for 8 generations (diversity 5%); raising mutation pressure and favouring operators the meta-learner rates highest",
+        "gen 56: progress resumed; mutation pressure back to normal"
+      ]
+    }
+  ],
+  "meta_learner": {
+    "subtree_mutation": {
+      "pulls": 1257,
+      "mean_reward": -0.0884
+    },
+    "const_tuning": {
+      "pulls": 7517,
+      "mean_reward": -0.0463
+    },
+    "crossover": {
+      "pulls": 2553,
+      "mean_reward": -0.0603
+    },
+    "simplify": {
+      "pulls": 8473,
+      "mean_reward": -0.0335
+    }
+  },
+  "honesty_note": "Prototype research code. Results are measured on held-out data; no claim of general superintelligence. Human review required before acting on any output."
+}
