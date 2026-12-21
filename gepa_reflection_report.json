@@ -1,0 +1,131 @@
+{
+  "seeds": 3,
+  "generations": 40,
+  "rows": [
+    {
+      "seed": 0,
+      "task": "quadratic_law",
+      "baseline": 0.8556,
+      "reflective": 0.97,
+      "gepa": 0.975
+    },
+    {
+      "seed": 0,
+      "task": "wave_plus_trend",
+      "baseline": 0.9921,
+      "reflective": 0.9709,
+      "gepa": 0.994
+    },
+    {
+      "seed": 0,
+      "task": "bell_curve",
+      "baseline": 0.9363,
+      "reflective": 0.98,
+      "gepa": 0.9869
+    },
+    {
+      "seed": 1,
+      "task": "quadratic_law",
+      "baseline": 0.9908,
+      "reflective": 0.991,
+      "gepa": 0.9911
+    },
+    {
+      "seed": 1,
+      "task": "wave_plus_trend",
+      "baseline": 0.9381,
+      "reflective": 0.9866,
+      "gepa": 0.994
+    },
+    {
+      "seed": 1,
+      "task": "bell_curve",
+      "baseline": 0.9884,
+      "reflective": 0.989,
+      "gepa": 0.9857
+    },
+    {
+      "seed": 2,
+      "task": "quadratic_law",
+      "baseline": 0.9862,
+      "reflective": 0.9907,
+      "gepa": 0.9901
+    },
+    {
+      "seed": 2,
+      "task": "wave_plus_trend",
+      "baseline": 0.9414,
+      "reflective": 0.9893,
+      "gepa": 0.9921
+    },
+    {
+      "seed": 2,
+      "task": "bell_curve",
+      "baseline": 0.922,
+      "reflective": 0.9825,
+      "gepa": 0.9835
+    }
+  ],
+  "mean_held_out": {
+    "baseline": 0.9501,
+    "reflective": 0.9833,
+    "gepa": 0.988
+  },
+  "comparisons": {
+    "reflective_vs_baseline": {
+      "mean_delta": 0.0332,
+      "median_delta": 0.0437,
+      "bootstrap_95_ci": {
+        "mean": 0.0332,
+        "median": 0.0437,
+        "ci_low": 0.0088,
+        "ci_high": 0.058,
+        "n": 9,
+        "confidence": 0.95
+      },
+      "sign_test": {
+        "wins": 6,
+        "losses": 1,
+        "ties": 2,
+        "p_value": 0.125
+      }
+    },
+    "gepa_vs_baseline": {
+      "mean_delta": 0.0379,
+      "median_delta": 0.0506,
+      "bootstrap_95_ci": {
+        "mean": 0.0379,
+        "median": 0.0506,
+        "ci_low": 0.0131,
+        "ci_high": 0.0629,
+        "n": 9,
+        "confidence": 0.95
+      },
+      "sign_test": {
+        "wins": 7,
+        "losses": 1,
+        "ties": 1,
+        "p_value": 0.0703
+      }
+    },
+    "gepa_vs_reflective": {
+      "mean_delta": 0.0047,
+      "median_delta": 0.0028,
+      "bootstrap_95_ci": {
+        "mean": 0.0047,
+        "median": 0.0028,
+        "ci_low": 0.0005,
+        "ci_high": 0.0099,
+        "n": 9,
+        "confidence": 0.95
+      },
+      "sign_test": {
+        "wins": 5,
+        "losses": 1,
+        "ties": 3,
+        "p_value": 0.2188
+      }
+    }
+  },
+  "honesty_note": "Paired seeds, identical task data, equal generations/population, no fragment warm-up for either reflective arm. GEPA arm spends extra train evaluations on per-instance scoring and minibatch gates, so wall-clock cost is higher at equal generations; that cost is reported, not hidden. Held-out only."
+}
