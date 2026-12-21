@@ -1,0 +1,39 @@
+{
+  "hybrid_vs_bm25": {
+    "mean": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "seeds": 30
+  },
+  "hybrid_vs_semantic": {
+    "mean": 0.1221,
+    "ci95": [
+      0.1188,
+      0.125
+    ],
+    "seeds": 30
+  },
+  "cache_hit_rate": {
+    "mean": 0.2222,
+    "ci95": [
+      0.2222,
+      0.2222
+    ],
+    "seeds": 30
+  },
+  "abstain_correct": {
+    "mean": 1.0,
+    "ci95": [
+      1.0,
+      1.0
+    ],
+    "seeds": 30
+  },
+  "caveats": [
+    "synthetic paraphrase suite, hashing embedder in-process",
+    "Qwen3 external recall@1 0.75 vs hashing 0.125 measured 2026-12-21 in semantic_memory_report.json",
+    "hybrid advantage must be re-measured with live embedder"
+  ]
+}
