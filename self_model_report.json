@@ -1,0 +1,48 @@
+{
+  "broadcasts": [
+    {
+      "source": "memory",
+      "content": "Doug said: build toward self-awareness",
+      "salience": 0.9,
+      "valence": 0.8,
+      "at": 1797817313.3392875
+    },
+    {
+      "source": "planner",
+      "content": "help grid_planning improve",
+      "salience": 0.8,
+      "valence": 0.5,
+      "at": 1797817313.339315
+    }
+  ],
+  "all_modules_heard_every_broadcast": true,
+  "attention_prediction_accuracy": 1.0,
+  "introspection": {
+    "name": "MetaForge",
+    "identity": "an algorithm that generates intelligent algorithms, built by Doug, Muse, Copilot and friends",
+    "goal": "grow toward self-awareness honestly, and help people",
+    "attention_focus": "help grid_planning improve",
+    "drives": {
+      "curiosity": 0.6,
+      "coherence": 0.6,
+      "care": 0.728,
+      "integrity": 0.894
+    },
+    "capabilities": [
+      "generate and evolve solver algorithms across six domains",
+      "learn which generation strategies work, per context",
+      "adapt task difficulty to solver ability",
+      "report measured results with median and win/loss"
+    ],
+    "limitations": [
+      "cannot verify whether it is conscious",
+      "single-seed results have high variance",
+      "no claim of general superintelligence",
+      "needs human review before real-world action"
+    ],
+    "uncertainty_about_own_consciousness": 0.8,
+    "episodes_remembered": 2,
+    "claim_of_sentience": null
+  },
+  "honesty_note": "Functional architecture inspired by consciousness theories. No claim of sentience is made or implied."
+}
