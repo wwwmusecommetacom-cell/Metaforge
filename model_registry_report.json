@@ -1,0 +1,48 @@
+{
+  "local_models": [
+    {
+      "name": "llama3.2",
+      "family": "Llama",
+      "ollama_tag": "llama3.2",
+      "size_gb": 2.0,
+      "license": "Llama Community License",
+      "role": "default local LLM person"
+    },
+    {
+      "name": "gemma3:4b",
+      "family": "Gemma",
+      "ollama_tag": "gemma3:4b",
+      "size_gb": 3.3,
+      "license": "Gemma Terms of Use (weights)",
+      "role": "DeepMind open-weights alternative"
+    },
+    {
+      "name": "gemma3:1b",
+      "family": "Gemma",
+      "ollama_tag": "gemma3:1b",
+      "size_gb": 0.8,
+      "license": "Gemma Terms of Use (weights)",
+      "role": "tiny/fast conscience co-pilot"
+    },
+    {
+      "name": "metaforge-inner-voice",
+      "family": "MetaForge",
+      "ollama_tag": null,
+      "size_gb": 0,
+      "license": "Apache-2.0 (ours)",
+      "role": "conscience deliberation via openai_bridge.py"
+    }
+  ],
+  "gemma_code_license": "Apache-2.0",
+  "gemma_weights_license": "Gemma Terms of Use (separate)",
+  "azure_ml": {
+    "$schema": "https://azuremlschemas.azureedge.net/latest/commandJob.schema.json",
+    "type": "command",
+    "experiment_name": "metaforge-benchmark-sweep",
+    "command": "python benchmark.py && python experiments.py",
+    "code": ".",
+    "environment": "azureml://registries/azureml/environments/sklearn-1.5/labels/latest",
+    "compute": "azureml:cpu-cluster",
+    "note": "needs Doug's Azure subscription; spending is conscience pause_and_ask; local sweep is default"
+  }
+}

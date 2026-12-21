@@ -76,3 +76,6 @@ agents:
 
 ide-neural:
 	python3 ide_neural.py
+
+models:
+	python3 model_registry.py

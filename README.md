@@ -197,6 +197,9 @@ See `CONSCIOUSNESS.md` (charter) and `RESEARCH_NOTES.md` (sources).
   episode memory (MongoDB Atlas config ready). `make agents`
 - `ide_neural.py` — Continue editor config (MetaForge + Ollama
   models) and TensorFlow recurrent-module adapter. `make ide-neural`
+- `model_registry.py` — local model registry (Llama, Gemma with
+  weights-license noted, MetaForge voice) + Azure ML job config.
+  `make models`
 - `deepseek_gifts.py` — world model, PC-lite causal discovery,
   language grounder, calibrated confidence, from DeepSeek's draft.
   `make deepseek`
