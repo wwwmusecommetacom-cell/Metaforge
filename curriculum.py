@@ -52,6 +52,24 @@ def make_wave_task(rng: random.Random, difficulty: float) -> Task:
                 f"generated wave task (difficulty {difficulty:.2f})",
                 pts[:40], pts[40:])
 
+def make_polynomial_task(rng: random.Random, difficulty: float) -> Task:
+    """Expression task that combines polynomial degree and noise with difficulty."""
+    degree = 2 + int(difficulty * 4)
+    span = 2 + 2 * difficulty
+    noise = 0.02 + 0.08 * difficulty
+    coefficients = [rng.uniform(-1.5, 1.5) for _ in range(degree)]
+
+    def fn(x):
+        value = sum(coefficient * (x ** power)
+                    for power, coefficient in enumerate(coefficients))
+        value += rng.gauss(0.0, noise)
+        return value
+
+    pts = [(x := rng.uniform(-span, span), fn(x)) for _ in range(60)]
+    return Task(f"polynomial_difficulty_{difficulty:.2f}",
+                f"generated polynomial task (degree {degree}, difficulty {difficulty:.2f})",
+                pts[:40], pts[40:])
+
 
 def run_curriculum(seed: int = 7, rounds: int = 8,
                    generations: int = 35) -> dict:
@@ -60,7 +78,9 @@ def run_curriculum(seed: int = 7, rounds: int = 8,
     adapter = DifficultyAdapter()
     log = []
     for round_no in range(rounds):
-        task = make_wave_task(rng, adapter.difficulty)
+        task = (make_polynomial_task(rng, adapter.difficulty)
+                if round_no % 2 else
+                make_wave_task(rng, adapter.difficulty))
         result = evolve(task, bandit, rng, generations=generations)
         fitness = result["held_out_test_fitness"]
         log.append({"round": round_no,

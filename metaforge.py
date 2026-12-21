@@ -25,6 +25,7 @@ Run:  python3 metaforge.py --seed 7 --generations 60
 from __future__ import annotations
 
 import argparse, copy, json, math, random, statistics
+from pathlib import Path
 from dataclasses import dataclass, field
 
 # ---------------------------------------------------------------- programs
@@ -146,6 +147,7 @@ class OperatorBandit:
     epsilon: float = 0.15
     _reward_ema: float = 0.0
     _updates: int = 0
+    strategy_library: dict = field(default_factory=dict)
 
     def _ctx_stats(self, ctx):
         return self.contexts.setdefault(
@@ -209,9 +211,145 @@ class OperatorBandit:
                       for k, v in stats.items() if v[0] > 0}
                 for ctx, stats in sorted(self.contexts.items())}
 
+    def choose_strategy(self, rng: random.Random, contexts: list = None,
+                        replay_probability: float = 0.15):
+        """Replay a learned, successful operator sequence when it is supported."""
+        if rng.random() >= replay_probability or not contexts:
+            return None
+        candidates = []
+        for ctx in contexts:
+            library = self.strategy_library.get(ctx, {})
+            for sequence, values in library.items():
+                pulls, reward = values
+                if pulls >= 8:
+                    candidates.append((reward / pulls, pulls,
+                                       tuple(sequence.split(">"))))
+        if not candidates:
+            return None
+        best = max(candidates, key=lambda item: (item[0] / (1.0 + 25.0 / item[1]),
+                                                  item[1]))
+        return best[2]
+
+    def record_strategy(self, contexts: list, sequence: tuple,
+                        improvement: float) -> None:
+        clipped = max(-0.1, min(1.0, improvement * 5))
+        if not contexts:
+            return
+        for ctx in contexts:
+            library = self.strategy_library.setdefault(ctx, {})
+            sequence_key = ">".join(sequence)
+            values = library.setdefault(sequence_key, [0, 0.0])
+            values[0] += 1
+            values[1] += clipped
+
+    def to_dict(self) -> dict:
+        """Return a versioned, portable snapshot of learned meta-memory."""
+        return {
+            "schema": "metaforge-meta-memory",
+            "version": 1,
+            "pulls": dict(self.pulls),
+            "reward": dict(self.reward),
+            "contexts": copy.deepcopy(self.contexts),
+            "contextual": self.contextual,
+            "epsilon": self.epsilon,
+            "_reward_ema": self._reward_ema,
+            "_updates": self._updates,
+            "strategy_library": copy.deepcopy(self.strategy_library),
+        }
+
+    @classmethod
+    def from_dict(cls, data: dict) -> "OperatorBandit":
+        """Restore a snapshot, rejecting incompatible or malformed memory."""
+        if not isinstance(data, dict) or data.get("schema") != "metaforge-meta-memory":
+            raise ValueError("Not a MetaForge meta-memory snapshot")
+        if data.get("version") != 1:
+            raise ValueError(f"Unsupported meta-memory schema: {data.get('version')}")
+        pulls = data.get("pulls")
+        reward = data.get("reward")
+        contexts = data.get("contexts")
+        if not isinstance(pulls, dict) or set(pulls) != set(OPERATORS):
+            raise ValueError("Meta-memory pulls do not match the operator vocabulary")
+        if not isinstance(reward, dict) or set(reward) != set(OPERATORS):
+            raise ValueError("Meta-memory rewards do not match the operator vocabulary")
+        if not isinstance(contexts, dict):
+            raise ValueError("Meta-memory contexts must be a dictionary")
+        for op in OPERATORS:
+            if not isinstance(pulls[op], int) or pulls[op] < 0:
+                raise ValueError(f"Invalid pull count for {op}")
+            if not isinstance(reward[op], (int, float)) or not math.isfinite(reward[op]):
+                raise ValueError(f"Invalid reward for {op}")
+        for ctx, stats in contexts.items():
+            if not isinstance(ctx, str) or not isinstance(stats, dict):
+                raise ValueError("Invalid contextual meta-memory entry")
+            for op in OPERATORS:
+                values = stats.get(op)
+                if not isinstance(values, list) or len(values) != 2:
+                    raise ValueError(f"Invalid context statistics for {op}")
+                if not isinstance(values[0], int) or values[0] < 0:
+                    raise ValueError(f"Invalid context pulls for {op}")
+                if not isinstance(values[1], (int, float)) or not math.isfinite(values[1]):
+                    raise ValueError(f"Invalid context reward for {op}")
+        strategy_library = data.get("strategy_library", {})
+        if not isinstance(strategy_library, dict):
+            raise ValueError("Meta-memory strategy library must be a dictionary")
+        for ctx, strategies in strategy_library.items():
+            if not isinstance(ctx, str) or not isinstance(strategies, dict):
+                raise ValueError("Invalid strategy library context")
+            for sequence, values in strategies.items():
+                if not isinstance(sequence, str):
+                    raise ValueError("Invalid strategy sequence")
+                sequence_ops = tuple(sequence.split(">"))
+                if not sequence_ops or any(op not in OPERATORS for op in sequence_ops):
+                    raise ValueError("Strategy sequence contains an unknown operator")
+                if not isinstance(values, list) or len(values) != 2:
+                    raise ValueError("Invalid strategy library reward")
+                if not isinstance(values[0], int) or values[0] < 0:
+                    raise ValueError("Invalid strategy pull count")
+                if not isinstance(values[1], (int, float)) or not math.isfinite(values[1]):
+                    raise ValueError("Invalid strategy reward")
+        epsilon = data.get("epsilon", 0.15)
+        if not isinstance(epsilon, (int, float)) or not 0.05 <= epsilon <= 0.35:
+            raise ValueError("Meta-memory epsilon is outside [0.05, 0.35]")
+        return cls(
+            pulls=dict(pulls),
+            reward=dict(reward),
+            contexts=copy.deepcopy(contexts),
+            contextual=bool(data.get("contextual", True)),
+            epsilon=float(epsilon),
+            _reward_ema=float(data.get("_reward_ema", 0.0)),
+            _updates=int(data.get("_updates", 0)),
+            strategy_library=copy.deepcopy(strategy_library),
+        )
+
+    def save(self, path) -> None:
+        """Atomically write meta-memory so interrupted runs do not corrupt it."""
+        destination = Path(path)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        temp = destination.with_suffix(destination.suffix + ".tmp")
+        temp.write_text(json.dumps(self.to_dict(), indent=2) + "\n", encoding="utf-8")
+        temp.replace(destination)
+
+    @classmethod
+    def load(cls, path) -> "OperatorBandit":
+        """Load and validate a meta-memory snapshot."""
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+        return cls.from_dict(data)
+
 def search_phase(generation: int, generations: int) -> str:
     frac = generation / max(1, generations)
     return "early" if frac < 0.33 else "mid" if frac < 0.75 else "late"
+
+def expression_descriptor(prog) -> tuple:
+    """Map a program to a quality-diversity behavior bin."""
+    all_nodes = [node for _, node in _paths(prog)]
+    unary = sum(1 for node in all_nodes if node[0] in UNARY)
+    nonlinear = sum(1 for node in all_nodes
+                     if node[0] in ("sin", "cos", "sq", "pdiv"))
+    node_count = len(all_nodes)
+    unary_bucket = "none" if unary == 0 else "low" if unary < 3 else "high"
+    nonlinear_bucket = "none" if nonlinear == 0 else "low" if nonlinear < 3 else "high"
+    size_bucket = "small" if node_count < 5 else "medium" if node_count < 11 else "large"
+    return size_bucket, unary_bucket, nonlinear_bucket
 
 # ------------------------------------------------------------------- tasks
 @dataclass
@@ -262,9 +400,9 @@ def evolve(task: Task, bandit: OperatorBandit, rng: random.Random,
     # mates are sometimes drawn from the archive (dynamic diversity).
     archive = {}
     def archive_add(fit, prog):
-        bucket = min(size(prog) // 4, 8)
-        if bucket not in archive or fit > archive[bucket][0]:
-            archive[bucket] = (fit, prog)
+        descriptor = expression_descriptor(prog)
+        if descriptor not in archive or fit > archive[descriptor][0]:
+            archive[descriptor] = (fit, prog)
     for fit, prog in scored[:20]:
         archive_add(fit, prog)
 
@@ -280,12 +418,23 @@ def evolve(task: Task, bandit: OperatorBandit, rng: random.Random,
             phase = search_phase(gen, generations)
             contexts = ["expression", f"expression:{phase}",
                         f"{task.name}:{phase}"]
-            op_name = bandit.choose(rng, contexts=contexts)
-            child = OPERATORS[op_name](rng, copy.deepcopy(parent), mate)
+            strategy = bandit.choose_strategy(rng, contexts)
+            if strategy is None:
+                op_name = bandit.choose(rng, contexts=contexts)
+                strategy = (op_name,)
+                if rng.random() < 0.15:
+                    second = bandit.choose(rng, contexts=contexts)
+                    strategy = (op_name, second)
+            else:
+                op_name = strategy[0]
+            child = copy.deepcopy(parent)
+            for step in strategy:
+                child = OPERATORS[step](rng, child, mate)
             if mutation_pressure > 1.0 and rng.random() < 0.4:
                 child = op_subtree_mutation(rng, child)  # extra shake-up
             child_fit = fitness(child, task.train)
             bandit.update(op_name, child_fit - parent_fit, contexts=contexts)
+            bandit.record_strategy(contexts, strategy, child_fit - parent_fit)
             children.append(child)
 
         scored = sorted(((fitness(p, task.train), p) for p in children),

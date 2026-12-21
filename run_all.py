@@ -16,9 +16,12 @@ from domains import evolve_weights, make_weight_tasks
 from metaforge import OperatorBandit, evolve, make_tasks
 
 
-def run(seed: int, generations: int) -> dict:
+def run(seed: int, generations: int, memory_path: str = None) -> dict:
     rng = random.Random(seed)
-    bandit = OperatorBandit()  # shared: learning transfers across domains
+    if memory_path:
+        bandit = OperatorBandit.load(memory_path)
+    else:
+        bandit = OperatorBandit()  # shared: learning transfers across domains
     results = []
     for task in make_tasks(rng):
         print(f"generating solvers: {task.name}")
@@ -27,7 +30,9 @@ def run(seed: int, generations: int) -> dict:
         print(f"generating heuristics: {task.name}")
         results.append(evolve_weights(task, bandit, rng, generations=generations))
     return {"seed": seed, "generations_per_task": generations,
-            "results": results, "meta_learner": bandit.summary()}
+            "results": results, "meta_learner": bandit.summary(),
+            "context_summary": bandit.context_summary(),
+            "meta_memory": bandit.to_dict()}
 
 
 def write_report(report: dict, md_path="REPORT.md", json_path="report.json"):
@@ -66,8 +71,17 @@ def main():
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--generations", type=int, default=60)
     ap.add_argument("--quick", action="store_true", help="fast smoke run")
+    ap.add_argument("--memory-in", default=None,
+                    help="load a MetaForge meta-memory JSON snapshot")
+    ap.add_argument("--memory-out", default=None,
+                    help="save meta-memory after the run")
     args = ap.parse_args()
-    report = run(args.seed, 15 if args.quick else args.generations)
+    report = run(args.seed, 15 if args.quick else args.generations,
+                 memory_path=args.memory_in)
+    if args.memory_out:
+        from metaforge import OperatorBandit
+        memory = OperatorBandit.from_dict(report["meta_memory"])
+        memory.save(args.memory_out)
     write_report(report)
     for r in report["results"]:
         print(f"{r['task']:24s} held-out={r['held_out_test_fitness']}")

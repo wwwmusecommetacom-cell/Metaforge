@@ -73,23 +73,57 @@ def evolve_weights(task: WeightTask, bandit: OperatorBandit, rng: random.Random,
                     reverse=True, key=lambda t: t[0])
     best_fit, best = scored[0]
     reflection_log, stale, pressure = [], 0, 1.0
+    archive = {}
+
+    def weight_descriptor(weights):
+        sparse = sum(1 for w in weights if abs(w) < 0.25)
+        positive = sum(1 for w in weights if w > 0.25)
+        negative = sum(1 for w in weights if w < -0.25)
+        magnitude = statistics.fmean(abs(w) for w in weights)
+        return (min(sparse, 2), min(positive, 2), min(negative, 2),
+                "low" if magnitude < 0.7 else "mid" if magnitude < 1.4 else "high")
+
+    def archive_add(fitness, weights):
+        descriptor = weight_descriptor(weights)
+        if descriptor not in archive or fitness > archive[descriptor][0]:
+            archive[descriptor] = (fitness, weights)
+
+    for fitness, weights in scored[:20]:
+        archive_add(fitness, weights)
 
     for gen in range(generations):
         children = [list(g) for _, g in scored[:10]]
         while len(children) < population:
             parent_fit, parent = rng.choice(scored[:35])
-            mate = rng.choice(scored[:35])[1]
+            if archive and rng.random() < 0.25:
+                mate = rng.choice(list(archive.values()))[1]
+            else:
+                mate = rng.choice(scored[:35])[1]
             phase = search_phase(gen, generations)
             contexts = ["weights", f"weights:{phase}",
                         f"{task.name}:{phase}"]
-            op_name = bandit.choose(rng, contexts=contexts)
-            child = WEIGHT_OPERATORS[op_name](rng, copy.deepcopy(parent), mate)
+            strategy = bandit.choose_strategy(rng, contexts)
+            if strategy is None:
+                op_name = bandit.choose(rng, contexts=contexts)
+                strategy = (op_name,)
+                if rng.random() < 0.15:
+                    second = bandit.choose(rng, contexts=contexts)
+                    strategy = (op_name, second)
+            else:
+                op_name = strategy[0]
+            child = copy.deepcopy(parent)
+            for step in strategy:
+                child = WEIGHT_OPERATORS[step](rng, child, mate)
             if pressure > 1.0 and rng.random() < 0.4:
                 child = _explore(rng, child)
-            bandit.update(op_name, task.evaluate(child, "train") - parent_fit, contexts=contexts)
+            child_fit = task.evaluate(child, "train")
+            bandit.update(op_name, child_fit - parent_fit, contexts=contexts)
+            bandit.record_strategy(contexts, strategy, child_fit - parent_fit)
             children.append(child)
         scored = sorted(((task.evaluate(g, "train"), g) for g in children),
                         reverse=True, key=lambda t: t[0])
+        for fitness, weights in scored[:20]:
+            archive_add(fitness, weights)
         if scored[0][0] > best_fit + 1e-6:
             best_fit, best, stale = scored[0][0], scored[0][1], 0
             if pressure > 1.0:
@@ -112,6 +146,7 @@ def evolve_weights(task: WeightTask, bandit: OperatorBandit, rng: random.Random,
         "held_out_test_fitness": round(task.evaluate(best, "test"), 4),
         "naive_baseline_test_fitness": round(task.evaluate(
             [1.0] + [0.0] * (task.dim - 1), "test"), 4),
+        "archive_size": len(archive),
         "reflection_log": reflection_log,
     }
 

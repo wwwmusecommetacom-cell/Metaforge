@@ -33,6 +33,14 @@ class TestDomains(unittest.TestCase):
                          {"explore", "tune", "recombine", "simplify"})
         self.assertGreater(sum(s["pulls"] for s in bandit.summary().values()), 0)
 
+    def test_weight_evolution_reports_quality_diversity_archive(self):
+        rng = random.Random(9)
+        task = domains.make_knapsack(rng)
+        result = domains.evolve_weights(
+            task, OperatorBandit(), rng, generations=5)
+        self.assertIn("archive_size", result)
+        self.assertGreater(result["archive_size"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

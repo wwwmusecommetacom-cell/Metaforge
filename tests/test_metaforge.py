@@ -1,5 +1,6 @@
 import random, sys, unittest
 from pathlib import Path
+import tempfile
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
@@ -46,6 +47,48 @@ class TestMetaForge(unittest.TestCase):
 
         self.assertTrue(
             any("low diversity" in line for line in result["reflection_log"]))
+
+    def test_meta_memory_round_trip_preserves_learning(self):
+        bandit = mf.OperatorBandit()
+        bandit.update("recombine", 0.2, contexts=["weights:late"])
+        bandit.update("explore", -0.05, contexts=["weights:late"])
+        for _ in range(10):
+            bandit.record_strategy(
+                ["weights:late"], ("explore", "tune"), 0.2)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "memory.json"
+            bandit.save(path)
+            restored = mf.OperatorBandit.load(path)
+        self.assertEqual(restored.to_dict(), bandit.to_dict())
+
+    def test_invalid_meta_memory_snapshot_is_rejected(self):
+        with self.assertRaises(ValueError):
+            mf.OperatorBandit.from_dict({"schema": "other", "version": 1})
+
+    def test_expression_archive_descriptor_is_stable(self):
+        small = ("var",)
+        complex_prog = ("add",
+                        ("sin", ("var",)),
+                        ("mul", ("const", 1.0), ("cos", ("var",))))
+        small_descriptor = mf.expression_descriptor(small)
+        complex_descriptor = mf.expression_descriptor(complex_prog)
+        self.assertEqual(small_descriptor, mf.expression_descriptor(("var",)))
+        self.assertNotEqual(small_descriptor, complex_descriptor)
+
+    def test_successful_operator_sequences_are_replayed(self):
+        bandit = mf.OperatorBandit()
+        contexts = ["expression:late"]
+        for _ in range(12):
+            bandit.record_strategy(
+                contexts, ("explore", "simplify"), 0.2)
+        rng = random.Random(0)
+        replayed = None
+        for _ in range(30):
+            replayed = bandit.choose_strategy(
+                rng, contexts, replay_probability=1.0)
+            if replayed:
+                break
+        self.assertEqual(replayed, ("explore", "simplify"))
 
 
 if __name__ == "__main__":

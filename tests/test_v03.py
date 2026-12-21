@@ -42,6 +42,12 @@ class TestCurriculum(unittest.TestCase):
         adapter2.update(0.1)
         self.assertLess(adapter2.difficulty, 0.5)
 
+    def test_generated_polynomial_task_tracks_difficulty(self):
+        low = curriculum.make_polynomial_task(random.Random(1), 0.1)
+        high = curriculum.make_polynomial_task(random.Random(1), 0.9)
+        self.assertIn("difficulty 0.10", low.description)
+        self.assertIn("difficulty 0.90", high.description)
+
 
 class TestAutomationOutputs(unittest.TestCase):
     REPORT = {"results": [

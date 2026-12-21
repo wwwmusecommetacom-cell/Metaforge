@@ -68,11 +68,12 @@ claim this project exists to test at larger scale.
 ## Run it
 
 ```bash
-make test        # 13 unit tests
+make test        # unit tests
 make report      # all six domains -> REPORT.md
 make benchmark   # transfer experiment -> BENCHMARK.md
 make experiments # ablation: what actually helps?
 make curriculum  # dynamic difficulty co-adaptation
+make memory      # save a quick-run persistent meta-memory snapshot
 make dashboard   # dashboard.html from latest results
 make brief       # COPILOT_BRIEF.md for the next AI collaborator
 ```
@@ -107,6 +108,27 @@ No dependencies beyond the Python 3 standard library.
   `COPILOT_BRIEF.md` from the latest results, weakest domains first.
 - **Dashboard** (`dashboard.py`): self-contained HTML/SVG results page,
   regenerated from data.
+
+## v0.4: open-ended learning core
+
+- **Discovered strategy sequences.** MetaForge can compose the four
+  generation operators into reusable multi-step strategies, score them
+  contextually, and replay successful sequences.
+- **Quality-diversity search.** Expression programs are archived by
+  size, unary-operation use and nonlinear-operation use; weight genomes
+  are archived by sparsity, sign mix and magnitude. Archive elites are
+  used as parents alongside the fitness population.
+- **Persistent meta-memory.** Contextual bandit statistics, exploration
+  state and discovered sequences can be saved, validated and resumed.
+  `run_all.py --memory-in memory.json --memory-out memory.json` carries
+  learning between runs.
+- **Mixed curriculum.** The dynamic curriculum alternates between
+  harmonic-wave and generated-polynomial task families while adapting
+  difficulty from held-out solver fitness.
+
+These additions expand reusable learning and search diversity. They do
+not change MetaForge's honest scope: performance remains task-measured,
+held-out, and dependent on seeds and baselines.
 
 ## Honest limits
 
