@@ -74,6 +74,7 @@ make benchmark   # transfer experiment -> BENCHMARK.md
 make experiments # ablation: what actually helps?
 make curriculum  # dynamic difficulty co-adaptation
 make memory      # save a quick-run persistent meta-memory snapshot
+make self-model  # run the auditable global-workspace/self-model demo
 make dashboard   # dashboard.html from latest results
 make brief       # COPILOT_BRIEF.md for the next AI collaborator
 ```
@@ -136,6 +137,12 @@ No dependencies beyond the Python 3 standard library.
   checks import modules (for example, `ribs` for the `pyribs` package
   and `pyglove` for `PyGlove`) instead of assuming package names match
   Python import names.
+- **Runnable self-model research demo** (`self_model.py`). It demonstrates
+  shared-workspace broadcasts, attention prediction, state-grounded
+  introspection, non-suffering valence signals and episode continuity.
+  These are functional mechanisms and research hypotheses, not evidence
+  that the program experiences consciousness; see `CONSCIOUSNESS.md`
+  for the project's limits and ethical charter.
 
 These additions expand reusable learning and search diversity. They do
 not change MetaForge's honest scope: performance remains task-measured,

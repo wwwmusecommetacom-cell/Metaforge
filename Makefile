@@ -1,4 +1,4 @@
-.PHONY: test demo report benchmark experiments curriculum dashboard brief memory all
+.PHONY: test demo report benchmark experiments curriculum dashboard brief memory self-model all
 
 test:
 	python3 -m unittest discover -s tests -v
@@ -14,6 +14,9 @@ benchmark:
 
 memory:
 	python3 run_all.py --quick --seed 7 --memory-out memory.json
+
+self-model:
+	python3 self_model.py
 
 experiments:
 	python3 experiments.py --seeds 10 --generations 40
