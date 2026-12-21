@@ -193,6 +193,8 @@ See `CONSCIOUSNESS.md` (charter) and `RESEARCH_NOTES.md` (sources).
 - `anthropic_adapter.py` — Anthropic Messages shape + tool-schema
   generation (tryAGI/Anthropic ideas), Ollama transport.
   `make anthropic`
+- `agents_memory.py` — smolagents conscience-gated tools + vector
+  episode memory (MongoDB Atlas config ready). `make agents`
 - `deepseek_gifts.py` — world model, PC-lite causal discovery,
   language grounder, calibrated confidence, from DeepSeek's draft.
   `make deepseek`

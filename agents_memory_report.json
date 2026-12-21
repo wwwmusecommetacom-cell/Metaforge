@@ -1,0 +1,76 @@
+{
+  "smolagents": {
+    "available": false,
+    "reason": "No module named 'smolagents'",
+    "note": "adapter ready; pip install smolagents to run"
+  },
+  "tools": [
+    {
+      "name": "deliberate",
+      "description": "Ask MetaForge inner voice before taking an action.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "action"
+        ]
+      }
+    },
+    {
+      "name": "recall_episodes",
+      "description": "Recall relevant MetaForge episodes from vector memory.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  ],
+  "vector_memory_demo": [
+    {
+      "text": "Workspace steering improved bell curve fitness by 0.0104 over 20 seeds",
+      "metadata": {
+        "source": "2026-12-20 night"
+      },
+      "score": 0.0
+    },
+    {
+      "text": "Bitcoin anchoring dry run; broadcast is Doug decision and wallet",
+      "metadata": {
+        "source": "2026-12-20 night"
+      },
+      "score": 0.0
+    },
+    {
+      "text": "Ethereum cycle engine heartbeat; verified improvement rule",
+      "metadata": {
+        "source": "2026-12-20 night"
+      },
+      "score": 0.0
+    }
+  ],
+  "atlas": {
+    "index": {
+      "type": "vectorSearch",
+      "fields": [
+        {
+          "type": "vector",
+          "path": "embedding",
+          "numDimensions": 128,
+          "similarity": "cosine"
+        }
+      ]
+    },
+    "note": "create in Doug's Atlas cluster; connection string from MONGODB_URI env, never in code"
+  }
+}

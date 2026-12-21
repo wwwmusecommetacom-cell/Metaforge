@@ -70,3 +70,6 @@ genai-ollama:
 
 anthropic:
 	python3 anthropic_adapter.py
+
+agents:
+	python3 agents_memory.py
