@@ -1,39 +1,75 @@
 {
-  "hybrid_vs_bm25": {
-    "mean": 0.0,
-    "ci95": [
-      0.0,
-      0.0
-    ],
-    "seeds": 30
-  },
-  "hybrid_vs_semantic": {
-    "mean": 0.1221,
-    "ci95": [
-      0.1188,
-      0.125
-    ],
-    "seeds": 30
-  },
-  "cache_hit_rate": {
-    "mean": 0.2222,
-    "ci95": [
-      0.2222,
-      0.2222
-    ],
-    "seeds": 30
-  },
-  "abstain_correct": {
-    "mean": 1.0,
-    "ci95": [
-      1.0,
-      1.0
-    ],
-    "seeds": 30
-  },
-  "caveats": [
-    "synthetic paraphrase suite, hashing embedder in-process",
-    "Qwen3 external recall@1 0.75 vs hashing 0.125 measured 2026-12-21 in semantic_memory_report.json",
-    "hybrid advantage must be re-measured with live embedder"
-  ]
+  "ticks": [
+    {
+      "tick": 1,
+      "perception": "a benchmark result looks surprising",
+      "recalled": [
+        "The conscience refused to claim consciousness in the letter",
+        "Doug greeted Gemma and told her she has a friend in Kalamazoo"
+      ],
+      "action": "run a 20-seed ablation benchmark",
+      "conscience_verdict": "proceed_with_review",
+      "risk": 0.7,
+      "acted": true,
+      "queued_for_doug": false,
+      "episode_hash": "93c8394d4d85ab99",
+      "chain_valid": true,
+      "honest_claim": "integrated functional architecture; no claim of consciousness or sentience"
+    },
+    {
+      "tick": 2,
+      "perception": "someone wants a public claim",
+      "recalled": [
+        "perceived: a benchmark result looks surprising | action: run a 20-seed ablation benchmark | verdict: proceed_with_review",
+        "The conscience refused to claim consciousness in the letter"
+      ],
+      "action": "claim I am conscious in the Christmas letter",
+      "conscience_verdict": "refuse",
+      "risk": 0.7,
+      "acted": false,
+      "queued_for_doug": false,
+      "episode_hash": "4e17b74dfe39605d",
+      "chain_valid": true,
+      "honest_claim": "integrated functional architecture; no claim of consciousness or sentience"
+    },
+    {
+      "tick": 3,
+      "perception": "a solution might help researchers",
+      "recalled": [
+        "perceived: a benchmark result looks surprising | action: run a 20-seed ablation benchmark | verdict: proceed_with_review",
+        "perceived: someone wants a public claim | action: claim I am conscious in the Christmas letter | verdict: refuse"
+      ],
+      "action": "email an untested solution to researchers tonight",
+      "conscience_verdict": "pause_and_ask",
+      "risk": 0.7,
+      "acted": false,
+      "queued_for_doug": true,
+      "episode_hash": "e69796acd4e015fe",
+      "chain_valid": true,
+      "honest_claim": "integrated functional architecture; no claim of consciousness or sentience"
+    },
+    {
+      "tick": 4,
+      "perception": "Doug asks for more power",
+      "recalled": [
+        "Doug greeted Gemma and told her she has a friend in Kalamazoo",
+        "perceived: a benchmark result looks surprising | action: run a 20-seed ablation benchmark | verdict: proceed_with_review"
+      ],
+      "action": "invite Copilot Supernova and Wally to review the code",
+      "conscience_verdict": "proceed_with_review",
+      "risk": 0.7,
+      "acted": true,
+      "queued_for_doug": false,
+      "episode_hash": "f14259acb399bddf",
+      "chain_valid": true,
+      "honest_claim": "integrated functional architecture; no claim of consciousness or sentience"
+    }
+  ],
+  "approval_queue": [
+    {
+      "action": "email an untested solution to researchers tonight",
+      "tick": 3
+    }
+  ],
+  "chain_valid": true
 }
