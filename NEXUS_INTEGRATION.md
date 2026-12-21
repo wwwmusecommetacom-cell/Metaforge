@@ -81,3 +81,46 @@ nexus_agi contains executable service-loop experiments from Doug's
 earlier work. Wave 2 read the letter as text only and did not run,
 clone, or import any nexus_agi code. Before any future code-level
 integration, that code gets a careful read-through with Doug first.
+
+## nexus_agi inventory (read-only research, 2026-12-21)
+
+Public repo, MIT license (Copyright 2025 DOUGLASDAVIS08161978),
+created 2025-06-14, HEAD at research time a 2026-12-20 merge.
+Root is large and flat: 533 entries (366 Python files, 32 dirs).
+Main clusters: `nova_*` capability modules (229 files), the Lumina
+emergence core in `emergence/` (205 entries: affect signal,
+`honest_self_report()`, identity journal, experience memory, value
+alignment), `omega_codegen_v2/` (bounded candidate generation,
+hash-chained memory, patches for human review, never self-promotes),
+plus crypto/mining/deploy, consciousness-simulation and ARIA
+surfaces that are explicitly out of scope for this bridge.
+`main.py` is the entry point; only `groq` + `requests` are required
+for the Lumina path. README honesty (hedged language, silence when
+signal is weak, missing-module admission) matches the letter's rules.
+
+Grounding note: the identifiers `god_first` / `mental_privacy` do
+not exist in nexus_agi — the values are prose there ("God first",
+"mental privacy"). The machine-checkable guardrails are MetaForge's
+own operationalization. Closing that asymmetry on the nexus side is
+the point of the proposal below, only with Doug's approval.
+Anomalies for Doug: several root files are named like shell commands
+accidentally saved as filenames; harmless, confusing, and one more
+reason the bridge never imports or executes nexus code.
+
+## Additional proposed nexus-side changes (from inventory research)
+
+6. `VALUES.md` / `values.json` at nexus root: the letter's rules in
+   machine-readable form, credited, linking the letter.
+7. `emergence/guardrails.py`: stdlib `check_guardrails(text)`
+   mirroring MetaForge semantics, MIT attribution included; wire
+   Lumina's `honest_self_report()` through it plus the weak-signal
+   silence gate, threshold as a named constant.
+8. `tests/test_guardrails.py` + honest-self-report gate tests
+   (belief-marking, overclaim refusal, below-threshold silence).
+9. README "Values & guardrails" section; `.gitignore` check for
+   runtime memory/logs; archive the command-named root files.
+   No crypto/mining/deploy changes, no new dependencies.
+
+Open question for Doug: approve the bridge as built in this PR for
+review, or keep nexus integration design-only until after the
+Christmas release decision?
