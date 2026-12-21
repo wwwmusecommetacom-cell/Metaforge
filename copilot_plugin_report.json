@@ -1,0 +1,14 @@
+{
+  "valid": true,
+  "missing_fields": [],
+  "skills": [
+    "anchor",
+    "benchmark",
+    "consciousness-scorecard",
+    "cycle",
+    "deliberate",
+    "train-datasets"
+  ],
+  "plugin": "metaforge",
+  "version": "0.5.0"
+}

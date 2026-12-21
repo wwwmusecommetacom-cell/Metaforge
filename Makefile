@@ -58,3 +58,6 @@ bridge:
 
 external:
 	python3 external_integrations.py
+
+plugin:
+	python3 copilot_plugin.py

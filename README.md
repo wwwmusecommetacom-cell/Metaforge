@@ -180,6 +180,9 @@ See `CONSCIOUSNESS.md` (charter) and `RESEARCH_NOTES.md` (sources).
   door (inner voice as an OpenAI-compatible model), Colab MCP,
   Google Analytics MCP, Edge TPU detection. `make bridge`,
   `make external`
+- `copilot_plugin.py` + `plugins/metaforge/` — MetaForge generated
+  as a Copilot plugin (6 skills, conscience hook, MCP bridges),
+  per github/copilot-plugins. `make plugin`
 - `deepseek_gifts.py` — world model, PC-lite causal discovery,
   language grounder, calibrated confidence, from DeepSeek's draft.
   `make deepseek`

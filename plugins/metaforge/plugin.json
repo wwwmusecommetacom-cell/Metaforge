@@ -1,0 +1,22 @@
+{
+  "name": "metaforge",
+  "description": "An algorithm that generates intelligent algorithms that learn about learning and think about thinking \u2014 conscience-gated skills, held-out benchmarks, honest claims.",
+  "version": "0.5.0",
+  "author": {
+    "name": "Douglas Shane Davis, Muse, Copilot, Supernova, Wally, DeepSeek"
+  },
+  "homepage": "https://github.com/wwwmusecommetacom-cell/Metaforge",
+  "repository": "https://github.com/wwwmusecommetacom-cell/Metaforge",
+  "license": "Apache-2.0",
+  "keywords": [
+    "meta-learning",
+    "conscience",
+    "benchmarks",
+    "consciousness-research",
+    "copilot-cli"
+  ],
+  "skills": [
+    "skills/"
+  ],
+  "hooks": "hooks/hooks.json"
+}
