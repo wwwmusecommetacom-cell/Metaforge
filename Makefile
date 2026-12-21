@@ -52,3 +52,9 @@ cycles:
 
 hf:
 	python3 hf_integrations.py
+
+bridge:
+	python3 openai_bridge.py
+
+external:
+	python3 external_integrations.py

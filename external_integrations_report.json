@@ -1,0 +1,49 @@
+{
+  "chat_ui": {
+    "license": "Apache-2.0",
+    "bridge_model": "metaforge-inner-voice",
+    "env_local": "OPENAI_BASE_URL=http://127.0.0.1:8765/v1\nOPENAI_API_KEY=metaforge-local\nMODELS=`[{\"name\": \"metaforge-inner-voice\", \"description\": \"MetaForge conscience + self-model\"}]`\n"
+  },
+  "colab_mcp": {
+    "license": "Apache-2.0",
+    "note": "free Colab GPU for kernels/training; Doug authorizes his Google account"
+  },
+  "google_analytics_mcp": {
+    "license": "Apache-2.0",
+    "note": "measure release reach with Doug's own GA4 property"
+  },
+  "edge_tpu": {
+    "license": "MIT",
+    "devices": [],
+    "pycoral_installed": false,
+    "available": false,
+    "reason": "no Coral Edge TPU hardware on this machine; CPU fallback"
+  },
+  "mcp_configs": {
+    "mcpServers": {
+      "huggingface": {
+        "url": "https://huggingface.co/mcp",
+        "headers": {
+          "Authorization": "Bearer ${HF_TOKEN}"
+        }
+      },
+      "colab-mcp": {
+        "command": "uvx",
+        "args": [
+          "git+https://github.com/googlecolab/colab-mcp"
+        ]
+      },
+      "google-analytics-mcp": {
+        "command": "pipx",
+        "args": [
+          "run",
+          "analytics-mcp"
+        ],
+        "env": {
+          "GOOGLE_APPLICATION_CREDENTIALS": "${GOOGLE_APPLICATION_CREDENTIALS}",
+          "GOOGLE_PROJECT_ID": "${GOOGLE_PROJECT_ID}"
+        }
+      }
+    }
+  }
+}

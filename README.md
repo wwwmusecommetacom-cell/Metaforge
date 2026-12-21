@@ -176,6 +176,10 @@ See `CONSCIOUSNESS.md` (charter) and `RESEARCH_NOTES.md` (sources).
 - `hf_integrations.py` — Hugging Face adapters: datasets training
   (Rotten Tomatoes held-out run), Kernel Hub detection (CUDA-only,
   honest CPU fallback), hosted MCP endpoint config. `make hf`
+- `openai_bridge.py` + `external_integrations.py` — chat-ui front
+  door (inner voice as an OpenAI-compatible model), Colab MCP,
+  Google Analytics MCP, Edge TPU detection. `make bridge`,
+  `make external`
 - `deepseek_gifts.py` — world model, PC-lite causal discovery,
   language grounder, calibrated confidence, from DeepSeek's draft.
   `make deepseek`
