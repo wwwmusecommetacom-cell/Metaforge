@@ -142,3 +142,9 @@ machine-v2:
 
 machine-benchmark:
 	python3 machine_v2.py --benchmark
+
+autonomy:
+	python3 autonomy.py
+
+federation:
+	python3 federation.py
