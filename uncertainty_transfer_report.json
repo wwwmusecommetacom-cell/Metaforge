@@ -1,0 +1,52 @@
+{
+  "seeds": 30,
+  "generations": 40,
+  "fresh": {
+    "mean": 0.9685,
+    "median": 0.9728
+  },
+  "similar_raw": {
+    "mean": 0.9618,
+    "median": 0.9819
+  },
+  "decay_0.3": {
+    "mean": 0.9602,
+    "median": 0.9678
+  },
+  "decay_0.1": {
+    "mean": 0.9684,
+    "median": 0.9817
+  },
+  "decay_0.03": {
+    "mean": 0.9674,
+    "median": 0.9766
+  },
+  "similar_raw_vs_fresh": {
+    "mean_diff": -0.0067,
+    "median_diff": -0.0019,
+    "wins": 10,
+    "losses": 16,
+    "ties": 4
+  },
+  "decay_0.3_vs_fresh": {
+    "mean_diff": -0.0083,
+    "median_diff": -0.0011,
+    "wins": 13,
+    "losses": 15,
+    "ties": 2
+  },
+  "decay_0.1_vs_fresh": {
+    "mean_diff": -0.0001,
+    "median_diff": 0.0,
+    "wins": 13,
+    "losses": 13,
+    "ties": 4
+  },
+  "decay_0.03_vs_fresh": {
+    "mean_diff": -0.0011,
+    "median_diff": 0.0,
+    "wins": 11,
+    "losses": 12,
+    "ties": 7
+  }
+}
