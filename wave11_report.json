@@ -1,0 +1,80 @@
+{
+  "status": {
+    "epic": true,
+    "journal_valid": true,
+    "derived": [
+      "claim_belief",
+      "evidence_graded",
+      "mark_as_belief"
+    ],
+    "dream_value": 3.2368,
+    "auto_send": false,
+    "auto_merge_own": false,
+    "claims": "Measured mechanisms only; no consciousness claim."
+  },
+  "benchmark": {
+    "transformer_vs_bigram_logppl": {
+      "mean": -1.3436,
+      "ci": [
+        -1.4272,
+        -1.2681
+      ],
+      "wins": 0,
+      "n": 3
+    },
+    "continual_retention_vs_naive": {
+      "mean": 0.3833,
+      "ci": [
+        0.2644,
+        0.5011
+      ],
+      "wins": 10,
+      "n": 10
+    },
+    "dreamer_imagination_vs_random": {
+      "mean": 2.0947,
+      "ci": [
+        1.3637,
+        2.8748
+      ],
+      "wins": 10,
+      "n": 10
+    },
+    "dream_rehearsal_actor_gain": {
+      "mean": 1.8224,
+      "ci": [
+        1.0194,
+        2.6127
+      ],
+      "wins": 9,
+      "n": 10
+    },
+    "maml_vs_random_init_mse_reduction": {
+      "mean": 0.3859,
+      "ci": [
+        0.024,
+        1.0151
+      ],
+      "wins": 4,
+      "n": 5
+    },
+    "tom_vs_worldstate_falsebelief": {
+      "mean": 1.0,
+      "ci": [
+        1.0,
+        1.0
+      ],
+      "wins": 10,
+      "n": 10
+    },
+    "neurosymbolic_vs_neuralonly": {
+      "mean": 0.3075,
+      "ci": [
+        0.265,
+        0.36
+      ],
+      "wins": 10,
+      "n": 10
+    }
+  }
+}
