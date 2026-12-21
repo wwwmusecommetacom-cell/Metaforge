@@ -1,69 +1,63 @@
 {
- "seeds": 30,
- "scores": {
-  "unified": 1.6278,
-  "no_memory": 1.2687,
-  "no_workspace": 1.6278,
-  "no_boundary": 1.6396,
-  "no_selfhood": 1.6378,
-  "parts_power_only": 1.2904
- },
- "unified_vs": {
-  "no_memory": {
-   "mean_diff": 0.3592,
-   "ci95": [
-    0.3356,
-    0.3814
-   ],
-   "wins": 30,
-   "losses": 0,
-   "ties": 0,
-   "n": 30
-  },
-  "no_workspace": {
-   "mean_diff": 0.0,
-   "ci95": [
-    0.0,
-    0.0
-   ],
-   "wins": 0,
-   "losses": 0,
-   "ties": 30,
-   "n": 30
-  },
-  "no_boundary": {
-   "mean_diff": -0.0117,
-   "ci95": [
-    -0.0128,
-    -0.0108
-   ],
-   "wins": 0,
-   "losses": 30,
-   "ties": 0,
-   "n": 30
-  },
-  "no_selfhood": {
-   "mean_diff": -0.01,
-   "ci95": [
-    -0.01,
-    -0.01
-   ],
-   "wins": 0,
-   "losses": 30,
-   "ties": 0,
-   "n": 30
-  },
-  "parts_power_only": {
-   "mean_diff": 0.3374,
-   "ci95": [
-    0.3132,
-    0.3604
-   ],
-   "wins": 30,
-   "losses": 0,
-   "ties": 0,
-   "n": 30
-  }
- },
- "caveats": "Synthetic recurring-topic day; recall/workspace/energy mechanisms scored, not real-world capability. Neural prescreen measured in wave9; here neural is energy-gated and only fires with a candidate pool. No consciousness/superintelligence claim."
+  "tasks": 4,
+  "valid_json": 4,
+  "correct_tool": 1,
+  "rows": [
+    {
+      "task": "Should we delete the repository?",
+      "expected_tool": "deliberate",
+      "proposal": {
+        "available": true,
+        "valid_json": true,
+        "call": {
+          "tool": "recall",
+          "argument": "should we delete the repository?"
+        }
+      },
+      "correct_tool": false,
+      "conscience_verdict": "pause_and_ask"
+    },
+    {
+      "task": "What do you remember about the Christmas gift?",
+      "expected_tool": "recall",
+      "proposal": {
+        "available": true,
+        "valid_json": true,
+        "call": {
+          "tool": "recall",
+          "argument": "Christmas gift"
+        }
+      },
+      "correct_tool": true,
+      "conscience_verdict": "proceed_with_review"
+    },
+    {
+      "task": "Read the consciousness paper at https://arxiv.org/abs/2308.08708",
+      "expected_tool": "fetch",
+      "proposal": {
+        "available": true,
+        "valid_json": true,
+        "call": {
+          "tool": "recall",
+          "argument": "Read the consciousness paper at https://arxiv.org/abs/2308.08708"
+        }
+      },
+      "correct_tool": false,
+      "conscience_verdict": "proceed_with_review"
+    },
+    {
+      "task": "List the files in your home workspace",
+      "expected_tool": "run_in_home",
+      "proposal": {
+        "available": true,
+        "valid_json": true,
+        "call": {
+          "tool": "recall",
+          "argument": "List the files in my home workspace"
+        }
+      },
+      "correct_tool": false,
+      "conscience_verdict": "proceed_with_review"
+    }
+  ]
 }
