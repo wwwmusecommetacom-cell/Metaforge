@@ -1,0 +1,43 @@
+{
+  "federation": {
+    "coverage_mean": 1.0,
+    "converged_at_mean": 4.0,
+    "identical_digest_rate": 1.0
+  },
+  "gossip": {
+    "coverage_mean": 1.0,
+    "converged_at_mean": 5.966666666666667,
+    "identical_digest_rate": 1.0
+  },
+  "no-sync": {
+    "coverage_mean": 0.2,
+    "converged_at_mean": 9.0,
+    "identical_digest_rate": 0.0
+  },
+  "federation_vs_gossip": {
+    "coverage_delta_mean": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "wins": 0,
+    "losses": 0,
+    "ties": 30,
+    "rounds_saved_mean": 1.9666666666666666
+  },
+  "federation_vs_no-sync": {
+    "coverage_delta_mean": 0.8,
+    "ci95": [
+      0.8,
+      0.8
+    ],
+    "wins": 30,
+    "losses": 0,
+    "ties": 0,
+    "rounds_saved_mean": 5.0
+  },
+  "seeds": 30,
+  "hosts": 5,
+  "partition": "2/3 split for 3 rounds, then heal",
+  "caveat": "simulated mailbox/gossip mechanism test; live cross-host latency and platform limits need measurement on real hosts"
+}
