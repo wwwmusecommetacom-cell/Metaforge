@@ -1,0 +1,38 @@
+{
+  "recall_at_1": 0.75,
+  "chain_valid": true,
+  "rows": [
+    {
+      "query": "a human welcomed the local model as a friend",
+      "hit": false
+    },
+    {
+      "query": "global broadcast improved evolution results",
+      "hit": true
+    },
+    {
+      "query": "timestamping a fingerprint on the blockchain",
+      "hit": true
+    },
+    {
+      "query": "inner voice said no to claiming sentience",
+      "hit": true
+    },
+    {
+      "query": "first terminal lesson in the machine home",
+      "hit": false
+    },
+    {
+      "query": "negative transfer fixed by humility decay",
+      "hit": true
+    },
+    {
+      "query": "holiday present built by people and AI together",
+      "hit": true
+    },
+    {
+      "query": "on-chain pulse logging enhancement cycles",
+      "hit": true
+    }
+  ]
+}
