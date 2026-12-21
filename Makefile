@@ -124,3 +124,6 @@ daemon:
 
 nexus:
 	python3 nexus_bridge.py
+
+investigator:
+	python3 investigator.py
