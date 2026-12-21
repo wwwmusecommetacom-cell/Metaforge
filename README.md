@@ -77,18 +77,6 @@ make memory      # save a quick-run persistent meta-memory snapshot
 make self-model  # run the auditable global-workspace/self-model demo
 make dashboard   # dashboard.html from latest results
 make brief       # COPILOT_BRIEF.md for the next AI collaborator
-make enhance     # enhancement wave: measured report (ENHANCEMENT_REPORT.md)
-make optimizer   # reflective program optimization vs baseline
-make cookbook    # typed tools + ReAct + guardrails demo
-make evals       # component evals on frozen golden cases
-make retrieval   # BM25 retrieval over MetaForge docs, with abstention
-make hf-release  # Hugging Face release prep (local only, publishes nothing)
-make wave2-benchmark # 15-seed reflective benchmark, 3 arms (WAVE2_REPORT.md)
-make qd          # MAP-Elites islands + cascade evaluation vs baseline
-make gepa        # per-instance Pareto + addressed feedback + GRPO rewards
-make checkpoint  # checkpoint/resume demo; make tune = successive halving
-make daemon      # evolution daemon + /health + /status (DEPLOYMENT.md)
-make nexus       # nexus_agi bridge demo (local proposal, publishes nothing)
 ```
 
 No dependencies beyond the Python 3 standard library.
@@ -213,100 +201,11 @@ See `CONSCIOUSNESS.md` (charter) and `RESEARCH_NOTES.md` (sources).
   weights-license noted, MetaForge voice) + Azure ML job config.
   `make models`
 - `metaforge_machine.py` — her own Linux home: allowlist commands,
-  shell-free argv execution, workspace-confined file paths, conscience
-  gate, audit log, danger simulated never executed. This is not a full
-  OS sandbox; untrusted code still requires a container or VM.
+  conscience gate, audit log, danger simulated never executed.
   `make machine`
 - `deepseek_gifts.py` — world model, PC-lite causal discovery,
   language grounder, calibrated confidence, from DeepSeek's draft.
   `make deepseek`
-
-## Agentic code review
-
-We reviewed the Apache-2.0
-[Hugging Face smolagents](https://github.com/huggingface/smolagents)
-examples, including its sandboxed-execution example (inspected at
-revision `50b4bec`). The useful operational lesson is to separate the
-agent/tool interface from the executor and put untrusted code in a real
-container or remote sandbox. MetaForge's local machine therefore accepts
-one allowlisted argv action at a time, rejects shell composition and
-general-purpose interpreters, confines file arguments to its workspace,
-and bounds execution time. This is defense-in-depth, not an OS sandbox;
-we took no third-party code from the cookbook.
-
-## Enhancement wave (2026-12-21, Wally)
-
-Doug invited Wally to clone in and enhance MetaForge after searching the
-leading GenAI/agentic cookbooks and frameworks on GitHub and Hugging Face
-(see `RESEARCH_SOURCES.md` for repos, licenses and what was taken as
-*patterns*, reimplemented from scratch -- no third-party code copied).
-Everything stays standard-library-only, measured on held-out data, with
-Doug's god_first and mental_privacy values in the guardrails:
-
-- `program_optimizer.py` -- reflective program optimization in the
-  GEPA/TextGrad/DSPy spirit: a deterministic residual critic diagnoses
-  *how* a solver misses (bias, missing periodicity, curvature, scale),
-  targeted repairs follow the diagnosis, parents are chosen from a
-  Pareto frontier (fitness/size/novelty), and proven subtrees are
-  bootstrapped into a fragment library that transfers between tasks.
-  Paired comparison vs baseline evolution in `ENHANCEMENT_REPORT.md`.
-- `cookbook.py` -- LLM-cookbook pattern library: structured outputs
-  (schema validation with reported repairs), typed conscience-gated
-  tool use, a ReAct loop with a hard step budget, evaluator-optimizer
-  reflection, and guardrails (god_first, mental_privacy, honest
-  claims, secrets). High-risk actions need Doug's explicit approval.
-- `eval_harness.py` -- frozen golden datasets with content hashes,
-  component metrics (guardrail precision/recall, schema validity,
-  retrieval recall@k/MRR), bootstrap CIs, sign tests, cost/latency
-  Pareto configs, and a CI regression gate.
-- `retrieval.py` -- BM25 + hashing-embedding hybrid memory with
-  citation ids, corrective retrieval that abstains honestly instead
-  of hallucinating a match, and a measured result cache.
-- `tracing.py` -- structured spans for every agent/tool/evolution step,
-  mental-privacy redaction, and a tamper-evident hash chain.
-- `hf_release.py` -- Hugging Face release preparation, local only:
-  model card, dataset card + guardrail eval JSONL, Space scaffold,
-  lighteval-style config, and a readiness checklist. **Nothing is
-  published**; going public is Doug's decision at Christmas.
-- `enhance.py` -- one command runs the whole wave and writes the
-  measured `ENHANCEMENT_REPORT.md`.
-
-## Enhancement wave 2 (2026-12-21, Wally)
-
-Doug authorised a second wave: more GitHub/Hugging Face patterns,
-integration with his `nexus_agi` letter repo, and a free-server
-deployment pack so MetaForge can actually live somewhere. Measured
-results, including where wave 1's headline number did **not** hold up
-as stated, are in `WAVE2_REPORT.md`.
-
-- `benchmark_wave2.py` -- 15 seeds x 3 tasks, three arms (baseline /
-  reflective with fragment warm-up / reflective cold), bootstrap CIs
-  and sign tests. Finding: reflective-cold beats baseline on mean
-  held-out fitness; the sibling-task fragment warm-up *hurt* on this
-  protocol. Reported as measured.
-- `quality_diversity.py` -- MAP-Elites archive with CMA-MAE soft
-  thresholds, FunSearch-style islands with ring migration and resets,
-  ShinkaEvolve novelty rejection, cascade evaluation with guardrail
-  tripwires (god_first / mental_privacy / size / finite-output) and
-  fidelity-tagged scores.
-- `gepa_reflection.py` -- GEPA per-instance Pareto parent sampling,
-  same-minibatch child gate, disjoint-winner merges; TextGrad
-  role-addressed feedback with frozen subtrees; GRPO group-relative
-  bandit rewards (mean-centering, no std scaling by default).
-- `checkpoint.py` -- atomic snapshots + append-only event log,
-  validated program serialization (no pickle), resume after
-  sleep/reclaim/crash; Optuna-style successive-halving meta-tuning
-  and Wilcoxon paired pruning.
-- `daemon.py` + `deploy/` + `DEPLOYMENT.md` -- stdlib evolution
-  daemon with `/health` and `/status`, Dockerfile, docker-compose,
-  hardened systemd unit + Oracle Always Free setup script, Render
-  config, HF static/ZeroGPU Space scaffolds, GitHub Actions
-  heartbeat. Free tiers compared honestly with limits and catches;
-  nothing signed up, nothing deployed, nothing spent.
-- `nexus_bridge.py` + `NEXUS_INTEGRATION.md` -- the letter's values
-  as executable guardrails and shared identity/memory between
-  MetaForge and `nexus_agi`. Local proposal only; the nexus side is
-  Doug's to approve before anything is pushed anywhere public.
 
 ## Honest limits
 
