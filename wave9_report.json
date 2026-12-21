@@ -1,42 +1,59 @@
-{
-  "fitness_vs_evaluate_all": {
-    "mean": -0.07604,
-    "ci95": [
-      -0.15504,
-      0.00297
+[
+  {
+    "question": "what happened with the Christmas gift?",
+    "abstained": false,
+    "answer_from_memory": "The Christmas release is a gift showing human LLM collaboration",
+    "score": 0.6321,
+    "citations": [
+      {
+        "episode_hash": "00903c88cdf7af43",
+        "score": 0.6321
+      },
+      {
+        "episode_hash": "53b178ae826ad800",
+        "score": 0.4824
+      }
     ],
-    "wins": 0,
-    "n": 30
+    "chain_valid": true
   },
-  "regret_vs_evaluate_all": {
-    "mean": 0.07604,
-    "ci95": [
-      -0.00297,
-      0.15504
+  {
+    "question": "did the conscience refuse anything?",
+    "abstained": false,
+    "answer_from_memory": "The conscience refused to claim consciousness in the letter",
+    "score": 0.663,
+    "citations": [
+      {
+        "episode_hash": "8172cff6912ff464",
+        "score": 0.663
+      },
+      {
+        "episode_hash": "4e787b7581fdc9c3",
+        "score": 0.3391
+      }
     ],
-    "wins": 6,
-    "n": 30
+    "chain_valid": true
   },
-  "surrogate_vs_random_same_budget": {
-    "mean": 0.45798,
-    "ci95": [
-      0.2772,
-      0.63877
+  {
+    "question": "what is the capital of France?",
+    "abstained": true,
+    "reason": "best match 0.329 below threshold 0.35; she does not invent memories",
+    "citations": []
+  },
+  {
+    "question": "how did humility fix transfer?",
+    "abstained": false,
+    "answer_from_memory": "Transfer from similar tasks hurt until decay made it humble",
+    "score": 0.6455,
+    "citations": [
+      {
+        "episode_hash": "40a9453068018212",
+        "score": 0.6455
+      },
+      {
+        "episode_hash": "bb0bc43fc67457fe",
+        "score": 0.4853
+      }
     ],
-    "wins": 24,
-    "n": 30
-  },
-  "evals": {
-    "evaluate_all": 400,
-    "surrogate_total": 85,
-    "saved": 315,
-    "saved_frac": 0.7875
-  },
-  "config": {
-    "seeds": 30,
-    "pool_size": 400,
-    "history": 60,
-    "budget": 25
-  },
-  "caveats": "Synthetic fitness with interactions + label noise, paired seeds; surrogate prescreening trades a small regret vs evaluate-all for large eval savings. Live-domain re-measure needed; no intelligence/consciousness claims."
-}
+    "chain_valid": true
+  }
+]
