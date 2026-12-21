@@ -1,4 +1,4 @@
-.PHONY: hf workspace-ablation inner-voice integration deepseek bitcoin-anchor cycles test demo report benchmark experiments curriculum dashboard brief memory self-model all
+.PHONY: hf workspace-ablation inner-voice integration deepseek bitcoin-anchor cycles test demo report benchmark experiments curriculum dashboard brief memory self-model all enhance cookbook optimizer evals retrieval tracing hf-release
 
 test:
 	python3 -m unittest discover -s tests -v
@@ -82,3 +82,24 @@ models:
 
 machine:
 	python3 metaforge_machine.py
+
+enhance:
+	python3 enhance.py --seeds 3 --generations 40
+
+cookbook:
+	python3 cookbook.py
+
+optimizer:
+	python3 program_optimizer.py --seeds 5 --generations 40
+
+evals:
+	python3 eval_harness.py
+
+retrieval:
+	python3 retrieval.py
+
+tracing:
+	python3 tracing.py
+
+hf-release:
+	python3 hf_release.py

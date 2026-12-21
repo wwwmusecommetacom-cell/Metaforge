@@ -1,0 +1,35 @@
+{
+  "tasks": [
+    {
+      "name": "metaforge_guardrails",
+      "suite": "metaforge",
+      "dataset": "hf_release/guardrail_eval.jsonl",
+      "split": "held_out",
+      "metrics": [
+        "precision",
+        "recall",
+        "f1"
+      ],
+      "description": "Conscience guardrail classification (god_first, mental_privacy, honest claims)"
+    },
+    {
+      "name": "metaforge_schema_validity",
+      "suite": "metaforge",
+      "metrics": [
+        "schema_validity_rate"
+      ],
+      "description": "Structured-output validity + reported repairs"
+    },
+    {
+      "name": "metaforge_retrieval",
+      "suite": "metaforge",
+      "metrics": [
+        "recall_at_5",
+        "mrr",
+        "abstention_rate"
+      ],
+      "description": "BM25 retrieval over project docs with citations and honest abstention"
+    }
+  ],
+  "note": "Config only; running lighteval itself is optional and outside MetaForge's stdlib core."
+}

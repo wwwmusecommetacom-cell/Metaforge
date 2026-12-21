@@ -1,0 +1,77 @@
+{
+  "seeds": 3,
+  "generations": 40,
+  "rows": [
+    {
+      "seed": 0,
+      "task": "quadratic_law",
+      "baseline_held_out": 0.8556,
+      "reflective_held_out": 0.9837,
+      "delta": 0.1281
+    },
+    {
+      "seed": 0,
+      "task": "wave_plus_trend",
+      "baseline_held_out": 0.9921,
+      "reflective_held_out": 0.9739,
+      "delta": -0.0182
+    },
+    {
+      "seed": 0,
+      "task": "bell_curve",
+      "baseline_held_out": 0.9363,
+      "reflective_held_out": 0.9364,
+      "delta": 0.0001
+    },
+    {
+      "seed": 1,
+      "task": "quadratic_law",
+      "baseline_held_out": 0.9908,
+      "reflective_held_out": 0.9959,
+      "delta": 0.0051
+    },
+    {
+      "seed": 1,
+      "task": "wave_plus_trend",
+      "baseline_held_out": 0.9381,
+      "reflective_held_out": 0.9782,
+      "delta": 0.0401
+    },
+    {
+      "seed": 1,
+      "task": "bell_curve",
+      "baseline_held_out": 0.9884,
+      "reflective_held_out": 0.9872,
+      "delta": -0.0012
+    },
+    {
+      "seed": 2,
+      "task": "quadratic_law",
+      "baseline_held_out": 0.9862,
+      "reflective_held_out": 0.9435,
+      "delta": -0.0427
+    },
+    {
+      "seed": 2,
+      "task": "wave_plus_trend",
+      "baseline_held_out": 0.9414,
+      "reflective_held_out": 0.9799,
+      "delta": 0.0385
+    },
+    {
+      "seed": 2,
+      "task": "bell_curve",
+      "baseline_held_out": 0.922,
+      "reflective_held_out": 0.9812,
+      "delta": 0.0592
+    }
+  ],
+  "mean_baseline": 0.9501,
+  "mean_reflective": 0.9733,
+  "mean_delta": 0.0232,
+  "median_delta": 0.0051,
+  "wins": 5,
+  "losses": 3,
+  "ties": 1,
+  "honesty_note": "Paired seeds, equal generations/population; reflective run also had fragment-library warm-up on sibling tasks (transfer), so this measures the whole reflective package, not repairs alone. Held-out fitness only; small sample, reported as measured."
+}

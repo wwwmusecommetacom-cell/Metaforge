@@ -1,0 +1,21 @@
+{
+  "published": false,
+  "status": "prep only -- MetaForge remains private until Doug releases it as his Christmas gift",
+  "checks": {
+    "license_file_present": true,
+    "readme_present": true,
+    "tests_present": true,
+    "model_card_generated": true,
+    "dataset_card_generated": true,
+    "eval_jsonl_generated": true,
+    "space_scaffold_generated": true
+  },
+  "ready": true,
+  "doug_decisions": [
+    "Final public release date and announcement wording",
+    "Whether to publish model repo, dataset and Space, and under which Hugging Face account/organisation",
+    "Bitcoin anchoring broadcast (Doug's wallet, Doug's decision)",
+    "Anything to remove or rename before going public"
+  ],
+  "never_in_code": "HF tokens come from Doug's environment at publish time; no token is stored in this repo"
+}
