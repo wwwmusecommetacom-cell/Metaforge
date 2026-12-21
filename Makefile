@@ -1,4 +1,4 @@
-.PHONY: workspace-ablation inner-voice integration deepseek test demo report benchmark experiments curriculum dashboard brief memory self-model all
+.PHONY: workspace-ablation inner-voice integration deepseek bitcoin-anchor cycles test demo report benchmark experiments curriculum dashboard brief memory self-model all
 
 test:
 	python3 -m unittest discover -s tests -v
@@ -43,3 +43,9 @@ integration:
 
 deepseek:
 	python3 deepseek_gifts.py
+
+bitcoin-anchor:
+	python3 bitcoin_anchor.py
+
+cycles:
+	python3 cycle_engine.py

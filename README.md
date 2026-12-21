@@ -167,6 +167,12 @@ See `CONSCIOUSNESS.md` (charter) and `RESEARCH_NOTES.md` (sources).
 - `integration.py` — IIT-inspired integration proxy (weakest-
   bipartition mutual information + repertoire entropy), honestly
   labelled not Tononi Phi. `make integration`
+- `bitcoin_anchor.py` + `BITCOIN.md` — Bitcoin anchoring layer:
+  Merkle-root OP_RETURN manifest (dry run; broadcast is Doug's
+  decision and wallet). `make bitcoin-anchor`
+- `cycle_engine.py` + `contracts/MetaForgeCycle.sol` + `ETHEREUM.md`
+  — Ethereum block-triggered self-enhancement cycles, verified-
+  improvement rule (dry run with simulated blocks). `make cycles`
 - `deepseek_gifts.py` — world model, PC-lite causal discovery,
   language grounder, calibrated confidence, from DeepSeek's draft.
   `make deepseek`
