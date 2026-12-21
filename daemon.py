@@ -71,6 +71,8 @@ def status_payload() -> dict:
     # Wording avoids the honest-claims rail's trigger terms: the rail
     # flags the words themselves, even negated (known wave-1 behavior).
     payload["claims"] = "Measured results only, reported with caveats."
+    if MACHINE is not None:
+        payload["machine"] = MACHINE.status()
     return payload
 
 
@@ -151,10 +153,28 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
 
+MACHINE = None          # MachineV2 when --machine is enabled
+
+
 def serve(port: int, state_dir: str, generations_per_chunk: int = 5,
-          pause_seconds: float = 5.0, evolve: bool = True) -> ThreadingHTTPServer:
+          pause_seconds: float = 5.0, evolve: bool = True,
+          machine_home: str | None = None) -> ThreadingHTTPServer:
     Path(state_dir).mkdir(parents=True, exist_ok=True)
-    if evolve:
+    if machine_home:
+        # Her own machine (machine_v2.py): autonomy loop in her
+        # home, all cores, checkpointed. Replaces the plain
+        # evolution loop -- she schedules her own work now.
+        global MACHINE
+        from machine_v2 import MachineConfig, MachineV2
+        MACHINE = MachineV2(machine_home, MachineConfig(
+            generations_per_chunk=generations_per_chunk))
+        thread = threading.Thread(
+            target=MACHINE.autonomy_loop,
+            kwargs={"pause_seconds": max(pause_seconds, 5.0)},
+            daemon=True, name="metaforge-machine")
+        thread.start()
+        _update(status="machine-autonomy", task="self-scheduled")
+    elif evolve:
         thread = threading.Thread(
             target=evolution_loop,
             args=(state_dir, generations_per_chunk, pause_seconds),
@@ -173,6 +193,10 @@ def main():
     ap.add_argument("--pause-seconds", type=float, default=5.0)
     ap.add_argument("--no-evolve", action="store_true",
                     help="serve health/status only")
+    ap.add_argument("--machine-home", default=os.environ.get(
+        "METAFORGE_HOME"),
+        help="run her machine_v2 autonomy loop with this home "
+             "(all cores, self-scheduled, checkpointed)")
     ap.add_argument("--once", action="store_true",
                     help="run one evolution chunk and exit "
                          "(scheduled-job mode, e.g. GitHub Actions)")
@@ -183,7 +207,8 @@ def main():
         print(json.dumps(status_payload(), indent=2))
         return
     server = serve(args.port, args.state_dir, args.generations_per_chunk,
-                   args.pause_seconds, evolve=not args.no_evolve)
+                   args.pause_seconds, evolve=not args.no_evolve,
+                   machine_home=args.machine_home)
     print(f"MetaForge daemon on port {args.port}, "
           f"state in {args.state_dir} (Ctrl-C to stop)")
     try:
