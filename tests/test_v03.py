@@ -1,9 +1,11 @@
 import random, sys, unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
-import ai_collaborator, curriculum, dashboard
+import adapters, ai_collaborator, curriculum, dashboard
 from metaforge import OperatorBandit
+from self_model import build_capability_card
 
 
 class TestContextualBandit(unittest.TestCase):
@@ -64,6 +66,36 @@ class TestAutomationOutputs(unittest.TestCase):
         html = dashboard.build_dashboard(self.REPORT)
         self.assertIn("alpha", html)
         self.assertIn("<svg", html)
+
+
+class TestMeasuredSelfModel(unittest.TestCase):
+    def test_capability_card_reports_only_observed_task_evidence(self):
+        card = build_capability_card([
+            {"task": "allocation", "held_out_test_fitness": 0.9,
+             "naive_baseline_test_fitness": 0.8},
+            {"task": "curve", "held_out_test_fitness": 0.7},
+        ])
+        self.assertEqual(card["measured_tasks"], 2)
+        self.assertEqual(card["baseline_comparisons"], 1)
+        self.assertEqual(card["tasks_above_baseline"], 1)
+        self.assertIn("does not establish general intelligence", card["scope_note"])
+
+    def test_capability_card_rejects_non_finite_scores(self):
+        with self.assertRaises(ValueError):
+            build_capability_card([
+                {"task": "bad", "held_out_test_fitness": float("nan")}
+            ])
+
+    def test_optional_adapters_use_import_names_not_distribution_names(self):
+        available_modules = {"ribs", "pyglove"}
+        with patch("adapters.importlib.util.find_spec",
+                   side_effect=lambda module: object()
+                   if module in available_modules else None):
+            report = adapters.capability_report()
+        self.assertEqual(report["pyribs"]["module"], "ribs")
+        self.assertTrue(report["pyribs"]["available"])
+        self.assertEqual(report["PyGlove"]["module"], "pyglove")
+        self.assertTrue(report["PyGlove"]["available"])
 
 
 if __name__ == "__main__":

@@ -14,6 +14,7 @@ import argparse, json, random
 
 from domains import evolve_weights, make_weight_tasks
 from metaforge import OperatorBandit, evolve, make_tasks
+from self_model import build_capability_card
 
 
 def run(seed: int, generations: int, memory_path: str = None) -> dict:
@@ -32,7 +33,8 @@ def run(seed: int, generations: int, memory_path: str = None) -> dict:
     return {"seed": seed, "generations_per_task": generations,
             "results": results, "meta_learner": bandit.summary(),
             "context_summary": bandit.context_summary(),
-            "meta_memory": bandit.to_dict()}
+            "meta_memory": bandit.to_dict(),
+            "capability_card": build_capability_card(results)}
 
 
 def write_report(report: dict, md_path="REPORT.md", json_path="report.json"):
@@ -50,7 +52,14 @@ def write_report(report: dict, md_path="REPORT.md", json_path="report.json"):
         lines.append(f"| {r['task']} | {r['description']} | "
                      f"**{r['held_out_test_fitness']}** | {baseline} | "
                      f"`{r['discovered_program']}` |")
-    lines += ["", "## What the meta-learner learned about learning", "",
+    card = report["capability_card"]
+    lines += ["", "## Evidence-bounded capability self-model", "",
+              f"Measured tasks: {card['measured_tasks']}; tasks with a baseline: "
+              f"{card['baseline_comparisons']}; tasks above baseline: "
+              f"{card['tasks_above_baseline']}.",
+              "",
+              card["scope_note"],
+              "", "## What the meta-learner learned about learning", "",
               "| Strategy | Times used | Mean reward |", "|---|---|---|"]
     for op, s in report["meta_learner"].items():
         lines.append(f"| {op} | {s['pulls']} | {s['mean_reward']} |")

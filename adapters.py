@@ -15,18 +15,18 @@ from __future__ import annotations
 import importlib.util
 
 CANDIDATES = {
-    "ribs": ("pyribs", "MIT", "quality-diversity archives (MAP-Elites/CMA-ME)"),
+    "pyribs": ("ribs", "MIT", "quality-diversity archives (MAP-Elites/CMA-ME)"),
     "gplearn": ("gplearn", "BSD-3-Clause", "genetic programming operators"),
-    "pyglove": ("PyGlove", "Apache-2.0", "Python program manipulation"),
-    "nevergrad": ("Nevergrad", "MIT", "gradient-free optimizer portfolio"),
-    "optuna": ("Optuna", "MIT", "hyperparameter optimisation"),
-    "autosklearn": ("auto-sklearn", "BSD-3-Clause", "meta-learning warm starts"),
+    "PyGlove": ("pyglove", "Apache-2.0", "Python program manipulation"),
+    "Nevergrad": ("nevergrad", "MIT", "gradient-free optimizer portfolio"),
+    "Optuna": ("optuna", "MIT", "hyperparameter optimisation"),
+    "auto-sklearn": ("autosklearn", "BSD-3-Clause", "meta-learning warm starts"),
 }
 
 
 def capability_report() -> dict:
     report = {}
-    for module, (name, license_id, purpose) in CANDIDATES.items():
+    for name, (module, license_id, purpose) in CANDIDATES.items():
         report[name] = {
             "module": module,
             "license": license_id,
@@ -41,8 +41,8 @@ def main():
     for name, info in capability_report().items():
         status = "available" if info["available"] else "not installed (optional)"
         print(f"  {name:14s} [{info['license']}] {info['purpose']} — {status}")
-    print("\nInstall any of them to unlock its adapter; MetaForge works "
-          "without all of them.")
+    print("\nThis report detects optional packages; it does not invoke them. "
+          "MetaForge works without all of them.")
 
 
 if __name__ == "__main__":

@@ -125,6 +125,17 @@ No dependencies beyond the Python 3 standard library.
 - **Mixed curriculum.** The dynamic curriculum alternates between
   harmonic-wave and generated-polynomial task families while adapting
   difficulty from held-out solver fitness.
+- **Evidence-bounded capability self-model.** Run reports summarize
+  measured held-out tasks and baseline comparisons, while explicitly
+  refusing to infer general intelligence, consciousness, sentience, or
+  subjective awareness from those scores. This follows the useful
+  engineering pattern of inspectable runtime capability snapshots
+  (for example, [OpenMinion's self-model](https://github.com/openminion/openminion)),
+  but reports MetaForge benchmark evidence only.
+- **Accurate optional-package detection.** The adapter inventory now
+  checks import modules (for example, `ribs` for the `pyribs` package
+  and `pyglove` for `PyGlove`) instead of assuming package names match
+  Python import names.
 
 These additions expand reusable learning and search diversity. They do
 not change MetaForge's honest scope: performance remains task-measured,
