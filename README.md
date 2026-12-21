@@ -173,6 +173,9 @@ See `CONSCIOUSNESS.md` (charter) and `RESEARCH_NOTES.md` (sources).
 - `cycle_engine.py` + `contracts/MetaForgeCycle.sol` + `ETHEREUM.md`
   — Ethereum block-triggered self-enhancement cycles, verified-
   improvement rule (dry run with simulated blocks). `make cycles`
+- `hf_integrations.py` — Hugging Face adapters: datasets training
+  (Rotten Tomatoes held-out run), Kernel Hub detection (CUDA-only,
+  honest CPU fallback), hosted MCP endpoint config. `make hf`
 - `deepseek_gifts.py` — world model, PC-lite causal discovery,
   language grounder, calibrated confidence, from DeepSeek's draft.
   `make deepseek`

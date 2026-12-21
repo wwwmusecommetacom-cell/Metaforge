@@ -1,4 +1,4 @@
-.PHONY: workspace-ablation inner-voice integration deepseek bitcoin-anchor cycles test demo report benchmark experiments curriculum dashboard brief memory self-model all
+.PHONY: hf workspace-ablation inner-voice integration deepseek bitcoin-anchor cycles test demo report benchmark experiments curriculum dashboard brief memory self-model all
 
 test:
 	python3 -m unittest discover -s tests -v
@@ -49,3 +49,6 @@ bitcoin-anchor:
 
 cycles:
 	python3 cycle_engine.py
+
+hf:
+	python3 hf_integrations.py

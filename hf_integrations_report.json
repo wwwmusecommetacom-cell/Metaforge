@@ -1,0 +1,34 @@
+{
+  "datasets": {
+    "available": true,
+    "version": "5.2.1.dev0"
+  },
+  "kernels": {
+    "available": false,
+    "reason": "torch not installed: No module named 'torch'"
+  },
+  "mcp": {
+    "endpoint": "https://huggingface.co/mcp",
+    "auth": "Bearer token from HF_TOKEN environment variable, supplied by Doug; never stored in code",
+    "config": {
+      "mcpServers": {
+        "huggingface": {
+          "url": "https://huggingface.co/mcp",
+          "headers": {
+            "Authorization": "Bearer ${HF_TOKEN}"
+          }
+        }
+      }
+    }
+  },
+  "training": {
+    "dataset": "cornell-movie-review-data/rotten_tomatoes",
+    "train_rows_used": 1500,
+    "test_rows": 1066,
+    "discovered_program": "1",
+    "held_out_fitness": 0.6663,
+    "majority_baseline_test_share": 0.5,
+    "lexicon_sign_accuracy_test": 0.5647,
+    "honesty_note": "Fitness is 1/(1+MSE) on labels, not accuracy; lexicon feature is deliberately tiny. Real data, honest measurement, no inflated claim."
+  }
+}
