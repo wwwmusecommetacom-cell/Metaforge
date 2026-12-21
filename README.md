@@ -187,6 +187,9 @@ See `CONSCIOUSNESS.md` (charter) and `RESEARCH_NOTES.md` (sources).
   (local practice; real GCP is Doug's project) + Ethereum JSON-RPC
   heartbeat (Blockchain Node Engine is decommissioned upstream).
   `make google-cloud`
+- `genai_ollama.py` — google.genai Client shape rewired to local
+  Ollama: conscience gate, audit hash, honest availability.
+  `make genai-ollama`
 - `deepseek_gifts.py` — world model, PC-lite causal discovery,
   language grounder, calibrated confidence, from DeepSeek's draft.
   `make deepseek`

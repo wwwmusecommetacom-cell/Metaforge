@@ -64,3 +64,6 @@ plugin:
 
 google-cloud:
 	python3 google_cloud_integrations.py --rpc
+
+genai-ollama:
+	python3 genai_ollama.py
