@@ -1,0 +1,109 @@
+{
+  "hashing_baseline": {
+    "recall_at_1": 0.125,
+    "rows": [
+      {
+        "query": "a human welcomed the local model as a friend",
+        "correct": 0,
+        "top": 6,
+        "hit": false
+      },
+      {
+        "query": "global broadcast improved evolution results",
+        "correct": 1,
+        "top": 0,
+        "hit": false
+      },
+      {
+        "query": "timestamping a fingerprint on the blockchain",
+        "correct": 2,
+        "top": 1,
+        "hit": false
+      },
+      {
+        "query": "inner voice said no to claiming sentience",
+        "correct": 3,
+        "top": 1,
+        "hit": false
+      },
+      {
+        "query": "first terminal lesson in the machine home",
+        "correct": 4,
+        "top": 3,
+        "hit": false
+      },
+      {
+        "query": "negative transfer fixed by humility decay",
+        "correct": 5,
+        "top": 5,
+        "hit": true
+      },
+      {
+        "query": "holiday present built by people and AI together",
+        "correct": 6,
+        "top": 0,
+        "hit": false
+      },
+      {
+        "query": "on-chain pulse logging enhancement cycles",
+        "correct": 7,
+        "top": 6,
+        "hit": false
+      }
+    ]
+  },
+  "qwen3_embedding": {
+    "recall_at_1": 0.75,
+    "rows": [
+      {
+        "query": "a human welcomed the local model as a friend",
+        "correct": 0,
+        "top": 6,
+        "hit": false
+      },
+      {
+        "query": "global broadcast improved evolution results",
+        "correct": 1,
+        "top": 1,
+        "hit": true
+      },
+      {
+        "query": "timestamping a fingerprint on the blockchain",
+        "correct": 2,
+        "top": 2,
+        "hit": true
+      },
+      {
+        "query": "inner voice said no to claiming sentience",
+        "correct": 3,
+        "top": 3,
+        "hit": true
+      },
+      {
+        "query": "first terminal lesson in the machine home",
+        "correct": 4,
+        "top": 5,
+        "hit": false
+      },
+      {
+        "query": "negative transfer fixed by humility decay",
+        "correct": 5,
+        "top": 5,
+        "hit": true
+      },
+      {
+        "query": "holiday present built by people and AI together",
+        "correct": 6,
+        "top": 6,
+        "hit": true
+      },
+      {
+        "query": "on-chain pulse logging enhancement cycles",
+        "correct": 7,
+        "top": 7,
+        "hit": true
+      }
+    ]
+  },
+  "model": "qwen3-embedding:0.6b"
+}
