@@ -1,5 +1,6 @@
 {
   "seed": 7,
+  "generations_per_task": 60,
   "results": [
     {
       "task": "quadratic_law",
@@ -38,25 +39,76 @@
         "gen 28: no improvement for 8 generations (diversity 5%); raising mutation pressure and favouring operators the meta-learner rates highest",
         "gen 56: progress resumed; mutation pressure back to normal"
       ]
+    },
+    {
+      "task": "knapsack_allocation",
+      "description": "allocate a limited budget across items for maximum value (optimisation)",
+      "discovered_program": "score = +1.84*value_density -0.70*lightness -0.39*value_per_weight_sq",
+      "weights": [
+        1.836,
+        0.0,
+        -0.699,
+        -0.391
+      ],
+      "train_fitness": 0.9985,
+      "held_out_test_fitness": 0.9943,
+      "naive_baseline_test_fitness": 0.9947,
+      "reflection_log": [
+        "gen 14: stagnant for 8 generations; raising exploration pressure"
+      ]
+    },
+    {
+      "task": "deadline_scheduling",
+      "description": "choose which jobs to run before their deadlines for maximum profit (operations)",
+      "discovered_program": "score = +0.35*profit +1.31*earliness +0.36*brevity +0.84*urgent_profit",
+      "weights": [
+        0.0,
+        0.353,
+        1.307,
+        0.359,
+        0.837
+      ],
+      "train_fitness": 0.9793,
+      "held_out_test_fitness": 0.9377,
+      "naive_baseline_test_fitness": 0.8471,
+      "reflection_log": [
+        "gen 29: stagnant for 8 generations; raising exploration pressure"
+      ]
+    },
+    {
+      "task": "grid_planning",
+      "description": "navigate to a goal around obstacles, efficiently (planning)",
+      "discovered_program": "score = +1.17*goal_closeness +1.46*novelty -0.30*openness +0.24*avoid_revisits",
+      "weights": [
+        1.172,
+        1.464,
+        -0.302,
+        0.241
+      ],
+      "train_fitness": 0.9445,
+      "held_out_test_fitness": 0.9352,
+      "naive_baseline_test_fitness": 0.4406,
+      "reflection_log": [
+        "gen 7: stagnant for 8 generations; raising exploration pressure"
+      ]
     }
   ],
   "meta_learner": {
-    "subtree_mutation": {
-      "pulls": 1257,
-      "mean_reward": -0.0884
+    "explore": {
+      "pulls": 1827,
+      "mean_reward": -0.0821
     },
-    "const_tuning": {
-      "pulls": 7517,
-      "mean_reward": -0.0463
+    "tune": {
+      "pulls": 8152,
+      "mean_reward": -0.047
     },
-    "crossover": {
-      "pulls": 2553,
-      "mean_reward": -0.0603
+    "recombine": {
+      "pulls": 3155,
+      "mean_reward": -0.0544
     },
     "simplify": {
-      "pulls": 8473,
-      "mean_reward": -0.0335
+      "pulls": 22866,
+      "mean_reward": -0.0256
     }
-  },
-  "honesty_note": "Prototype research code. Results are measured on held-out data; no claim of general superintelligence. Human review required before acting on any output."
+  }
 }

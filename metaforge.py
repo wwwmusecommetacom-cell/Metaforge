@@ -107,10 +107,17 @@ def op_simplify(rng, prog, _mate=None):
     path, node = rng.choice(internal)
     return _replace(prog, path, node[1])
 
+# Strategy categories are shared across every domain in MetaForge.
+# "explore" = big structural change, "tune" = small refinement,
+# "recombine" = mix two parents, "simplify" = remove complexity.
+# Because the meta-learner tracks categories (not domain-specific
+# operators), what it learns about learning in one domain can transfer
+# to a completely different domain. See domains.py for the same
+# categories applied to weight-vector genomes.
 OPERATORS = {
-    "subtree_mutation": op_subtree_mutation,
-    "const_tuning": op_const_tuning,
-    "crossover": op_crossover,
+    "explore": op_subtree_mutation,
+    "tune": op_const_tuning,
+    "recombine": op_crossover,
     "simplify": op_simplify,
 }
 

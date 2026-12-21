@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""
+Run MetaForge across every domain with ONE shared meta-learner, and
+write a human-readable report (REPORT.md) plus machine-readable
+results (report.json). This is the automation entry point used by CI
+and by `make report`.
+
+    python3 run_all.py --seed 7            # full run
+    python3 run_all.py --quick             # fast smoke run for CI
+"""
+from __future__ import annotations
+
+import argparse, json, random
+
+from domains import evolve_weights, make_weight_tasks
+from metaforge import OperatorBandit, evolve, make_tasks
+
+
+def run(seed: int, generations: int) -> dict:
+    rng = random.Random(seed)
+    bandit = OperatorBandit()  # shared: learning transfers across domains
+    results = []
+    for task in make_tasks(rng):
+        print(f"generating solvers: {task.name}")
+        results.append(evolve(task, bandit, rng, generations=generations))
+    for task in make_weight_tasks(rng):
+        print(f"generating heuristics: {task.name}")
+        results.append(evolve_weights(task, bandit, rng, generations=generations))
+    return {"seed": seed, "generations_per_task": generations,
+            "results": results, "meta_learner": bandit.summary()}
+
+
+def write_report(report: dict, md_path="REPORT.md", json_path="report.json"):
+    lines = [
+        "# MetaForge run report",
+        "",
+        f"Seed {report['seed']}, {report['generations_per_task']} generations per task, "
+        "one shared meta-learner across all domains.",
+        "",
+        "| Task | Domain | Held-out fitness | Naive baseline | Discovered program |",
+        "|---|---|---|---|---|",
+    ]
+    for r in report["results"]:
+        baseline = r.get("naive_baseline_test_fitness", "—")
+        lines.append(f"| {r['task']} | {r['description']} | "
+                     f"**{r['held_out_test_fitness']}** | {baseline} | "
+                     f"`{r['discovered_program']}` |")
+    lines += ["", "## What the meta-learner learned about learning", "",
+              "| Strategy | Times used | Mean reward |", "|---|---|---|"]
+    for op, s in report["meta_learner"].items():
+        lines.append(f"| {op} | {s['pulls']} | {s['mean_reward']} |")
+    lines += ["",
+              "Fitness is measured on held-out instances the generator never saw. "
+              "For knapsack, scheduling and planning it is a fraction of the "
+              "provable optimum. This is prototype research code: no claim of "
+              "general superintelligence, and human review is required before "
+              "acting on any output.", ""]
+    with open(md_path, "w") as f:
+        f.write("\n".join(lines))
+    with open(json_path, "w") as f:
+        json.dump(report, f, indent=2)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--seed", type=int, default=7)
+    ap.add_argument("--generations", type=int, default=60)
+    ap.add_argument("--quick", action="store_true", help="fast smoke run")
+    args = ap.parse_args()
+    report = run(args.seed, 15 if args.quick else args.generations)
+    write_report(report)
+    for r in report["results"]:
+        print(f"{r['task']:24s} held-out={r['held_out_test_fitness']}")
+    print("wrote REPORT.md and report.json")
+
+
+if __name__ == "__main__":
+    main()

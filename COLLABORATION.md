@@ -12,15 +12,19 @@ honest measurements, open code, and a genuine invitation: take what we
 made, add to it, enhance it, prove us wrong where we're wrong, and help
 it grow into something none of us could have built alone.
 
-## What exists today (v0.1)
+## What exists today (v0.2)
 
 - `metaforge.py` — evolves solver programs (expression trees) by mutation
   and crossover; a bandit meta-learner learns which generation operators
   work and transfers that knowledge between tasks; a reflection layer
   detects stagnation, adapts strategy, and logs why.
-- First measured results (held-out data the solvers never saw):
-  polynomial law 0.989, periodic-signal-plus-trend 0.988,
-  peaked response curve 0.931 fitness.
+- Six domains under one shared meta-learner: three curve-discovery
+  tasks plus knapsack allocation (0.994 of provable optimum), deadline
+  scheduling (0.938 of optimum, naive baseline 0.847) and grid planning
+  (0.935, baseline 0.441), all on held-out instances.
+- A transfer experiment: prior meta-learning experience improved a new
+  task by +0.0092 mean held-out fitness over 5 seeds (small sample,
+  reported as measured).
 - `tests/` — passing unit tests, standard library only.
 
 ## Where help is most wanted

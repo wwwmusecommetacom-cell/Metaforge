@@ -1,0 +1,32 @@
+{
+  "rows": [
+    {
+      "seed": 0,
+      "with_transfer": 0.9539,
+      "without_transfer": 0.9538
+    },
+    {
+      "seed": 1,
+      "with_transfer": 0.9344,
+      "without_transfer": 0.9292
+    },
+    {
+      "seed": 2,
+      "with_transfer": 0.9877,
+      "without_transfer": 0.9921
+    },
+    {
+      "seed": 3,
+      "with_transfer": 0.9832,
+      "without_transfer": 0.9921
+    },
+    {
+      "seed": 4,
+      "with_transfer": 0.9885,
+      "without_transfer": 0.9343
+    }
+  ],
+  "mean_with_transfer": 0.96954,
+  "mean_without_transfer": 0.9602999999999999,
+  "verdict": "transfer helped"
+}

@@ -17,12 +17,12 @@ class TestMetaForge(unittest.TestCase):
     def test_bandit_learns_to_prefer_rewarding_operator(self):
         bandit = mf.OperatorBandit()
         for _ in range(50):
-            bandit.update("crossover", 0.2)
-            for op in ("simplify", "subtree_mutation", "const_tuning"):
+            bandit.update("recombine", 0.2)
+            for op in ("simplify", "explore", "tune"):
                 bandit.update(op, -0.05)
         rng = random.Random(0)
         picks = [bandit.choose(rng, epsilon=0.0) for _ in range(20)]
-        self.assertEqual(picks.count("crossover"), 20)
+        self.assertEqual(picks.count("recombine"), 20)
 
     def test_evolution_improves_and_generalises(self):
         rng = random.Random(7)
