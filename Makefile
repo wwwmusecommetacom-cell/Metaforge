@@ -97,3 +97,6 @@ wave10:
 
 wave11:
 	python3 wave11_epic.py
+
+wave12:
+	python3 wave12_federation_live.py
