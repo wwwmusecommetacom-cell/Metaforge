@@ -1,0 +1,17 @@
+# Render free web service (512 MB, sleeps after 15 idle minutes,
+# ~1 min wake, no card). The health endpoint wakes it; checkpoints
+# live on ephemeral disk, so treat Render as a demo/keep-alive home,
+# not the permanent one -- Oracle VM is the permanent home.
+services:
+  - type: web
+    name: metaforge
+    runtime: python
+    plan: free
+    buildCommand: "echo stdlib only, nothing to build"
+    startCommand: "python3 daemon.py"
+    healthCheckPath: /health
+    envVars:
+      - key: METAFORGE_STATE_DIR
+        value: /tmp/metaforge-state
+      - key: PYTHON_VERSION
+        value: "3.12.0"

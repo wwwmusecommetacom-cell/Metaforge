@@ -61,3 +61,28 @@ the exact commit referenced. This is not legal advice.
   guardrail-enforced in code, per `CONSCIOUSNESS.md`.
 - Publishing anything: MetaForge remains private until Doug's
   Christmas release. Release prep is local files for his review.
+
+## Wave 2 additions (2026-12-21, second sweep)
+
+Same policy: patterns reimplemented from scratch, licenses verified
+2026-12-21, attribution given, no third-party code copied.
+
+| Repo / resource | License | Patterns adopted in wave 2 |
+|---|---|---|
+| [icaros-usc/pyribs](https://github.com/icaros-usc/pyribs) | MIT | Archive+Emitter+Scheduler decomposition; CMA-MAE soft archive thresholds with a separate elitist record -> `quality_diversity.MapElitesArchive` |
+| [adaptive-intelligent-robotics/QDax](https://github.com/adaptive-intelligent-robotics/QDax) | MIT | Repertoire/emitter/scoring separation, QD-score + coverage metrics -> `quality_diversity.py` |
+| [google-deepmind/funsearch](https://github.com/google-deepmind/funsearch) | Apache-2.0 (code), CC-BY-4.0 (materials) | Island model, periodic reset of worst islands reseeded from the best -> `quality_diversity.island_evolve` |
+| [algorithmicsuperintelligence/openevolve](https://github.com/algorithmicsuperintelligence/openevolve) | Apache-2.0 | Cascade evaluator with fidelity-tagged scores, ring migration, checkpoint contents (population+archive+lineage+config+seed) -> `quality_diversity.cascade_evaluate`, `checkpoint.py` |
+| [SakanaAI/ShinkaEvolve](https://github.com/SakanaAI/ShinkaEvolve) | Apache-2.0 | Novelty rejection before expensive evaluation, UCB operator bandit -> `quality_diversity.NoveltyFilter` |
+| [gepa-ai/gepa](https://github.com/gepa-ai/gepa) (deeper) | MIT | Per-instance Pareto winners weighted by instances won, same-minibatch child gate, system-aware merge of disjoint winners, actionable side information -> `gepa_reflection.py` |
+| [zou-group/textgrad](https://github.com/zou-group/textgrad) (deeper) | MIT | Role-addressed feedback records, frozen variables, reduce step surfacing conflicts -> `gepa_reflection.Feedback` |
+| [huggingface/trl](https://github.com/huggingface/trl) | Apache-2.0 | GRPO group-relative advantages; Dr. GRPO mean-centering without std scaling; DAPO zero-variance group discard -> `gepa_reflection.grpo_advantages` |
+| [optuna/optuna](https://github.com/optuna/optuna) | MIT | SuccessiveHalvingPruner report/should-prune shape, Wilcoxon paired-instance pruner -> `checkpoint.SuccessiveHalving`, `wilcoxon_prune` |
+| [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) (deeper) | MIT | Atomic snapshot + append-only event log, resume = snapshot + replay, idempotent content-hash IDs -> `checkpoint.Checkpoint` |
+| [mem0ai/mem0](https://github.com/mem0ai/mem0) | Apache-2.0 | Extraction-based memory with supersedes/confidence (design input for `nexus_bridge.py` shared memory) |
+| [letta-ai/letta](https://github.com/letta-ai/letta) | Apache-2.0 | Tiered core/recall/archival memory (design input for nexus bridge; verify current repo before citing) |
+| [MineDojo/Voyager](https://github.com/MineDojo/Voyager) | MIT | Verified-skill admission gate for libraries (fragment/archive admission discipline) |
+| [UKGovernmentBEIS/inspect_ai](https://github.com/UKGovernmentBEIS/inspect_ai) | MIT | Task = Dataset+Solver+Scorer, sample-level logs, epochs for variance (eval design input) |
+| [promptfoo/promptfoo](https://github.com/promptfoo/promptfoo) | MIT (now part of OpenAI; enterprise tiers separate) | Declarative assertion matrix, deterministic checks before model-graded ones (eval design input) |
+| AlphaEvolve (arXiv:2506.13131) | Paper only, no code license | Idea-only: evaluation cascades, MAP-Elites+islands, diff-based edits. No code/text copied |
+| DEAP / Basic Memory / Platypus | LGPL-3.0 / AGPL-3.0 / GPL-3.0 | **Not adopted** -- copyleft obligations; algorithms reimplemented from descriptions or MIT/Apache sources instead |

@@ -1,0 +1,55 @@
+{
+  "winner": {
+    "name": "pop80-gepa",
+    "population": 80,
+    "method": "gepa"
+  },
+  "history": [
+    {
+      "rung": 0,
+      "budget": 5,
+      "scores": {
+        "pop80-gepa": 0.9872,
+        "pop120-refl": 0.9802,
+        "pop40-refl": 0.9578,
+        "pop80-refl": 0.9278,
+        "pop160-base": 0.8875,
+        "pop120-base": 0.8794,
+        "pop80-qd": 0.8673,
+        "pop80-base": 0.8613,
+        "pop40-base": 0.7908
+      },
+      "survivors": [
+        "pop80-gepa",
+        "pop120-refl",
+        "pop40-refl"
+      ]
+    },
+    {
+      "rung": 1,
+      "budget": 15,
+      "scores": {
+        "pop80-gepa": 0.9917,
+        "pop120-refl": 0.989,
+        "pop40-refl": 0.9287
+      },
+      "survivors": [
+        "pop80-gepa"
+      ]
+    },
+    {
+      "rung": 2,
+      "budget": 45,
+      "scores": {
+        "pop80-gepa": 0.9917
+      },
+      "survivors": [
+        "pop80-gepa"
+      ]
+    }
+  ],
+  "budget_spent": 135,
+  "naive_budget": 405,
+  "budget_saved_fraction": 0.6667,
+  "honesty_note": "Tuning used train fitness only, one seed; the winner is a candidate configuration, not a proven optimum. Confirm on held-out data with the paired benchmark before adopting."
+}

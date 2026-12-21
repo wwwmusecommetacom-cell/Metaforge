@@ -1,0 +1,24 @@
+# Scheduled chunked evolution (copy to .github/workflows/evolve.yml in
+# a repo Doug chooses). Free for public repos; private repos draw on
+# the account's included minutes. Checkpoints persist via actions/cache
+# (evictable!) -- for durable state, commit state/ back or use the
+# Oracle VM. Nothing here publishes MetaForge itself.
+name: metaforge-evolve
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+jobs:
+  evolve:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: state
+          key: metaforge-state-${{ github.run_id }}
+          restore-keys: metaforge-state-
+      - run: python3 daemon.py --once --state-dir state --generations-per-chunk 10

@@ -103,3 +103,24 @@ tracing:
 
 hf-release:
 	python3 hf_release.py
+
+wave2-benchmark:
+	python3 benchmark_wave2.py --seeds 15 --generations 40 --workers 3
+
+qd:
+	python3 quality_diversity.py --seeds 5 --generations 40
+
+gepa:
+	python3 gepa_reflection.py --seeds 5 --generations 40
+
+checkpoint:
+	python3 checkpoint.py
+
+tune:
+	python3 checkpoint.py --tune
+
+daemon:
+	python3 daemon.py
+
+nexus:
+	python3 nexus_bridge.py

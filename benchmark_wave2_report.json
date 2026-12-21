@@ -1,0 +1,445 @@
+{
+  "benchmark": "wave2-reflective-larger-seed",
+  "seeds": 15,
+  "generations": 40,
+  "paired_runs_per_arm": 45,
+  "mean_held_out": {
+    "baseline": 0.9492,
+    "reflective": 0.9608,
+    "reflective_cold": 0.9773
+  },
+  "comparisons": [
+    {
+      "arm": "reflective",
+      "reference": "baseline",
+      "n": 45,
+      "mean_delta": 0.0115,
+      "median_delta": -0.0006,
+      "bootstrap_95_ci": {
+        "mean": 0.0115,
+        "median": -0.0006,
+        "ci_low": -0.033,
+        "ci_high": 0.0471,
+        "n": 45,
+        "confidence": 0.95
+      },
+      "sign_test": {
+        "wins": 18,
+        "losses": 20,
+        "ties": 7,
+        "p_value": 0.8714
+      },
+      "per_task": {
+        "bell_curve": {
+          "n": 15,
+          "mean_delta": 0.0088,
+          "median_delta": 0.0001
+        },
+        "quadratic_law": {
+          "n": 15,
+          "mean_delta": -0.0132,
+          "median_delta": -0.0107
+        },
+        "wave_plus_trend": {
+          "n": 15,
+          "mean_delta": 0.039,
+          "median_delta": 0.0091
+        }
+      }
+    },
+    {
+      "arm": "reflective_cold",
+      "reference": "baseline",
+      "n": 45,
+      "mean_delta": 0.028,
+      "median_delta": 0.0001,
+      "bootstrap_95_ci": {
+        "mean": 0.028,
+        "median": 0.0001,
+        "ci_low": 0.005,
+        "ci_high": 0.0553,
+        "n": 45,
+        "confidence": 0.95
+      },
+      "sign_test": {
+        "wins": 18,
+        "losses": 20,
+        "ties": 7,
+        "p_value": 0.8714
+      },
+      "per_task": {
+        "bell_curve": {
+          "n": 15,
+          "mean_delta": 0.0037,
+          "median_delta": 0.001
+        },
+        "quadratic_law": {
+          "n": 15,
+          "mean_delta": 0.002,
+          "median_delta": -0.003
+        },
+        "wave_plus_trend": {
+          "n": 15,
+          "mean_delta": 0.0784,
+          "median_delta": 0.0182
+        }
+      }
+    },
+    {
+      "arm": "reflective",
+      "reference": "reflective_cold",
+      "n": 45,
+      "mean_delta": -0.0165,
+      "median_delta": -0.0035,
+      "bootstrap_95_ci": {
+        "mean": -0.0165,
+        "median": -0.0035,
+        "ci_low": -0.053,
+        "ci_high": 0.005,
+        "n": 45,
+        "confidence": 0.95
+      },
+      "sign_test": {
+        "wins": 14,
+        "losses": 27,
+        "ties": 4,
+        "p_value": 0.0596
+      },
+      "per_task": {
+        "bell_curve": {
+          "n": 15,
+          "mean_delta": 0.005,
+          "median_delta": 0.0
+        },
+        "quadratic_law": {
+          "n": 15,
+          "mean_delta": -0.0152,
+          "median_delta": -0.0035
+        },
+        "wave_plus_trend": {
+          "n": 15,
+          "mean_delta": -0.0393,
+          "median_delta": -0.0071
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "seed": 0,
+      "task": "quadratic_law",
+      "baseline": 0.8556,
+      "reflective": 0.9837,
+      "reflective_cold": 0.97
+    },
+    {
+      "seed": 0,
+      "task": "wave_plus_trend",
+      "baseline": 0.9921,
+      "reflective": 0.9739,
+      "reflective_cold": 0.9709
+    },
+    {
+      "seed": 0,
+      "task": "bell_curve",
+      "baseline": 0.9363,
+      "reflective": 0.9364,
+      "reflective_cold": 0.98
+    },
+    {
+      "seed": 1,
+      "task": "quadratic_law",
+      "baseline": 0.9908,
+      "reflective": 0.9959,
+      "reflective_cold": 0.991
+    },
+    {
+      "seed": 1,
+      "task": "wave_plus_trend",
+      "baseline": 0.9381,
+      "reflective": 0.9782,
+      "reflective_cold": 0.9866
+    },
+    {
+      "seed": 1,
+      "task": "bell_curve",
+      "baseline": 0.9884,
+      "reflective": 0.9872,
+      "reflective_cold": 0.989
+    },
+    {
+      "seed": 2,
+      "task": "quadratic_law",
+      "baseline": 0.9862,
+      "reflective": 0.9435,
+      "reflective_cold": 0.9907
+    },
+    {
+      "seed": 2,
+      "task": "wave_plus_trend",
+      "baseline": 0.9414,
+      "reflective": 0.9799,
+      "reflective_cold": 0.9893
+    },
+    {
+      "seed": 2,
+      "task": "bell_curve",
+      "baseline": 0.922,
+      "reflective": 0.9812,
+      "reflective_cold": 0.9825
+    },
+    {
+      "seed": 3,
+      "task": "quadratic_law",
+      "baseline": 0.993,
+      "reflective": 0.9881,
+      "reflective_cold": 0.991
+    },
+    {
+      "seed": 3,
+      "task": "wave_plus_trend",
+      "baseline": 0.9804,
+      "reflective": 0.9871,
+      "reflective_cold": 0.987
+    },
+    {
+      "seed": 3,
+      "task": "bell_curve",
+      "baseline": 0.9337,
+      "reflective": 0.9922,
+      "reflective_cold": 0.9338
+    },
+    {
+      "seed": 4,
+      "task": "quadratic_law",
+      "baseline": 0.9957,
+      "reflective": 0.9511,
+      "reflective_cold": 0.9884
+    },
+    {
+      "seed": 4,
+      "task": "wave_plus_trend",
+      "baseline": 0.73,
+      "reflective": 0.9788,
+      "reflective_cold": 0.9859
+    },
+    {
+      "seed": 4,
+      "task": "bell_curve",
+      "baseline": 0.9915,
+      "reflective": 0.9855,
+      "reflective_cold": 0.983
+    },
+    {
+      "seed": 5,
+      "task": "quadratic_law",
+      "baseline": 0.9921,
+      "reflective": 0.994,
+      "reflective_cold": 0.99
+    },
+    {
+      "seed": 5,
+      "task": "wave_plus_trend",
+      "baseline": 0.9939,
+      "reflective": 0.994,
+      "reflective_cold": 0.9813
+    },
+    {
+      "seed": 5,
+      "task": "bell_curve",
+      "baseline": 0.9557,
+      "reflective": 0.9558,
+      "reflective_cold": 0.9743
+    },
+    {
+      "seed": 6,
+      "task": "quadratic_law",
+      "baseline": 0.996,
+      "reflective": 0.9728,
+      "reflective_cold": 0.9921
+    },
+    {
+      "seed": 6,
+      "task": "wave_plus_trend",
+      "baseline": 0.9677,
+      "reflective": 0.9768,
+      "reflective_cold": 0.9859
+    },
+    {
+      "seed": 6,
+      "task": "bell_curve",
+      "baseline": 0.9911,
+      "reflective": 0.9794,
+      "reflective_cold": 0.9921
+    },
+    {
+      "seed": 7,
+      "task": "quadratic_law",
+      "baseline": 0.9911,
+      "reflective": 0.9905,
+      "reflective_cold": 0.9897
+    },
+    {
+      "seed": 7,
+      "task": "wave_plus_trend",
+      "baseline": 0.9779,
+      "reflective": 0.9862,
+      "reflective_cold": 0.8479
+    },
+    {
+      "seed": 7,
+      "task": "bell_curve",
+      "baseline": 0.9804,
+      "reflective": 0.9193,
+      "reflective_cold": 0.9855
+    },
+    {
+      "seed": 8,
+      "task": "quadratic_law",
+      "baseline": 0.996,
+      "reflective": 0.9508,
+      "reflective_cold": 0.9543
+    },
+    {
+      "seed": 8,
+      "task": "wave_plus_trend",
+      "baseline": 0.6855,
+      "reflective": 0.9804,
+      "reflective_cold": 0.9724
+    },
+    {
+      "seed": 8,
+      "task": "bell_curve",
+      "baseline": 0.9394,
+      "reflective": 0.9866,
+      "reflective_cold": 0.9866
+    },
+    {
+      "seed": 9,
+      "task": "quadratic_law",
+      "baseline": 0.996,
+      "reflective": 0.9891,
+      "reflective_cold": 0.9898
+    },
+    {
+      "seed": 9,
+      "task": "wave_plus_trend",
+      "baseline": 0.793,
+      "reflective": 0.9817,
+      "reflective_cold": 0.9881
+    },
+    {
+      "seed": 9,
+      "task": "bell_curve",
+      "baseline": 0.9705,
+      "reflective": 0.9622,
+      "reflective_cold": 0.9838
+    },
+    {
+      "seed": 10,
+      "task": "quadratic_law",
+      "baseline": 0.996,
+      "reflective": 0.9746,
+      "reflective_cold": 0.9921
+    },
+    {
+      "seed": 10,
+      "task": "wave_plus_trend",
+      "baseline": 0.994,
+      "reflective": 0.9804,
+      "reflective_cold": 0.9871
+    },
+    {
+      "seed": 10,
+      "task": "bell_curve",
+      "baseline": 0.9404,
+      "reflective": 0.9882,
+      "reflective_cold": 0.9728
+    },
+    {
+      "seed": 11,
+      "task": "quadratic_law",
+      "baseline": 0.9921,
+      "reflective": 0.9814,
+      "reflective_cold": 0.9844
+    },
+    {
+      "seed": 11,
+      "task": "wave_plus_trend",
+      "baseline": 0.8337,
+      "reflective": 0.9744,
+      "reflective_cold": 0.9914
+    },
+    {
+      "seed": 11,
+      "task": "bell_curve",
+      "baseline": 0.9865,
+      "reflective": 0.9858,
+      "reflective_cold": 0.977
+    },
+    {
+      "seed": 12,
+      "task": "quadratic_law",
+      "baseline": 0.993,
+      "reflective": 0.949,
+      "reflective_cold": 0.9929
+    },
+    {
+      "seed": 12,
+      "task": "wave_plus_trend",
+      "baseline": 0.9879,
+      "reflective": 0.9547,
+      "reflective_cold": 0.9889
+    },
+    {
+      "seed": 12,
+      "task": "bell_curve",
+      "baseline": 0.986,
+      "reflective": 0.9869,
+      "reflective_cold": 0.9803
+    },
+    {
+      "seed": 13,
+      "task": "quadratic_law",
+      "baseline": 0.995,
+      "reflective": 0.9883,
+      "reflective_cold": 0.992
+    },
+    {
+      "seed": 13,
+      "task": "wave_plus_trend",
+      "baseline": 0.6567,
+      "reflective": 0.9746,
+      "reflective_cold": 0.9848
+    },
+    {
+      "seed": 13,
+      "task": "bell_curve",
+      "baseline": 0.9823,
+      "reflective": 0.9814,
+      "reflective_cold": 0.898
+    },
+    {
+      "seed": 14,
+      "task": "quadratic_law",
+      "baseline": 0.996,
+      "reflective": 0.9141,
+      "reflective_cold": 0.9862
+    },
+    {
+      "seed": 14,
+      "task": "wave_plus_trend",
+      "baseline": 0.9939,
+      "reflective": 0.3504,
+      "reflective_cold": 0.994
+    },
+    {
+      "seed": 14,
+      "task": "bell_curve",
+      "baseline": 0.9809,
+      "reflective": 0.9888,
+      "reflective_cold": 0.9226
+    }
+  ],
+  "honesty_note": "Paired seeds, identical task data and equal generations/population per arm. The reflective arm also spent generations//2 on each sibling task warming its fragment library, so reflective-vs-baseline measures the whole package including extra sibling-task compute; reflective_cold-vs-baseline isolates repairs+Pareto at equal budget, and reflective-vs-reflective_cold isolates the warm-up transfer. Held-out fitness only. Fitness is bounded at 1.0, so deltas compress near the ceiling."
+}
