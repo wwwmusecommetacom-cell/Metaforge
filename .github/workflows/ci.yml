@@ -22,7 +22,7 @@ jobs:
       - name: Smoke run across all domains
         run: python run_all.py --quick --seed 7
       - name: Upload run report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: metaforge-report
           path: |
@@ -42,7 +42,7 @@ jobs:
       - name: Transfer benchmark (5 seeds)
         run: python benchmark.py --seeds 5 --generations 40
       - name: Upload benchmark
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: metaforge-benchmark
           path: |
