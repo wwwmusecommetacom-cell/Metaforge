@@ -1,43 +1,29 @@
 {
-  "federation": {
-    "coverage_mean": 1.0,
-    "converged_at_mean": 4.0,
-    "identical_digest_rate": 1.0
+  "seeds": 15,
+  "held_out_domain": "chirp",
+  "training_domains": 6,
+  "fresh": {
+    "mean": 0.9968,
+    "median": 0.997
   },
-  "gossip": {
-    "coverage_mean": 1.0,
-    "converged_at_mean": 5.966666666666667,
-    "identical_digest_rate": 1.0
+  "pooled_raw": {
+    "mean": 0.9723,
+    "median": 0.997
   },
-  "no-sync": {
-    "coverage_mean": 0.2,
-    "converged_at_mean": 9.0,
-    "identical_digest_rate": 0.0
+  "pooled_humble": {
+    "mean": 0.9539,
+    "median": 0.997
   },
-  "federation_vs_gossip": {
-    "coverage_delta_mean": 0.0,
-    "ci95": [
-      0.0,
-      0.0
-    ],
-    "wins": 0,
-    "losses": 0,
-    "ties": 30,
-    "rounds_saved_mean": 1.9666666666666666
+  "pooled_raw_vs_fresh": {
+    "mean_diff": -0.0245,
+    "wins": 1,
+    "losses": 2,
+    "ties": 12
   },
-  "federation_vs_no-sync": {
-    "coverage_delta_mean": 0.8,
-    "ci95": [
-      0.8,
-      0.8
-    ],
-    "wins": 30,
-    "losses": 0,
-    "ties": 0,
-    "rounds_saved_mean": 5.0
-  },
-  "seeds": 30,
-  "hosts": 5,
-  "partition": "2/3 split for 3 rounds, then heal",
-  "caveat": "simulated mailbox/gossip mechanism test; live cross-host latency and platform limits need measurement on real hosts"
+  "pooled_humble_vs_fresh": {
+    "mean_diff": -0.0429,
+    "wins": 1,
+    "losses": 4,
+    "ties": 10
+  }
 }
