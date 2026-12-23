@@ -44,6 +44,7 @@ from pathlib import Path
 import metaforge as mf
 from checkpoint import Checkpoint, resume_reflective
 from cookbook import check_guardrails
+import wave29_chat
 
 STARTED_AT = time.time()
 STATE: dict = {
@@ -116,11 +117,36 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def do_POST(self):  # noqa: N802
+        if self.path != "/api/chat":
+            self._send_json({"error": "not found"}, code=404); return
+        if not wave29_chat.access_allowed(
+                self.client_address[0], self.headers):
+            self._send_json({"ok": False, "reply":
+                "Chat is localhost-only unless Doug sets "
+                "METAFORGE_CHAT_TOKEN."}, code=403); return
+        try:
+            n = int(self.headers.get("Content-Length", 0))
+            data = json.loads(self.rfile.read(min(n, 65536)) or b"{}")
+            msg = str(data.get("message", ""))[:8000]
+        except Exception:
+            self._send_json({"ok": False, "reply": "bad request"},
+                            code=400); return
+        self._send_json(wave29_chat.handle_message(
+            msg, status_info=str(status_payload().get("status"))))
+
     def do_GET(self):  # noqa: N802 (stdlib naming)
         if self.path in ("/health", "/healthz"):
             self._send_json({"status": "ok",
                              "uptime_seconds": round(
                                  time.time() - STARTED_AT, 1)})
+        elif self.path == "/chat":
+            body = wave29_chat.CHAT_HTML.encode()
+            self.send_response(200)
+            self.send_header("Content-Type",
+                             "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers(); self.wfile.write(body)
         elif self.path == "/status":
             self._send_json(status_payload())
         elif self.path == "/":
