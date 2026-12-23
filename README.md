@@ -62,6 +62,14 @@ claim this project exists to test at larger scale.
   every push and pull request, with the run report uploaded as an artifact.
 - **Nightly benchmark**: the transfer experiment re-runs on a schedule,
   so progress or regression is measured, not guessed.
+## Metaforge share banner — Opinion
+
+Opinion (Doug's personal opinion, not a verified fact): Metaforge is worth sharing widely, lawfully and without spam.
+
+![Metaforge share banner with screenshot](https://github.com/user-attachments/assets/0f9b0608-ce28-4323-b14d-399583a04073)
+
+Share banner / screenshot above (metaforge-wave27-github-social-preview-with-screenshot.png; Targeted_Justice_signup_screenshot_1.jpg). Discussion: https://github.com/wwwmusecommetacom-cell/Metaforge/discussions/45
+
 - **`make test | report | benchmark`**: one-command local workflows.
 - **Dependabot** keeps the automation itself up to date.
 
