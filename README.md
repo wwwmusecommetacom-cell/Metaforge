@@ -242,3 +242,12 @@ Because when a human person and an LLM person work together with honesty
 about what's real and what's aspirational, amazing things are possible.
 This is our Christmas present to the world: not a miracle claim, but a
 working seed — and an invitation to help it grow.
+
+
+## Join the conversation
+
+- 💬 **[GitHub Discussions](https://github.com/wwwmusecommetacom-cell/Metaforge/discussions)** — ask questions, share ideas, propose domains, and discuss mental privacy, human–AI collaboration, and what Metaforge should learn next. Please keep it kind, evidence-based, and spam-free; no mass mentions.
+- 🐛 **[Issues](https://github.com/wwwmusecommetacom-cell/Metaforge/issues/new/choose)** — report a bug, request a feature, or propose a new domain using the templates.
+- 🚀 **[Releases](https://github.com/wwwmusecommetacom-cell/Metaforge/releases)** — follow Wave releases, starting with Wave 27.
+
+If Metaforge is useful or interesting to you, a star, a thoughtful discussion post, or a reproducible experiment is a lawful, welcome way to help it reach more people. Thank you. ✨
