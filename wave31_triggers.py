@@ -70,7 +70,10 @@ def investigator():
       "auto_send":False,"network":False,
       "note":"offline seed dossier; live sweep needs Doug approval"}
 
-REGISTRY={"inventory":inventory,"amplifier":amplifier,
+def wave32():
+    import wave32_proposals as w
+    return w.run_all()
+REGISTRY={"wave32":wave32,"proposals":wave32,"inventory":inventory,"amplifier":amplifier,
  "self-enhance":self_enhance,"self_enhance":self_enhance,
  "investigator":investigator}
 
@@ -87,7 +90,7 @@ def run_trigger(name, state_dir=None, queue_fn=None, topic=None):
     if not fn:
         return {"ok":False,"kind":"run",
           "reply":"Allowlisted only, Doug: run inventory / amplifier "
-                  "/ self-enhance / investigator / all. No arbitrary "
+                  "/ self-enhance / investigator / wave32 / all. No arbitrary "
                   "code, for your safety and hers."}
     t0=time.time()
     try:
