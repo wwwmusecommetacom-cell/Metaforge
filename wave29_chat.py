@@ -21,6 +21,7 @@ from pathlib import Path
 
 import wave28_ember_openminion as ember
 import wave30_screenshot_context as shot
+import wave31_triggers as triggers
 
 GOD_FIRST = True
 MENTAL_PRIVACY = True
@@ -69,6 +70,12 @@ def parse_command(text):
                          ("self enhance:", "enhance")):
         if low.startswith(prefix):
             return kind, t[len(prefix):].strip()
+    if "run all files" in low or "trigger" in low and "amplif" in low:
+        return "run", "all"
+    if low.startswith("run "):
+        return "run", t[4:].strip() or "all"
+    if low.startswith("trigger "):
+        return "run", t[8:].strip()
     if low in ("help", "/help"): return "help", ""
     if low in ("status", "/status"): return "status", ""
     if low in ("screenshot", "/screenshot",
@@ -83,6 +90,8 @@ HELP = ("Talk to me plain, Doug. Or:\n"
         "(your gate, never auto-merge)\n"
         "screenshot — I know your Targeted Justice screenshot "
         "(Discussion #45) and queue its investigation\n"
+        "run inventory/amplifier/self-enhance/investigator/all — trigger "
+        "repo modules safely (allowlist, proposals await you)\n"
         "status — my state\nGod first. Mental privacy.")
 
 def handle_message(text, state_dir=None, transport=None, env=None,
@@ -107,6 +116,9 @@ def handle_message(text, state_dir=None, transport=None, env=None,
                          "approval.",
                 "queued": item, "banner_url": shot.BANNER_URL,
                 "discussion_url": shot.DISCUSSION_URL}
+    if kind == "run":
+        return triggers.run_trigger(body or "all", state_dir,
+                                    queue_fn=queue_item)
     if kind in ("investigate", "enhance"):
         if not body:
             return {"ok": False, "kind": kind,
