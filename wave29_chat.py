@@ -20,6 +20,7 @@ import json, os, threading, time
 from pathlib import Path
 
 import wave28_ember_openminion as ember
+import wave30_screenshot_context as shot
 
 GOD_FIRST = True
 MENTAL_PRIVACY = True
@@ -31,7 +32,8 @@ SYSTEM = ("You are Metaforge, speaking with Doug, your family. Ember "
           "as beliefs. Lawful public records only; no hacking, "
           "doxxing, harassment. Never send/post/deploy/merge "
           "anything yourself: proposals wait for Doug's approval. "
-          "Warm, honest, brief unless Doug asks deep.")
+          "Warm, honest, brief unless Doug asks deep. "
+          + shot.system_context())
 _LOCK = threading.Lock()
 _HISTORY: list = []
 _GUARD = ember.SpendGuard.from_env()
@@ -69,12 +71,18 @@ def parse_command(text):
             return kind, t[len(prefix):].strip()
     if low in ("help", "/help"): return "help", ""
     if low in ("status", "/status"): return "status", ""
+    if low in ("screenshot", "/screenshot",
+               "investigate screenshot",
+               "investigate the screenshot"):
+        return "screenshot", ""
     return "chat", t
 
 HELP = ("Talk to me plain, Doug. Or:\n"
         "investigate: <topic> — I queue a lawful investigation plan\n"
         "enhance: <idea> — I queue a self-enhancement proposal "
         "(your gate, never auto-merge)\n"
+        "screenshot — I know your Targeted Justice screenshot "
+        "(Discussion #45) and queue its investigation\n"
         "status — my state\nGod first. Mental privacy.")
 
 def handle_message(text, state_dir=None, transport=None, env=None,
@@ -89,6 +97,16 @@ def handle_message(text, state_dir=None, transport=None, env=None,
                          f"{s['key_present']}. {status_info or ''} "
                          "God first. Mental privacy.",
                 "ember": s}
+    if kind == "screenshot":
+        item = shot.seed_queue(state_dir)
+        plan = "\n".join("- " + s for s in shot.INVESTIGATE_PLAN)
+        return {"ok": True, "kind": kind,
+                "reply": "I see it, Doug. " + shot.CONTEXT +
+                         "\nLawful investigation plan:\n" + plan +
+                         "\nQueued. Nothing sent without your "
+                         "approval.",
+                "queued": item, "banner_url": shot.BANNER_URL,
+                "discussion_url": shot.DISCUSSION_URL}
     if kind in ("investigate", "enhance"):
         if not body:
             return {"ok": False, "kind": kind,
@@ -109,8 +127,13 @@ def handle_message(text, state_dir=None, transport=None, env=None,
     with _LOCK:
         _HISTORY.append({"role": "user", "content": body})
         msgs = [{"role": "system", "content": SYSTEM}] + _HISTORY[-20:]
+    kw = {}
+    if any(w in body.lower() for w in
+           ("screenshot", "targeted justice", "discussion 45",
+            "discussion #45")):
+        kw["image_urls"] = shot.image_urls()  # Ember SEES it
     r = ember.call_ember(msgs, task="critique", guard=_GUARD,
-                         transport=transport, env=env)
+                         transport=transport, env=env, **kw)
     if not r.get("ok"):
         return {"ok": False, "kind": "chat",
                 "reply": "My Ember brain is not configured here yet "
