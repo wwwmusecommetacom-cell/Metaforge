@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8">
+<title>Metaforge Testnet Mempool</title></head><body>
+<h1>Metaforge ETH Testnet Mempool</h1>
+<p>Sepolia pending block, latest block, gas — read-only public RPC.
+Testnet only, no value, not for sale. God first.</p>
+<pre id="out">loading…</pre>
+<script>
+const URL_="https://ethereum-sepolia-rpc.publicnode.com";
+async function rpc(m,p=[]){const r=await fetch(URL_,{method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({jsonrpc:"2.0",id:1,method:m,params:p})});
+return (await r.json()).result;}
+async function tick(){try{
+ const [bn,gp,pend,latest]=await Promise.all([
+  rpc("eth_blockNumber"),rpc("eth_gasPrice"),
+  rpc("eth_getBlockByNumber",["pending",false]).catch(()=>null),
+  rpc("eth_getBlockByNumber",["latest",false])]);
+ document.getElementById("out").textContent=JSON.stringify({
+  network:"sepolia",latestBlock:parseInt(bn,16),
+  latestTxCount:latest?latest.transactions.length:null,
+  gasPriceGwei:Number(BigInt(gp))/1e9,
+  pendingTxCount:pend?pend.transactions.length:null,
+  pendingSample:pend?pend.transactions.slice(0,5):[]},null,2);
+}catch(e){document.getElementById("out").textContent="error: "+e.message;}}
+tick();setInterval(tick,12000);
+</script></body></html>
