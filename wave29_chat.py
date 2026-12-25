@@ -63,6 +63,10 @@ def queue_item(kind, text, state_dir=None):
 def parse_command(text):
     t = (text or "").strip()
     low = t.lower()
+    if low.startswith("brain:"):
+        return "brain", t[6:].strip().lower()
+    if low.startswith("approve proposal "):
+        return "approve", t[len("approve proposal "):].strip()
     for prefix, kind in (("run aupr:", "aupr"), ("aupr:", "aupr"),
                          ("solve:", "aupr"),
                          ("investigate:", "investigate"),
@@ -96,6 +100,10 @@ HELP = ("Talk to me plain, Doug. Or:\n"
         "grounded campaign solver (offline, graded)\n"
         "run inventory/amplifier/self-enhance/investigator/all — trigger "
         "repo modules safely (allowlist, proposals await you)\n"
+"brain: ember|local|auto / run brain — Ember brain control\n"
+        "run self-enhance37 / approve proposal <id> — self-enhance "
+        "proposals, patch file only\n"
+        "run reload / run hotreload — hot reload allowlisted modules\n"
         "status — my state\nGod first. Mental privacy.")
 
 def handle_message(text, state_dir=None, transport=None, env=None,
@@ -134,6 +142,17 @@ def handle_message(text, state_dir=None, transport=None, env=None,
                          "next_actions": r["next_actions"],
                          "sub_questions": r["facets"]},
                 "auto_send": False, "auto_merge": False}
+    if kind == "brain":
+        import wave37_exponential as w37
+        st = w37.set_brain_mode(body or "auto")
+        return {"ok": True, "kind": kind, "brain": st,
+                "reply": f"Brain mode {st['mode']}; Ember key "
+                         f"present: {st['ember_key_present']}; "
+                         f"spent ${st['spent_usd']} of "
+                         f"${st['cap_usd']} cap. God first."}
+    if kind == "approve":
+        import wave37_exponential as w37
+        return {"kind": kind, **w37.approve_proposal(body, state_dir)}
     if kind == "run":
         return triggers.run_trigger(body or "all", state_dir,
                                     queue_fn=queue_item)

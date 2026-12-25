@@ -137,9 +137,17 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):  # noqa: N802 (stdlib naming)
         if self.path in ("/health", "/healthz"):
-            self._send_json({"status": "ok",
-                             "uptime_seconds": round(
-                                 time.time() - STARTED_AT, 1)})
+            payload = {"status": "ok",
+                       "uptime_seconds": round(
+                           time.time() - STARTED_AT, 1)}
+            try:
+                import wave37_exponential as w37
+                payload["version"] = w37.VERSION
+                payload["hot_reload"] = w37.reload_status()["versions"]
+                payload["brain"] = w37.brain_status()["mode"]
+            except Exception:
+                payload["version"] = "pre-wave37"
+            self._send_json(payload)
         elif self.path == "/chat":
             body = wave29_chat.CHAT_HTML.encode()
             self.send_response(200)

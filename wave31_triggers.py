@@ -83,10 +83,18 @@ def wave36(topic=None):
     if topic: return w.solve(topic)
     return {"module":"aupr_teeth","benchmark":w.benchmark(),
       "auto_send":False,"auto_merge":False,"network":False}
+def wave37(topic=None,state_dir=None):
+    import wave37_exponential as w
+    if topic=="brain": return {"module":"wave37","brain":w.brain_status(),"auto_send":False}
+    if topic=="reload": return {"module":"wave37","reload":w.hot_reload(),"auto_send":False,"auto_deploy":False}
+    if topic in ("self-enhance37","proposals37"):
+        g=w.queue_proposals(state_dir)
+        return {"module":"wave37","proposals":g["proposals"],"count":g["count"],"status":"awaiting_doug","auto_merge":False}
+    return w.run_all(state_dir)
 def wave32():
     import wave32_proposals as w
     return w.run_all()
-REGISTRY={"wave36":wave36,"wave35":wave35,"aupr":aupr,"wave32":wave32,"proposals":wave32,"inventory":inventory,"amplifier":amplifier,
+REGISTRY={"wave37":wave37,"brain":lambda topic=None,state_dir=None: wave37("brain",state_dir),"reload":lambda topic=None,state_dir=None: wave37("reload",state_dir),"hotreload":lambda topic=None,state_dir=None: wave37("reload",state_dir),"self-enhance37":lambda topic=None,state_dir=None: wave37("self-enhance37",state_dir),"wave36":wave36,"wave35":wave35,"aupr":aupr,"wave32":wave32,"proposals":wave32,"inventory":inventory,"amplifier":amplifier,
  "self-enhance":self_enhance,"self_enhance":self_enhance,
  "investigator":investigator}
 
@@ -109,7 +117,7 @@ def run_trigger(name, state_dir=None, queue_fn=None, topic=None):
     try:
         r=(fn(state_dir=state_dir,queue_fn=queue_fn)
            if key.startswith("self") else
-           fn(topic=topic) if key in ("aupr","wave35","wave36") or (key=="amplifier" and topic) else fn())
+           fn(topic=topic) if key in ("aupr","wave35","wave36","wave37","brain","reload","hotreload","self-enhance37") or (key=="amplifier" and topic) else fn())
     except Exception as e:
         return {"ok":False,"kind":"run","trigger":key,
                 "reply":f"{key} failed honestly: {type(e).__name__}"}
