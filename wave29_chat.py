@@ -92,8 +92,8 @@ HELP = ("Talk to me plain, Doug. Or:\n"
         "(your gate, never auto-merge)\n"
         "screenshot — I know your Targeted Justice screenshot "
         "(Discussion #45) and queue its investigation\n"
-        "run aupr: <problem> / solve: <problem> — AUPR 2100 "
-        "cross-domain solver (offline, simulation)\n"
+        "run aupr: <problem> / solve: <problem> — AUPR 2100 WITH TEETH "
+        "grounded campaign solver (offline, graded)\n"
         "run inventory/amplifier/self-enhance/investigator/all — trigger "
         "repo modules safely (allowlist, proposals await you)\n"
         "status — my state\nGod first. Mental privacy.")
@@ -125,13 +125,14 @@ def handle_message(text, state_dir=None, transport=None, env=None,
             return {"ok": False, "kind": kind,
                     "reply": "Give me a problem to solve, Doug: "
                              "run aupr: <problem>"}
-        import wave35_aupr2100 as aupr
+        import wave36_aupr_teeth as aupr
         r = aupr.solve(body)
         return {"ok": True, "kind": kind, "reply": r["reply"],
-                "aupr": {"confidence": r["result"]["confidence"],
-                         "insights": r["result"]["insights"],
-                         "sub_questions": r["result"]
-                         ["sub_questions_count"]},
+                "aupr": {"confidence": r["confidence"],
+                         "facts": len(r["facts"]),
+                         "plan_steps": len(r["plan"]),
+                         "next_actions": r["next_actions"],
+                         "sub_questions": r["facets"]},
                 "auto_send": False, "auto_merge": False}
     if kind == "run":
         return triggers.run_trigger(body or "all", state_dir,

@@ -78,10 +78,15 @@ def wave35(topic=None):
     b=w.benchmark()
     return {"module":"aupr2100","benchmark":b,"auto_send":False,
       "auto_merge":False,"network":False}
+def wave36(topic=None):
+    import wave36_aupr_teeth as w
+    if topic: return w.solve(topic)
+    return {"module":"aupr_teeth","benchmark":w.benchmark(),
+      "auto_send":False,"auto_merge":False,"network":False}
 def wave32():
     import wave32_proposals as w
     return w.run_all()
-REGISTRY={"wave35":wave35,"aupr":aupr,"wave32":wave32,"proposals":wave32,"inventory":inventory,"amplifier":amplifier,
+REGISTRY={"wave36":wave36,"wave35":wave35,"aupr":aupr,"wave32":wave32,"proposals":wave32,"inventory":inventory,"amplifier":amplifier,
  "self-enhance":self_enhance,"self_enhance":self_enhance,
  "investigator":investigator}
 
@@ -98,13 +103,13 @@ def run_trigger(name, state_dir=None, queue_fn=None, topic=None):
     if not fn:
         return {"ok":False,"kind":"run",
           "reply":"Allowlisted only, Doug: run inventory / amplifier "
-                  "/ self-enhance / investigator / wave32 / wave35 / aupr / all. No arbitrary "
+                  "/ self-enhance / investigator / wave32 / wave35 / wave36 / aupr / all. No arbitrary "
                   "code, for your safety and hers."}
     t0=time.time()
     try:
         r=(fn(state_dir=state_dir,queue_fn=queue_fn)
            if key.startswith("self") else
-           fn(topic=topic) if key in ("aupr","wave35") or (key=="amplifier" and topic) else fn())
+           fn(topic=topic) if key in ("aupr","wave35","wave36") or (key=="amplifier" and topic) else fn())
     except Exception as e:
         return {"ok":False,"kind":"run","trigger":key,
                 "reply":f"{key} failed honestly: {type(e).__name__}"}
