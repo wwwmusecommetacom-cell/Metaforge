@@ -104,6 +104,7 @@ HELP = ("Talk to me plain, Doug. Or:\n"
         "run self-enhance37 / approve proposal <id> — self-enhance "
         "proposals, patch file only\n"
         "run reload / run hotreload — hot reload allowlisted modules\n"
+        "run wave38 / run localbrain — local LoRA brain dataset+routing\n"
         "status — my state\nGod first. Mental privacy.")
 
 def handle_message(text, state_dir=None, transport=None, env=None,

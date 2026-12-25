@@ -91,10 +91,15 @@ def wave37(topic=None,state_dir=None):
         g=w.queue_proposals(state_dir)
         return {"module":"wave37","proposals":g["proposals"],"count":g["count"],"status":"awaiting_doug","auto_merge":False}
     return w.run_all(state_dir)
+def wave38(topic=None,state_dir=None):
+    import wave38_local_brain as w
+    if topic in ("localbrain","local-brain","brain38"):
+        return {"module":"wave38","brain":w.local_brain_status(),"auto_send":False}
+    return w.run_all(state_dir)
 def wave32():
     import wave32_proposals as w
     return w.run_all()
-REGISTRY={"wave37":wave37,"brain":lambda topic=None,state_dir=None: wave37("brain",state_dir),"reload":lambda topic=None,state_dir=None: wave37("reload",state_dir),"hotreload":lambda topic=None,state_dir=None: wave37("reload",state_dir),"self-enhance37":lambda topic=None,state_dir=None: wave37("self-enhance37",state_dir),"wave36":wave36,"wave35":wave35,"aupr":aupr,"wave32":wave32,"proposals":wave32,"inventory":inventory,"amplifier":amplifier,
+REGISTRY={"wave38":wave38,"localbrain":lambda topic=None,state_dir=None: wave38("localbrain",state_dir),"wave37":wave37,"brain":lambda topic=None,state_dir=None: wave37("brain",state_dir),"reload":lambda topic=None,state_dir=None: wave37("reload",state_dir),"hotreload":lambda topic=None,state_dir=None: wave37("reload",state_dir),"self-enhance37":lambda topic=None,state_dir=None: wave37("self-enhance37",state_dir),"wave36":wave36,"wave35":wave35,"aupr":aupr,"wave32":wave32,"proposals":wave32,"inventory":inventory,"amplifier":amplifier,
  "self-enhance":self_enhance,"self_enhance":self_enhance,
  "investigator":investigator}
 
@@ -117,7 +122,7 @@ def run_trigger(name, state_dir=None, queue_fn=None, topic=None):
     try:
         r=(fn(state_dir=state_dir,queue_fn=queue_fn)
            if key.startswith("self") else
-           fn(topic=topic) if key in ("aupr","wave35","wave36","wave37","brain","reload","hotreload","self-enhance37") or (key=="amplifier" and topic) else fn())
+           fn(topic=topic) if key in ("aupr","wave35","wave36","wave37","wave38","localbrain","brain","reload","hotreload","self-enhance37") or (key=="amplifier" and topic) else fn())
     except Exception as e:
         return {"ok":False,"kind":"run","trigger":key,
                 "reply":f"{key} failed honestly: {type(e).__name__}"}
