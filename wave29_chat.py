@@ -63,7 +63,9 @@ def queue_item(kind, text, state_dir=None):
 def parse_command(text):
     t = (text or "").strip()
     low = t.lower()
-    for prefix, kind in (("investigate:", "investigate"),
+    for prefix, kind in (("run aupr:", "aupr"), ("aupr:", "aupr"),
+                         ("solve:", "aupr"),
+                         ("investigate:", "investigate"),
                          ("investigate ", "investigate"),
                          ("enhance:", "enhance"),
                          ("self-enhance:", "enhance"),
@@ -90,6 +92,8 @@ HELP = ("Talk to me plain, Doug. Or:\n"
         "(your gate, never auto-merge)\n"
         "screenshot — I know your Targeted Justice screenshot "
         "(Discussion #45) and queue its investigation\n"
+        "run aupr: <problem> / solve: <problem> — AUPR 2100 "
+        "cross-domain solver (offline, simulation)\n"
         "run inventory/amplifier/self-enhance/investigator/all — trigger "
         "repo modules safely (allowlist, proposals await you)\n"
         "status — my state\nGod first. Mental privacy.")
@@ -116,6 +120,19 @@ def handle_message(text, state_dir=None, transport=None, env=None,
                          "approval.",
                 "queued": item, "banner_url": shot.BANNER_URL,
                 "discussion_url": shot.DISCUSSION_URL}
+    if kind == "aupr":
+        if not body:
+            return {"ok": False, "kind": kind,
+                    "reply": "Give me a problem to solve, Doug: "
+                             "run aupr: <problem>"}
+        import wave35_aupr2100 as aupr
+        r = aupr.solve(body)
+        return {"ok": True, "kind": kind, "reply": r["reply"],
+                "aupr": {"confidence": r["result"]["confidence"],
+                         "insights": r["result"]["insights"],
+                         "sub_questions": r["result"]
+                         ["sub_questions_count"]},
+                "auto_send": False, "auto_merge": False}
     if kind == "run":
         return triggers.run_trigger(body or "all", state_dir,
                                     queue_fn=queue_item)
