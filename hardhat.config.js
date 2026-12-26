@@ -22,6 +22,11 @@ module.exports = {
     },
     // Monad testnet (monad-developers/hardhat-monad, MIT): chain 10143.
     // Faucet: https://faucet.monad.xyz (testnet MON, no value)
+    polygonAmoy: {
+      url: process.env.POLYGON_AMOY_RPC_URL || "https://polygon-amoy-bor-rpc.publicnode.com",
+      chainId: 80002,
+      accounts,
+    },
     monadTestnet: {
       url: process.env.MONAD_TESTNET_RPC_URL || "https://testnet-rpc.monad.xyz",
       chainId: 10143,
