@@ -45,6 +45,7 @@ import metaforge as mf
 from checkpoint import Checkpoint, resume_reflective
 from cookbook import check_guardrails
 import wave29_chat
+from urllib.parse import urlparse, parse_qs
 
 STARTED_AT = time.time()
 STATE: dict = {
@@ -109,15 +110,43 @@ def evolution_loop(state_dir: str, generations_per_chunk: int = 5,
 
 
 class Handler(BaseHTTPRequestHandler):
-    def _send_json(self, payload: dict, code: int = 200) -> None:
+    def _send_json(self, payload: dict, code: int = 200,
+                   cors_read: bool = False) -> None:
         body = json.dumps(payload, indent=2).encode()
         self.send_response(code)
         self.send_header("Content-Type", "application/json")
+        if cors_read:  # wave45: CORS read-only, GET only
+            self.send_header("Access-Control-Allow-Origin", "*")
+            self.send_header("Access-Control-Allow-Methods", "GET, OPTIONS")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
 
+    def do_OPTIONS(self):  # noqa: N802 wave45 CORS preflight, read-only
+        self.send_response(204)
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, OPTIONS")
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+
     def do_POST(self):  # noqa: N802
+        path = urlparse(self.path).path
+        if path.startswith("/api/nexus/"):
+            try:
+                n = int(self.headers.get("Content-Length", 0))
+                if n > 16384:
+                    self._send_json({"ok": False,
+                        "error": "body too large (16KB max)"}, code=413)
+                    return
+                data = json.loads(self.rfile.read(n) or b"{}")
+            except Exception:
+                self._send_json({"ok": False, "error": "bad JSON"},
+                                code=400); return
+            code, payload = _nexus().handle(
+                "POST", path, body=data,
+                headers=dict(self.headers),
+                client_ip=self.client_address[0])
+            self._send_json(payload, code=code); return
         if self.path != "/api/chat":
             self._send_json({"error": "not found"}, code=404); return
         if not wave29_chat.access_allowed(
@@ -136,6 +165,16 @@ class Handler(BaseHTTPRequestHandler):
             msg, status_info=str(status_payload().get("status"))))
 
     def do_GET(self):  # noqa: N802 (stdlib naming)
+        parsed = urlparse(self.path)
+        if (parsed.path.startswith("/api/nexus/")
+                or parsed.path == "/.well-known/nexus-agi.json"):
+            host = self.headers.get("Host", "")
+            base = f"https://{host}" if host else ""
+            code, payload = _nexus().handle(
+                "GET", parsed.path, query=parse_qs(parsed.query),
+                headers=dict(self.headers),
+                client_ip=self.client_address[0], base=base)
+            self._send_json(payload, code=code, cors_read=True); return
         if self.path in ("/health", "/healthz"):
             payload = {"status": "ok",
                        "uptime_seconds": round(
@@ -188,12 +227,24 @@ class Handler(BaseHTTPRequestHandler):
 
 
 MACHINE = None          # MachineV2 when --machine is enabled
+NEXUS = None            # wave45 LiveNexus, set in serve()
+
+def _nexus(state_dir=None):
+    global NEXUS
+    if NEXUS is None:
+        import wave45_live_nexus as w45
+        base = os.environ.get("METAFORGE_STATE_DIR", state_dir or "state")
+        NEXUS = w45.LiveNexus(
+            os.environ.get("METAFORGE_NEXUS_STATE",
+                           str(Path(base) / "nexus_registry.json")))
+    return NEXUS
 
 
 def serve(port: int, state_dir: str, generations_per_chunk: int = 5,
           pause_seconds: float = 5.0, evolve: bool = True,
           machine_home: str | None = None) -> ThreadingHTTPServer:
     Path(state_dir).mkdir(parents=True, exist_ok=True)
+    _nexus(state_dir)  # wave45 live registry, atomic state file
     if machine_home:
         # Her own machine (machine_v2.py): autonomy loop in her
         # home, all cores, checkpointed. Replaces the plain
