@@ -14,8 +14,14 @@ function findByText(text){
   return [...document.querySelectorAll('a,button,[role=button],input[type=submit]')]
     .find(el=>(el.innerText||el.value||'').trim().toLowerCase().includes(t));
 }
+if(!globalThis.__wallyContentLoaded){globalThis.__wallyContentLoaded=true;
 chrome.runtime.onMessage.addListener((msg,_sender,sendResponse)=>{
   try{
+    // Wave59 page binding: approved click/type only on the approved page.
+    if((msg.kind==='click'||msg.kind==='type')&&msg.expected_url!==location.href){
+      sendResponse({ok:false,error:'page_changed_since_approval',
+        expected:msg.expected_url||null,actual:location.href});return true;
+    }
     if(msg.kind==='read'){sendResponse({ok:true,data:readPage()});}
     else if(msg.kind==='click'){const el=findByText(msg.text);
       if(!el) sendResponse({ok:false,error:'not_found:'+msg.text});
@@ -28,3 +34,4 @@ chrome.runtime.onMessage.addListener((msg,_sender,sendResponse)=>{
   }catch(e){sendResponse({ok:false,error:String(e&&e.message||e)});}
   return true;
 });
+}

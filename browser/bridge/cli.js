@@ -27,6 +27,19 @@ async function main(argv){
   if(cmd==='plan'){console.log(JSON.stringify((await api('/plan',{method:'POST',body:JSON.stringify({intent:arg})})).json,null,2));return;}
   if(!map[cmd]){console.error('usage: tabs|open <url>|read|click <text>|type "<text>"|screenshot|garden|handback|takeover|status|plan "<intent>" [--approve]');process.exit(2);}
   const [action,args]=map[cmd];
+  if(action==='page.click'||action==='page.type'){
+    // Bind approval to the exact page: --url wins, else read current page.
+    const ui=rest.indexOf('--url');
+    if(ui>=0&&rest[ui+1]) args.expected_url=rest[ui+1];
+    else{
+      const page=await runCommand('page.read',{});
+      if(!page.ok||!page.data||!page.data.url){
+        console.log(JSON.stringify({ok:false,error:'page_binding_read_failed',detail:page},null,2));process.exit(1);
+      }
+      args.expected_url=page.data.url;
+    }
+    args.text=rest.filter((a,i)=>a!=='--approve'&&a!=='--url'&&rest[i-1]!=='--url').join(' ');
+  }
   console.log(JSON.stringify(await runCommand(action,args,approve||['tab.open'].includes(action)),null,2));
 }
 if(require.main===module) main(process.argv.slice(2));
