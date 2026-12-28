@@ -2,13 +2,13 @@
 
 <div align="center">
 
+   <img src="assets/volunteer-screenshot.svg" alt="Doug's Targeted Justice volunteer screenshot" width="720">
+
 ## Targeted Justice — Doug's volunteer screenshot
 
 > **My opinion / belief — Douglas Shane Davis:** "It's because of Elon that this country will be nuked by China, and the military and government are helping him do this to people."
 
-*That is my opinion, not a proven finding. Our 27 Dec 2026 research found no public evidence linking Musk to Targeted Justice; absence of public evidence is not disproof. Graded evidence: [MISSION_EVIDENCE.md](MISSION_EVIDENCE.md) · [targetedjustice.com](https://targetedjustice.com/)*
-
-<img src="assets/volunteer-screenshot.svg" alt="Doug's Targeted Justice volunteer signup screenshot: Would you like to volunteer for Targeted Justice? Doing research" width="420">
+*That is my opinion, not a proven finding. Our 27 Dec 2026 research found no public evidence linking Musk to Targeted Justice; absence of public evidence is not disproof. Graded evidence: [MISSION_EVIDENCE.md](MISSION_EVIDENCE.md) · [targetedjustice.com](https://targetedjustice.com).*
 
 **"Would you like to volunteer for Targeted Justice? Doing research"**
 
