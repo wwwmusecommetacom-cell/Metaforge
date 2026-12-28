@@ -2,17 +2,18 @@
 const test=require('node:test'); const assert=require('node:assert');
 const fs=require('fs'); const path=require('path');
 const {createBridge}=require('../bridge/server');
-const {checkCommand,classify}=require('../bridge/safety');
+const {checkCommand,classify,checkPageBinding}=require('../bridge/safety');
 const {plan}=require('../bridge/planner');
 const ROOT=path.join(__dirname,'..');
 
 test('safety: write needs approval, read flows, unknown refused',()=>{
   assert.equal(classify('page.read'),'read');
   assert.equal(checkCommand({action:'page.click',args:{text:'x'}},{mode:'agent'}).error,'approval_required');
-  assert.equal(checkCommand({action:'page.click',args:{text:'x'},approve:true},{mode:'agent'}).ok,true);
+  assert.equal(checkCommand({action:'page.click',args:{text:'x'},approve:true},{mode:'agent'}).error,'page_binding_required');
+  assert.equal(checkCommand({action:'page.click',args:{text:'x',expected_url:'https://example.com/'},approve:true},{mode:'agent'}).ok,true);
   assert.equal(checkCommand({action:'eval',args:{}},{mode:'agent'}).error,'unknown_action');
   assert.equal(checkCommand({action:'tab.open',args:{url:'file:///etc/passwd'},approve:true},{mode:'agent'}).error,'only_http_https_urls');
-  assert.equal(checkCommand({action:'page.type',args:{text:'password=hunter2'},approve:true},{mode:'agent'}).error,'secret_in_args_refused');
+  assert.equal(checkCommand({action:'page.type',args:{text:'password=hunter2',expected_url:'https://example.com/'},approve:true},{mode:'agent'}).error,'secret_in_args_refused');
 });
 test('safety: handback blocks everything except control',()=>{
   assert.equal(checkCommand({action:'page.read',args:{}},{mode:'handback'}).error,'handback_active');
@@ -96,5 +97,30 @@ test('integration lease: stale queued command dropped after handback/takeover cy
     const c=await post('/command',{action:'tabs.list'});
     assert.equal((await get('/poll')).command.id,c.id);
     const paused=await post('/command',{action:'pause'}); assert.equal(paused.lease.status,'PAUSED');
+  }finally{server.close();}
+});
+
+test('wave59 page binding: approved click cannot land on a changed page (Claude flaw)',()=>{
+  assert.equal(checkPageBinding(null).error,'page_binding_required');
+  assert.equal(checkPageBinding('https://a.test/','https://b.test/').error,'page_changed_since_approval');
+  assert.equal(checkPageBinding('https://a.test/','https://a.test/').ok,true);
+  const content=fs.readFileSync(path.join(ROOT,'extension/content.js'),'utf8');
+  assert.ok(content.includes('page_changed_since_approval'));
+  assert.ok(content.includes('__wallyContentLoaded'),'double-listener guard synced');
+  const bg=fs.readFileSync(path.join(ROOT,'extension/background.js'),'utf8');
+  assert.ok(bg.includes('chrome.scripting.executeScript'),'content-script injection fix synced (live-proven)');
+  assert.ok(bg.includes('expected_url:a.expected_url'));
+});
+test('wave59 integration: bound click queues with expected_url, unbound refused',async()=>{
+  const {server}=createBridge({token:'t3'}); await new Promise(r=>server.listen(0,'127.0.0.1',r));
+  const base='http://127.0.0.1:'+server.address().port; const H={'content-type':'application/json','x-wally-token':'t3'};
+  const post=async(p,b)=>(await fetch(base+p,{method:'POST',headers:H,body:JSON.stringify(b)})).json();
+  const get=async p=>(await fetch(base+p,{headers:H})).json();
+  try{
+    assert.equal((await post('/command',{action:'page.click',args:{text:'Buy'},approve:true})).error,'page_binding_required');
+    const c=await post('/command',{action:'page.click',args:{text:'Buy',expected_url:'https://shop.test/cart'},approve:true});
+    assert.equal(c.ok,true);
+    const poll=await get('/poll');
+    assert.equal(poll.command.args.expected_url,'https://shop.test/cart');
   }finally{server.close();}
 });

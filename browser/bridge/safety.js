@@ -10,6 +10,17 @@ function classify(action){
   if(CONTROL_ACTIONS.has(action)) return 'control';
   return 'unknown';
 }
+// Claude's flaw, fixed wave59: an approved click must be bound to the
+// exact page Doug/agent saw when approving. If the page changed while
+// deciding, the click must NOT land on an identical button elsewhere.
+function checkPageBinding(expectedUrl, actualUrl){
+  if(!expectedUrl) return {ok:false,error:'page_binding_required',
+    hint:'page.click/page.type need args.expected_url (the page read before approval).'};
+  if(!/^https?:\/\//i.test(expectedUrl)) return {ok:false,error:'only_http_https_urls'};
+  if(actualUrl!==undefined && actualUrl!==expectedUrl)
+    return {ok:false,error:'page_changed_since_approval',expected:expectedUrl,actual:actualUrl};
+  return {ok:true};
+}
 function checkCommand(cmd, state){
   const kind = classify(cmd && cmd.action);
   if(kind==='unknown') return {ok:false,error:'unknown_action',action:cmd&&cmd.action};
@@ -21,10 +32,14 @@ function checkCommand(cmd, state){
   const blob = JSON.stringify(cmd.args||{});
   if(/(password|api[_-]?key|secret|seed phrase|private[_-]?key)\s*[:=]/i.test(blob))
     return {ok:false,error:'secret_in_args_refused'};
+  if(cmd.action==='page.click'||cmd.action==='page.type'){
+    const bind=checkPageBinding((cmd.args||{}).expected_url);
+    if(!bind.ok) return bind;
+  }
   if(cmd.action==='tab.open'||cmd.action==='tab.navigate'){
     const url=(cmd.args||{}).url||'';
     if(!/^https?:\/\//i.test(url)) return {ok:false,error:'only_http_https_urls'};
   }
   return {ok:true,kind};
 }
-module.exports={READ_ACTIONS,WRITE_ACTIONS,CONTROL_ACTIONS,classify,checkCommand};
+module.exports={READ_ACTIONS,WRITE_ACTIONS,CONTROL_ACTIONS,classify,checkCommand,checkPageBinding};

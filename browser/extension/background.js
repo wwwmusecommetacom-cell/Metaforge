@@ -12,7 +12,14 @@ async function activeTab(){const [t]=await chrome.tabs.query({active:true,curren
 async function sendToTab(kind,extra={}){
   const t=await activeTab(); if(!t) return {ok:false,error:'no_active_tab'};
   try{return await chrome.tabs.sendMessage(t.id,{kind,...extra});}
-  catch(e){return {ok:false,error:'content_script_unreachable:'+String(e&&e.message||e)};}
+  catch(e){
+    // Tab may predate extension install/load (no content script yet).
+    // Inject once and retry; content.js guards against double-listeners.
+    try{
+      await chrome.scripting.executeScript({target:{tabId:t.id},files:['content.js']});
+      return await chrome.tabs.sendMessage(t.id,{kind,...extra});
+    }catch(e2){return {ok:false,error:'content_script_unreachable:'+String(e2&&e2.message||e2)};}
+  }
 }
 async function execute(cmd){
   const a=cmd.args||{};
@@ -23,8 +30,8 @@ async function execute(cmd){
     case 'tab.close':{await chrome.tabs.remove(a.id);return {ok:true,data:{closed:a.id}};}
     case 'tab.navigate':{const t=await activeTab();await chrome.tabs.update(t.id,{url:a.url});return {ok:true,data:{url:a.url}};}
     case 'page.read': return sendToTab('read');
-    case 'page.click': return sendToTab('click',{text:a.text});
-    case 'page.type': return sendToTab('type',{text:a.text});
+    case 'page.click': return sendToTab('click',{text:a.text,expected_url:a.expected_url});
+    case 'page.type': return sendToTab('type',{text:a.text,expected_url:a.expected_url});
     case 'page.scroll': return sendToTab('scroll',{dy:a.dy});
     case 'screenshot':{const t=await activeTab();
       const dataUrl=await chrome.tabs.captureVisibleTab(t.windowId,{format:'png'});

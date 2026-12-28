@@ -20,16 +20,20 @@ Doug at any moment**. God first. Local-only, no account, no telemetry.
   Swap in Ollama (local, keyless) or Ember (env key) later; vocabulary and
   safety gate stay identical.
 
-Not yet: a standalone Chromium fork (that needs a Chromium checkout +
-Gerrit/CLA route — Focus Garden crbug #600949681 is the native path), and
-live-unpacked verification in a real Chromium profile (needs Doug/parent
-browser to load unpacked; bridge+protocol are integration-tested with a
-fake extension, 5/5 tests).
+Live-proven 2026-12-27 in real Chromium (Chrome for Testing, unpacked
+extension): tabs/read/garden/open/click/handback-refused/takeover all
+passed. Wave59 fixes: content-script injection for tabs predating the
+extension, and page-bound approved clicks — a click/type approval is
+bound to the exact `expected_url` read before approval, so it cannot
+land on an identical button if the page changed (Claude's flaw).
+Not yet: a standalone Chromium fork (Chromium checkout + Gerrit/CLA;
+Focus Garden crbug #600949681 is the native path); screenshot headless
+needs a user gesture (permissions not widened).
 
 ## Run it
 ```bash
 cd ~/workspace/wally-ai-browser
-npm test            # 5/5
+npm test            # 11/11
 npm start           # bridge on 127.0.0.1:8765
 ```
 Load extension: Chromium → `chrome://extensions` → Developer mode →
