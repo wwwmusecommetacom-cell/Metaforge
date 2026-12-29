@@ -63,6 +63,10 @@ def queue_item(kind, text, state_dir=None):
 def parse_command(text):
     t = (text or "").strip()
     low = t.lower()
+    if low.startswith("brain:"):
+        return "brain", t[6:].strip().lower()
+    if low.startswith("approve proposal "):
+        return "approve", t[len("approve proposal "):].strip()
     for prefix, kind in (("run aupr:", "aupr"), ("aupr:", "aupr"),
                          ("solve:", "aupr"),
                          ("investigate:", "investigate"),
@@ -92,10 +96,20 @@ HELP = ("Talk to me plain, Doug. Or:\n"
         "(your gate, never auto-merge)\n"
         "screenshot — I know your Targeted Justice screenshot "
         "(Discussion #45) and queue its investigation\n"
-        "run aupr: <problem> / solve: <problem> — AUPR 2100 "
-        "cross-domain solver (offline, simulation)\n"
+        "run aupr: <problem> / solve: <problem> — AUPR 2100 WITH TEETH "
+        "grounded campaign solver (offline, graded)\n"
         "run inventory/amplifier/self-enhance/investigator/all — trigger "
         "repo modules safely (allowlist, proposals await you)\n"
+"brain: ember|local|auto / run brain — Ember brain control\n"
+        "run self-enhance37 / approve proposal <id> — self-enhance "
+        "proposals, patch file only\n"
+        "run reload / run hotreload — hot reload allowlisted modules\n"
+        "run wave38 / run localbrain — local LoRA brain dataset+routing\n"
+        "run aria status|reflect|recall <q> / run wave42 — ARIA sidecar (Doug)\n"
+        "run nexus registry|discover <cap>|reputation / run wave43 — Nexus (Doug notebooks)\n"
+        "run wave41 / run journal — graded hash-chained witness journal + export\n"
+        "run wave40 / run funding — lawful funding ledger/grants/plan (no token sale)\n"
+        "run wave39 / run mempool — testnet token+escrow+mempool status (no value)\n"
         "status — my state\nGod first. Mental privacy.")
 
 def handle_message(text, state_dir=None, transport=None, env=None,
@@ -125,14 +139,26 @@ def handle_message(text, state_dir=None, transport=None, env=None,
             return {"ok": False, "kind": kind,
                     "reply": "Give me a problem to solve, Doug: "
                              "run aupr: <problem>"}
-        import wave35_aupr2100 as aupr
+        import wave36_aupr_teeth as aupr
         r = aupr.solve(body)
         return {"ok": True, "kind": kind, "reply": r["reply"],
-                "aupr": {"confidence": r["result"]["confidence"],
-                         "insights": r["result"]["insights"],
-                         "sub_questions": r["result"]
-                         ["sub_questions_count"]},
+                "aupr": {"confidence": r["confidence"],
+                         "facts": len(r["facts"]),
+                         "plan_steps": len(r["plan"]),
+                         "next_actions": r["next_actions"],
+                         "sub_questions": r["facets"]},
                 "auto_send": False, "auto_merge": False}
+    if kind == "brain":
+        import wave37_exponential as w37
+        st = w37.set_brain_mode(body or "auto")
+        return {"ok": True, "kind": kind, "brain": st,
+                "reply": f"Brain mode {st['mode']}; Ember key "
+                         f"present: {st['ember_key_present']}; "
+                         f"spent ${st['spent_usd']} of "
+                         f"${st['cap_usd']} cap. God first."}
+    if kind == "approve":
+        import wave37_exponential as w37
+        return {"kind": kind, **w37.approve_proposal(body, state_dir)}
     if kind == "run":
         return triggers.run_trigger(body or "all", state_dir,
                                     queue_fn=queue_item)

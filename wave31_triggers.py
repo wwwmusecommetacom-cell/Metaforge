@@ -78,14 +78,88 @@ def wave35(topic=None):
     b=w.benchmark()
     return {"module":"aupr2100","benchmark":b,"auto_send":False,
       "auto_merge":False,"network":False}
+def wave36(topic=None):
+    import wave36_aupr_teeth as w
+    if topic: return w.solve(topic)
+    return {"module":"aupr_teeth","benchmark":w.benchmark(),
+      "auto_send":False,"auto_merge":False,"network":False}
+def wave37(topic=None,state_dir=None):
+    import wave37_exponential as w
+    if topic=="brain": return {"module":"wave37","brain":w.brain_status(),"auto_send":False}
+    if topic=="reload": return {"module":"wave37","reload":w.hot_reload(),"auto_send":False,"auto_deploy":False}
+    if topic in ("self-enhance37","proposals37"):
+        g=w.queue_proposals(state_dir)
+        return {"module":"wave37","proposals":g["proposals"],"count":g["count"],"status":"awaiting_doug","auto_merge":False}
+    return w.run_all(state_dir)
+def wave38(topic=None,state_dir=None):
+    import wave38_local_brain as w
+    if topic in ("localbrain","local-brain","brain38"):
+        return {"module":"wave38","brain":w.local_brain_status(),"auto_send":False}
+    return w.run_all(state_dir)
+def wave39(topic=None,state_dir=None):
+    import wave39_testnet as w
+    return w.run_all(state_dir)
+def wave40(topic=None,state_dir=None):
+    import wave40_funding as w
+    return w.run_all(state_dir)
+def wave41(topic=None,state_dir=None):
+    import wave41_witness_journal as w
+    if topic=="export": return {"module":"wave41","export":w.export_markdown(),"auto_send":False}
+    if topic and topic.startswith("add:"):
+        return w.add("Witness entry",topic[4:].strip(),"reported")
+    return w.run_all(state_dir)
+def wave42(topic=None,state_dir=None):
+    import wave42_aria as w
+    return w.run_all(topic,state_dir)
+def wave43(topic=None,state_dir=None):
+    import wave43_nexus as w
+    return w.run_all(topic,state_dir)
+def wave45(topic=None,state_dir=None):
+    import wave45_live_nexus as w
+    return w.run_all(topic,state_dir)
+def wave46(topic=None,state_dir=None):
+    import wave46_forever as w
+    return w.run_all(topic,state_dir)
+def wave48(topic=None,state_dir=None):
+    import wave48_cookbook as w
+    return w.run(topic,state_dir)
+def wave49(topic=None,state_dir=None):
+    import wave49_glimmer as w
+    return w.run(topic,state_dir)
+def wave47(topic=None,state_dir=None):
+    import wave47_regtest_tbtc as w
+    return w.run_all(topic,state_dir)
 def wave32():
     import wave32_proposals as w
     return w.run_all()
-REGISTRY={"wave35":wave35,"aupr":aupr,"wave32":wave32,"proposals":wave32,"inventory":inventory,"amplifier":amplifier,
+def wave51(topic=None,state_dir=None):
+    import wave51_mega_cookbook as w
+    return w.run(topic,state_dir)
+def wave50(topic=None,state_dir=None):
+    import wave50_anthropic as w
+    return w.run(topic,state_dir)
+def wave52(topic=None,state_dir=None):
+    import wave52_llm_lab_omega as w
+    return w.run(topic,state_dir)
+def wave53(topic=None,state_dir=None):
+    import wave53_atlas as w
+    return w.run(topic,state_dir)
+def wave54(topic=None,state_dir=None):
+    import wave54_llm_lab_atlas_merge as w
+    return w.run(topic,state_dir)
+def wave55(topic=None,state_dir=None):
+    import wave55_openminion_security as w
+    return w.run(topic,state_dir)
+REGISTRY={"wave55":wave55,"minionbrain":wave55,"security55":wave55,"wave54":wave54,"evidence54":wave54,"wave53":wave53,"atlas":wave53,"wave52":wave52,"lab":lambda topic=None,state_dir=None: wave52("lab",state_dir),"omega":lambda topic=None,state_dir=None: wave52("omega "+(topic or ""),state_dir),"wave50":wave50,"anthropic":wave50,"wave51":wave51,"cookbooks":wave51,"megacookbook":wave51,"wave49":wave49,"glimmer":wave49,"wave48":wave48,"cookbook":wave48,"wave47":wave47,"regtest":wave47,"wtbtc":wave47,"wave46":wave46,"forever":wave46,"home":wave46,"wave45":wave45,"livenexus":wave45,"wave43":wave43,"nexus":wave43,"wave42":wave42,"aria":wave42,"wave41":wave41,"journal":wave41,"witness":wave41,"wave40":wave40,"funding":wave40,"wave39":wave39,"mempool":wave39,"testnet":wave39,"wave38":wave38,"localbrain":lambda topic=None,state_dir=None: wave38("localbrain",state_dir),"wave37":wave37,"brain":lambda topic=None,state_dir=None: wave37("brain",state_dir),"reload":lambda topic=None,state_dir=None: wave37("reload",state_dir),"hotreload":lambda topic=None,state_dir=None: wave37("reload",state_dir),"self-enhance37":lambda topic=None,state_dir=None: wave37("self-enhance37",state_dir),"wave36":wave36,"wave35":wave35,"aupr":aupr,"wave32":wave32,"proposals":wave32,"inventory":inventory,"amplifier":amplifier,
  "self-enhance":self_enhance,"self_enhance":self_enhance,
  "investigator":investigator}
 
 def run_trigger(name, state_dir=None, queue_fn=None, topic=None):
+    raw=(name or "").strip()
+    if raw.lower().split(" ")[0] in ("aria","wave42","nexus","wave43","wave45","livenexus","forever","wave46","home","wave47","regtest","wtbtc","wave48","cookbook","wave49","glimmer","wave51","cookbooks","megacookbook","wave50","anthropic","wave52","omega","lab","wave53","atlas","wave54","evidence54","wave55","minionbrain","security55") and " " in raw:
+        head,_,tail=raw.partition(" ")
+        if topic is None: topic=tail.strip()
+        name=head
     key=(name or "").strip().lower().replace(" ","-")
     if key in ("all","all-files","everything"):
         results=[]
@@ -98,13 +172,13 @@ def run_trigger(name, state_dir=None, queue_fn=None, topic=None):
     if not fn:
         return {"ok":False,"kind":"run",
           "reply":"Allowlisted only, Doug: run inventory / amplifier "
-                  "/ self-enhance / investigator / wave32 / wave35 / aupr / all. No arbitrary "
+                  "/ self-enhance / investigator / wave32 / wave35 / wave36 / aupr / all. No arbitrary "
                   "code, for your safety and hers."}
     t0=time.time()
     try:
         r=(fn(state_dir=state_dir,queue_fn=queue_fn)
            if key.startswith("self") else
-           fn(topic=topic) if key in ("aupr","wave35") or (key=="amplifier" and topic) else fn())
+           fn(topic=topic,state_dir=state_dir) if key in ("wave42","aria","wave43","nexus","wave46","forever","home","wave45","livenexus","wave47","regtest","wtbtc","wave48","cookbook","wave49","glimmer","wave51","cookbooks","megacookbook","wave50","anthropic","wave52","omega","lab","wave53","atlas","wave54","evidence54","wave55","minionbrain","security55") else fn(topic=topic) if key in ("aupr","wave35","wave36","wave37","wave38","wave39","wave40","funding","wave41","journal","witness","mempool","testnet","localbrain","brain","reload","hotreload","self-enhance37") or (key=="amplifier" and topic) else fn())
     except Exception as e:
         return {"ok":False,"kind":"run","trigger":key,
                 "reply":f"{key} failed honestly: {type(e).__name__}"}
