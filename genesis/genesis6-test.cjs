@@ -1,0 +1,44 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const {spawn}=require('node:child_process');
+const http=require('node:http');
+const crypto=require('node:crypto');
+const root=__dirname;
+const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+new Function(html.match(/<script>([\s\S]*?)<\/script>/)[1]);
+for(const id of ['openminionCheck','openminionRun','openminionAttest','learningPanel','learnSave','memAdd','memImport'])assert.ok(html.includes(`id="${id}"`),`missing UI ${id}`);
+for(const term of ['OpenMinion','/api/openminion/status','/api/openminion/turn','/api/learning','/api/pltms'])assert.ok(fs.readFileSync(path.join(root,'genesis-server.cjs'),'utf8').includes(term),`missing ${term}`);
+const dataDir=path.join(root,'.genesis6-test-data');fs.rmSync(dataDir,{recursive:true,force:true});
+const mock=http.createServer((req,res)=>{res.setHeader('content-type','application/json');if(req.url==='/v1/health')return res.end(JSON.stringify({ok:true,version:'test'}));if(req.url==='/v1/runtime/posture')return res.end(JSON.stringify({permission_mode:'read_only'}));if(req.url==='/v1/tools/exposure')return res.end(JSON.stringify({active:[]}));if(req.url==='/v1/turn'&&req.method==='POST'){let raw='';req.on('data',c=>raw+=c);req.on('end',()=>{const b=JSON.parse(raw);assert.equal(b.session_id,'genesis-workbench');assert.equal(b.forced_tools.length,0);res.end(JSON.stringify({ok:true,trace_id:'mock-trace-1',turn:{final_text:'Mock OpenMinion response',tool_calls_summary:[],artifacts:[],errors:[],telemetry:{duration_ms:2}}}));});return;}res.statusCode=404;res.end('{}');});
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function request(port,method,url,body){return new Promise((resolve,reject)=>{const data=body?Buffer.from(JSON.stringify(body)):null;const req=http.request({host:'127.0.0.1',port,path:url,method,headers:data?{'content-type':'application/json','x-genesis-csrf':'1','content-length':data.length}:{host:`127.0.0.1:${port}`}},res=>{let raw='';res.on('data',c=>raw+=c);res.on('end',()=>{let parsed;try{parsed=JSON.parse(raw||'{}')}catch{parsed={raw}}resolve({status:res.statusCode,body:parsed})})});req.on('error',reject);if(data)req.write(data);req.end()})}
+async function startServer(allow){const server=spawn(process.execPath,[path.join(root,'genesis-server.cjs')],{env:{...process.env,GENESIS_PORT:'18767',GENESIS_DATA_DIR:dataDir,GENESIS_OPENMINION_URL:'http://127.0.0.1:18768',GENESIS_OPENMINION_ALLOW_TURNS:String(allow)},stdio:['ignore','pipe','pipe']});let stderr='';server.stderr.on('data',c=>stderr+=c);for(let i=0;i<40;i++){if(server.exitCode!==null)throw Error(`Genesis server failed to start: ${stderr}`);try{const ping=await request(18767,'GET','/api/health');if(ping.status===200)return server;}catch{}await wait(100)}server.kill('SIGTERM');throw Error(`Genesis server did not become ready: ${stderr}`);}
+(async()=>{let gs;try{
+ await new Promise(resolve=>mock.listen(18768,'127.0.0.1',resolve));
+ gs=await startServer(false);
+ let r=await request(18767,'GET','/api/openminion/status');assert.equal(r.status,200);assert.equal(r.body.connected,true);assert.equal(r.body.turns_enabled,false);
+ r=await request(18767,'POST','/api/openminion/turn',{task:'test'});assert.equal(r.status,403,'turn bridge is off by default');
+ const canonical=x=>JSON.stringify({id:x.id,timestamp:x.timestamp,category:x.category,importance:x.importance,content:x.content,previous_hash:x.previous_hash});
+ const rec={id:crypto.randomUUID(),timestamp:new Date().toISOString(),category:'project',importance:8,content:'Canonical server-backed memory',previous_hash:'GENESIS'};rec.hash=crypto.createHash('sha256').update(canonical(rec)).digest('hex');
+ r=await request(18767,'POST','/api/pltms',{version:'1.0',records:[rec]});assert.equal(r.status,200);assert.equal(r.body.integrity.ok,true);
+ r=await request(18767,'GET','/api/pltms');assert.equal(r.body.records.length,1);assert.equal(r.body.integrity.ok,true);
+ const bad={version:'1.0',records:[{...rec,content:'tampered'}]};r=await request(18767,'POST','/api/pltms',bad);assert.equal(r.status,409);
+ r=await request(18767,'POST','/api/learning',{objective:'predict',prediction:'A',outcome:'B',feedback:'Revise evidence check',score:2});assert.equal(r.status,201);
+ r=await request(18767,'GET','/api/learning');assert.equal(r.body.records.length,1);
+ r=await request(18767,'POST','/api/continuity/checkpoint',{});assert.equal(r.status,201);assert.equal(r.body.checkpoint.pltms_records,1);assert.equal(r.body.checkpoint.learning_records,1);
+ gs.kill('SIGTERM');await wait(200);gs=await startServer(true);
+ r=await request(18767,'POST','/api/openminion/turn',{task:'Review this test project'});assert.equal(r.status,403,'per-turn attestation is mandatory');
+ r=await request(18767,'POST','/api/openminion/turn',{task:'Review this test project',operator_attested:true});assert.equal(r.status,200);assert.equal(r.body.final_text,'Mock OpenMinion response');assert.equal(r.body.trace_id,'mock-trace-1');
+ r=await request(18767,'GET','/api/continuity/status');assert.equal(r.body.service,'Genesis 6.0 · OpenMinion bridge');assert.equal(r.body.pltms_integrity.ok,true);
+ r=await request(18767,'GET','/api/pltms');assert.equal(r.body.records.length,1,'canonical PLTMS survives restart');
+ r=await request(18767,'GET','/api/learning');assert.equal(r.body.records.length,1,'learning observations survive restart');
+ r=await request(18767,'GET','/api/continuity/checkpoints');assert.equal(r.body.checkpoints[0].integrity,'verified');
+ console.log('GENESIS 6.0 TESTS: PASS');
+ console.log('Browser JavaScript syntax: PASS');
+ console.log('OpenMinion bridge: loopback status, default-off policy, explicit enable and mock turn: PASS');
+ console.log('Canonical PLTMS server storage, chain validation and tamper rejection: PASS');
+ console.log('Prediction/outcome/feedback learning ledger: PASS');
+ console.log('Checkpoint includes PLTMS and learning observations: PASS');
+ }catch(e){console.error(e);process.exitCode=1;}finally{if(gs)gs.kill('SIGTERM');mock.close();await wait(150);fs.rmSync(dataDir,{recursive:true,force:true});}})();

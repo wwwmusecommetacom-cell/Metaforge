@@ -1,0 +1,12 @@
+{
+  "name": "genesis-continuity-engine",
+  "version": "6.0.0",
+  "private": true,
+  "description": "Local-first research workbench with OpenMinion bridge, server-backed memory and evidence-based learning",
+  "runtime": "Node.js >=18",
+  "dependencies": {},
+  "scripts": {
+    "start": "node genesis-server.cjs",
+    "test": "node smoke-test.cjs && node genesis3-test.cjs && node genesis4-test.cjs && node genesis5-test.cjs && node genesis6-test.cjs"
+  }
+}
