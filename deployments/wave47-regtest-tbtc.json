@@ -1,0 +1,50 @@
+{
+  "wave": 47,
+  "kind": "regtest->WrappedTBTC max play bridge",
+  "network": "monadTestnet",
+  "chainId": 10143,
+  "wrappedTBTC": "0xe9c0750d1ae13afb91b13b1b2600cc54d1a17632",
+  "recipient": "0xF7E81DA77fb51379f16c043C1AF00916F5CD2aFa",
+  "regtest": {
+    "mode": "simulated (bitcoind absent on VM)",
+    "blocks_mined": 101,
+    "mined_btc": 5050,
+    "spendable_btc": 50,
+    "locked_btc": 50,
+    "locked_sats": 5000000000,
+    "confirmations": 6,
+    "simulated_lock_txid": "c86b1403e2ce8dc2666e9bd0e8c0d3e4114a4e43fdb2fc09c14ec5fd3d3fc5bc"
+  },
+  "mint_tx": "0x2d7a22e7d34545e7e91081fd648b21f1177ad79419073f6eedfc3eb4c1bedf9c",
+  "receipt_status": "verified 2026-12-26: status 0x1, block 0x573fa34, gasUsed 0x493e0",
+  "supply_before_sats": "0",
+  "balance_before_sats": "0",
+  "expected_supply_after_sats": "5000000000",
+  "quorum": 1,
+  "requiredConfirmations": 3,
+  "mon_balance_before": "13.35294429",
+  "explorer": "https://testnet.monadexplorer.com/tx/0x2d7a22e7d34545e7e91081fd648b21f1177ad79419073f6eedfc3eb4c1bedf9c",
+  "honest": "regtest worthless/unlimited; wtBTC testnet play, no value, not Doug's Base $TBTC, not for sale, no mainnet",
+  "dest_testnets_pending_faucet": {
+    "polygonAmoy": {
+      "chainId": 80002,
+      "balance": "0",
+      "faucet": "https://faucet.polygon.technology",
+      "wrappedTBTC": null
+    },
+    "baseSepolia": {
+      "chainId": 84532,
+      "balance": "0",
+      "faucet": "https://www.coinbase.com/faucets/base-ethereum-sepolia-faucet",
+      "wrappedTBTC": null
+    },
+    "sepolia": {
+      "chainId": 11155111,
+      "balance": "0",
+      "faucet": "https://cloud.google.com/application/web3/faucet/ethereum/sepolia",
+      "wrappedTBTC": null
+    }
+  },
+  "supply_after_sats": "5000000000",
+  "balance_after_sats": "5000000000"
+}
