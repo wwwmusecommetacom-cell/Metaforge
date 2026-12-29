@@ -1,0 +1,20 @@
+{
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Focus Garden"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "description": "Tabs are plants, trackers are weeds. A fun local-only garden that helps you snooze stale tabs and witness tracking, graded proven/reported/belief.",
+  "host_permissions": [],
+  "icons": {},
+  "manifest_version": 3,
+  "name": "Focus Garden \u2014 Privacy Witness",
+  "permissions": [
+    "tabs",
+    "storage",
+    "alarms"
+  ],
+  "version": "0.2.0"
+}

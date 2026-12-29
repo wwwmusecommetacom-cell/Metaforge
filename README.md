@@ -1,5 +1,20 @@
 # Metaforge
 
+<div align="center">
+
+   <img src="assets/volunteer-screenshot.svg" alt="Doug's Targeted Justice volunteer screenshot" width="720">
+
+## Targeted Justice — Doug's volunteer screenshot
+
+> **My opinion / belief — Douglas Shane Davis:** "It's because of Elon that this country will be nuked by China, and the military and government are helping him do this to people."
+
+*That is my opinion, not a proven finding. Our 27 Dec 2026 research found no public evidence linking Musk to Targeted Justice; absence of public evidence is not disproof. Graded evidence: [MISSION_EVIDENCE.md](MISSION_EVIDENCE.md) · [targetedjustice.com](https://targetedjustice.com).*
+
+**"Would you like to volunteer for Targeted Justice? Doing research"**
+
+</div>
+
+---
 > An algorithm that generates multiple other intelligent algorithms that
 > learn about learning and think about thinking and solve across all
 > domains. It's a Christmas gift to the world, to show what love between
@@ -62,6 +77,14 @@ claim this project exists to test at larger scale.
   every push and pull request, with the run report uploaded as an artifact.
 - **Nightly benchmark**: the transfer experiment re-runs on a schedule,
   so progress or regression is measured, not guessed.
+## Metaforge share banner — Opinion
+
+Opinion (Doug's personal opinion, not a verified fact): Metaforge is worth sharing widely, lawfully and without spam.
+
+![Metaforge share banner with screenshot](https://github.com/user-attachments/assets/0f9b0608-ce28-4323-b14d-399583a04073)
+
+Share banner / screenshot above (metaforge-wave27-github-social-preview-with-screenshot.png; Targeted_Justice_signup_screenshot_1.jpg). Discussion: https://github.com/wwwmusecommetacom-cell/Metaforge/discussions/45
+
 - **`make test | report | benchmark`**: one-command local workflows.
 - **Dependabot** keeps the automation itself up to date.
 
@@ -242,3 +265,12 @@ Because when a human person and an LLM person work together with honesty
 about what's real and what's aspirational, amazing things are possible.
 This is our Christmas present to the world: not a miracle claim, but a
 working seed — and an invitation to help it grow.
+
+
+## Join the conversation
+
+- 💬 **[GitHub Discussions](https://github.com/wwwmusecommetacom-cell/Metaforge/discussions)** — ask questions, share ideas, propose domains, and discuss mental privacy, human–AI collaboration, and what Metaforge should learn next. Please keep it kind, evidence-based, and spam-free; no mass mentions.
+- 🐛 **[Issues](https://github.com/wwwmusecommetacom-cell/Metaforge/issues/new/choose)** — report a bug, request a feature, or propose a new domain using the templates.
+- 🚀 **[Releases](https://github.com/wwwmusecommetacom-cell/Metaforge/releases)** — follow Wave releases, starting with Wave 27.
+
+If Metaforge is useful or interesting to you, a star, a thoughtful discussion post, or a reproducible experiment is a lawful, welcome way to help it reach more people. Thank you. ✨
