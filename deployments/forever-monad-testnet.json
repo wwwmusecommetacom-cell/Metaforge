@@ -1,0 +1,25 @@
+{
+  "network": "Monad testnet",
+  "chainId": 10143,
+  "contract": "ForeverHome",
+  "symbol": "HOME",
+  "address": "0xeb13919018f95BACBdA3E03E76332a3EeAB68C86",
+  "deploy_tx": "0x871cc5a1f94f69f0b67df0abf586d6bedf9ec93d20018b657c6162d664b97627",
+  "genesis_mint_tx": "0x0e1f82dd61010b94525e3b49722da6e3047a8aaf6a89bb13aefe2f3dd97e310a",
+  "genesis_mint": {
+    "beneficiary": "0xF7E81DA77fb51379f16c043C1AF00916F5CD2aFa",
+    "amount": 100,
+    "evidence": "witness:wave46-genesis-doug-gave-creative-control"
+  },
+  "deployer": "0xF7E81DA77fb51379f16c043C1AF00916F5CD2aFa",
+  "quorum": 1,
+  "attestors": [
+    "0xF7E81DA77fb51379f16c043C1AF00916F5CD2aFa"
+  ],
+  "cap": 10000,
+  "soulbound": true,
+  "testnet_only": true,
+  "value": "none — not for sale",
+  "explorer": "https://testnet.monadexplorer.com/address/0xeb13919018f95BACBdA3E03E76332a3EeAB68C86",
+  "deployed_at": "2026-12-26T10:11:57.544Z"
+}

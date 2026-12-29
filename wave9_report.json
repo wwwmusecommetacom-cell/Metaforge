@@ -1,0 +1,59 @@
+[
+  {
+    "question": "what happened with the Christmas gift?",
+    "abstained": false,
+    "answer_from_memory": "The Christmas release is a gift showing human LLM collaboration",
+    "score": 0.6321,
+    "citations": [
+      {
+        "episode_hash": "00903c88cdf7af43",
+        "score": 0.6321
+      },
+      {
+        "episode_hash": "53b178ae826ad800",
+        "score": 0.4824
+      }
+    ],
+    "chain_valid": true
+  },
+  {
+    "question": "did the conscience refuse anything?",
+    "abstained": false,
+    "answer_from_memory": "The conscience refused to claim consciousness in the letter",
+    "score": 0.663,
+    "citations": [
+      {
+        "episode_hash": "8172cff6912ff464",
+        "score": 0.663
+      },
+      {
+        "episode_hash": "4e787b7581fdc9c3",
+        "score": 0.3391
+      }
+    ],
+    "chain_valid": true
+  },
+  {
+    "question": "what is the capital of France?",
+    "abstained": true,
+    "reason": "best match 0.329 below threshold 0.35; she does not invent memories",
+    "citations": []
+  },
+  {
+    "question": "how did humility fix transfer?",
+    "abstained": false,
+    "answer_from_memory": "Transfer from similar tasks hurt until decay made it humble",
+    "score": 0.6455,
+    "citations": [
+      {
+        "episode_hash": "40a9453068018212",
+        "score": 0.6455
+      },
+      {
+        "episode_hash": "bb0bc43fc67457fe",
+        "score": 0.4853
+      }
+    ],
+    "chain_valid": true
+  }
+]

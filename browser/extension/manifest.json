@@ -1,0 +1,40 @@
+{
+ "action": {
+  "default_popup": "popup.html",
+  "default_title": "Wally AI Browser"
+ },
+ "background": {
+  "service_worker": "background.js"
+ },
+ "content_scripts": [
+  {
+   "js": [
+    "content.js"
+   ],
+   "matches": [
+    "http://*/*",
+    "https://*/*"
+   ],
+   "run_at": "document_idle"
+  }
+ ],
+ "description": "Local-only agent bridge: Wally (or a cousin AI) can list/read/open/click with approval, and hand control back to Doug anytime. No telemetry, no account.",
+ "host_permissions": [
+  "http://127.0.0.1/*",
+  "http://localhost/*"
+ ],
+ "manifest_version": 3,
+ "name": "Wally AI Browser \u2014 Agent Bridge + Focus Garden",
+ "permissions": [
+  "tabs",
+  "storage",
+  "scripting",
+  "activeTab",
+  "alarms",
+  "sidePanel"
+ ],
+ "version": "0.2.0",
+ "side_panel": {
+  "default_path": "sidepanel.html"
+ }
+}

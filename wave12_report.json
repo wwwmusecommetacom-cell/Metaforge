@@ -1,0 +1,29 @@
+{
+  "seeds": 15,
+  "held_out_domain": "chirp",
+  "training_domains": 6,
+  "fresh": {
+    "mean": 0.9968,
+    "median": 0.997
+  },
+  "pooled_raw": {
+    "mean": 0.9723,
+    "median": 0.997
+  },
+  "pooled_humble": {
+    "mean": 0.9539,
+    "median": 0.997
+  },
+  "pooled_raw_vs_fresh": {
+    "mean_diff": -0.0245,
+    "wins": 1,
+    "losses": 2,
+    "ties": 12
+  },
+  "pooled_humble_vs_fresh": {
+    "mean_diff": -0.0429,
+    "wins": 1,
+    "losses": 4,
+    "ties": 10
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "wave": 44,
+  "kind": "MetaforgeBridgeLock",
+  "network": "monadTestnet",
+  "chainId": 10143,
+  "address": "0x66cc312d18cc7458762bb7e11d6117890f6c08e5",
+  "gasExchange": "0x1aa5a959a9e5d92384dcbbaabb2c25cc451c4731",
+  "owner": "0xF7E81DA77fb51379f16c043C1AF00916F5CD2aFa",
+  "validators": [
+    "0xF7E81DA77fb51379f16c043C1AF00916F5CD2aFa"
+  ],
+  "quorum": 1,
+  "mftc": "0x4ca78526a702fbcad996ae8905e9fb672ce57b5c",
+  "testnetOnly": true,
+  "deployedAt": "2026-12-26T10:07:48.188Z",
+  "htlc": "0xa389a41c025ab1d61187ea9a0579762a8545d4bc",
+  "wrappedTBTC": "0xe9c0750d1ae13afb91b13b1b2600cc54d1a17632",
+  "btcTestnet4": {
+    "requiredConfirmations": 3
+  }
+}

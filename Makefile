@@ -88,3 +88,15 @@ gemma:
 
 wave6:
 	python3 wave6_power.py
+
+wave9:
+	python3 wave9_neural_live.py
+
+wave10:
+	python3 wave10_unified_mind.py
+
+wave11:
+	python3 wave11_epic.py
+
+wave12:
+	python3 wave12_federation_live.py

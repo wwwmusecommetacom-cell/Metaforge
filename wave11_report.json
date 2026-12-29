@@ -1,0 +1,54 @@
+{
+  "history": [
+    {
+      "round": 0,
+      "best_fitness": 0.9828,
+      "best_config": {
+        "epsilon": 0.224,
+        "steering": true
+      }
+    },
+    {
+      "round": 1,
+      "best_fitness": 0.9828,
+      "best_config": {
+        "epsilon": 0.224,
+        "steering": true
+      }
+    },
+    {
+      "round": 2,
+      "best_fitness": 0.9828,
+      "best_config": {
+        "epsilon": 0.224,
+        "steering": true
+      }
+    },
+    {
+      "round": 3,
+      "best_fitness": 0.9828,
+      "best_config": {
+        "epsilon": 0.224,
+        "steering": true
+      }
+    },
+    {
+      "round": 4,
+      "best_fitness": 0.9828,
+      "best_config": {
+        "epsilon": 0.224,
+        "steering": true
+      }
+    },
+    {
+      "round": 5,
+      "best_fitness": 0.9828,
+      "best_config": {
+        "epsilon": 0.224,
+        "steering": true
+      }
+    }
+  ],
+  "improvement": 0.0,
+  "honesty_note": "compounding self-improvement measured on held-out fitness; bounded depth, diminishing returns expected and reported; infinite power is an aspiration, not a claim"
+}

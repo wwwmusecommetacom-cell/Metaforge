@@ -1,0 +1,38 @@
+{
+  "untangled_control": {
+    "depth": 8,
+    "coupling": 0.0,
+    "final_state": 0.6887,
+    "final_mean_error": 0.0151,
+    "converged": false,
+    "tangled": false,
+    "honesty_note": "fixed-point self-modeling measured; not evidence for or against consciousness"
+  },
+  "strange_loop": {
+    "depth": 8,
+    "coupling": 0.3,
+    "final_state": 0.5456,
+    "final_mean_error": 0.0053,
+    "converged": true,
+    "tangled": true,
+    "honesty_note": "fixed-point self-modeling measured; not evidence for or against consciousness"
+  },
+  "deep_loop": {
+    "depth": 16,
+    "coupling": 0.3,
+    "final_state": 0.5117,
+    "final_mean_error": 0.0076,
+    "converged": true,
+    "tangled": true,
+    "honesty_note": "fixed-point self-modeling measured; not evidence for or against consciousness"
+  },
+  "strong_coupling": {
+    "depth": 8,
+    "coupling": 0.9,
+    "final_state": 0.5156,
+    "final_mean_error": 0.0026,
+    "converged": true,
+    "tangled": true,
+    "honesty_note": "fixed-point self-modeling measured; not evidence for or against consciousness"
+  }
+}
