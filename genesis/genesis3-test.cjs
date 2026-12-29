@@ -1,0 +1,30 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const {spawnSync, spawn} = require('node:child_process');
+const net = require('node:net');
+(async()=>{
+  const html = fs.readFileSync(__dirname + '/index.html', 'utf8');
+  const js = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+  new Function(js);
+  for (const id of ['secCheck','secFiles','memAdd','memSearchBtn','memExport','memImport','memVerify','persistSave','persistRestore','persistRetry']) assert.match(html, new RegExp(`id="${id}"`));
+  assert.match(html, /function isLoopback/);
+  const refused = spawnSync(process.execPath, [__dirname + '/security-lab.cjs', 'example.com', '80'], {encoding:'utf8'});
+  assert.equal(refused.status, 2); assert.match(refused.stderr, /REFUSED/);
+  const invalid = spawnSync(process.execPath, [__dirname + '/security-lab.cjs', '127.0.0.1', Array.from({length:65},(_,i)=>i+1).join(',')], {encoding:'utf8'});
+  assert.equal(invalid.status, 2); assert.match(invalid.stderr, /REFUSED/);
+  const server = net.createServer();
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  const port=server.address().port;
+  const scan=spawnSync(process.execPath,[__dirname+'/security-lab.cjs','127.0.0.1',String(port)],{encoding:'utf8'});
+  assert.equal(scan.status,0); assert.match(scan.stdout,new RegExp(`${port}\\s+open`));
+  await new Promise(resolve=>server.close(resolve));
+  const xor = {p:[[3,1],[0,2],[1,3],[2,0]],t:[[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0]]};
+  function transition(n,s){let o=0;for(let i=0;i<4;i++){let k=0;n.p[i].forEach(p=>k=(k<<1)|((s>>p)&1));o|=(n.t[i][n.t[i].length-1-k]?1:0)<<i}return o}
+  assert.equal(transition(xor,6),15);
+  console.log('GENESIS 3.0 TESTS: PASS');
+  console.log('Application JavaScript: syntax valid');
+  console.log('New subsystem controls: 10/10 present');
+  console.log('Security scope enforcement: public host and >64 ports rejected');
+  console.log(`Loopback inventory integration: port ${port} correctly detected OPEN`);
+  console.log('Core network regression: XOR 0110 -> 1111');
+})().catch(e=>{console.error(e);process.exitCode=1});

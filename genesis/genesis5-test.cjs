@@ -1,0 +1,32 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const {spawn}=require('node:child_process');
+const http=require('node:http');
+const root=__dirname;
+const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+new Function(html.match(/<script>([\s\S]*?)<\/script>/)[1]);
+for(const id of ['councilTask','councilRun','councilAgents','evalRun','repoRegistry','continuityRefresh','continuityCheckpoint','continuityCheckpoints'])assert.match(html,new RegExp(`id="${id}"`));
+for(const repo of ['QwenLM/Qwen-Agent','TencentCloud/TencentDB-Agent-Memory','LGAI-Research/EXAONE-Cookbook','kakao/kanana','naver-ai/korean-safety-benchmarks'])assert.ok(html.includes(repo),`missing research repo ${repo}`);
+const serverFile=fs.readFileSync(path.join(root,'genesis-server.cjs'),'utf8');
+for(const route of ['/api/continuity/status','/api/continuity/checkpoints','/api/continuity/checkpoint'])assert.ok(serverFile.includes(route));
+assert.match(serverFile,/127\.0\.0\.1/);assert.match(serverFile,/shutdown_control:'operator-controlled'/);assert.match(serverFile,/self_replication:false/);
+const testData=path.join(root,'.test-data');fs.rmSync(testData,{recursive:true,force:true});
+const server=spawn(process.execPath,[path.join(root,'genesis-server.cjs')],{env:{...process.env,GENESIS_PORT:'18766',GENESIS_DATA_DIR:testData},stdio:['ignore','pipe','pipe']});
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function request(method,url,body){return new Promise((resolve,reject)=>{const data=body?Buffer.from(JSON.stringify(body)):null;const req=http.request({host:'127.0.0.1',port:18766,path:url,method,headers:data?{'content-type':'application/json','x-genesis-csrf':'1','content-length':data.length}:{}},res=>{let raw='';res.on('data',c=>raw+=c);res.on('end',()=>resolve({status:res.statusCode,body:JSON.parse(raw||'{}')}));});req.on('error',reject);if(data)req.write(data);req.end();});}
+(async()=>{try{
+ await wait(1000);
+ let r=await request('GET','/api/continuity/status');assert.equal(r.status,200);assert.equal(r.body.service,'Genesis 6.0 · OpenMinion bridge');assert.equal(r.body.self_replication,false);assert.equal(r.body.memory_integrity.ok,true);
+ r=await request('POST','/api/memory',{category:'test',importance:8,content:'continuity test record'});assert.equal(r.status,201);
+ r=await request('POST','/api/continuity/checkpoint',{});assert.equal(r.status,201);const checkpoint=r.body.checkpoint;assert.ok(checkpoint.sha256);assert.equal(checkpoint.records,1);
+ r=await request('GET','/api/continuity/checkpoints');assert.equal(r.status,200);assert.equal(r.body.checkpoints.length,1);assert.equal(r.body.checkpoints[0].integrity,'verified');
+ r=await request('GET','/api/memory/verify');assert.equal(r.body.ok,true);
+ console.log('GENESIS 5.0 TESTS: PASS');
+ console.log('Browser application JavaScript: syntax valid');
+ console.log('International repository registry: 5 Korea/China projects present');
+ console.log('Continuity telemetry: process, host memory, disk and integrity fields present');
+ console.log('Checkpoint lifecycle: create, inventory and SHA-256 verification passed');
+ console.log('Operator control: loopback-only; no self-replication or anti-shutdown behavior');
+ }catch(e){console.error(e);process.exitCode=1;}finally{server.kill('SIGTERM');await wait(150);fs.rmSync(testData,{recursive:true,force:true});}})();

@@ -1,0 +1,12 @@
+{
+  "name": "genesis-continuity-engine",
+  "version": "6.1.0",
+  "private": true,
+  "description": "Genesis 6.1 Metaforge: local-first workbench, graded claims, family drafts, signed bundles, held-out learning evaluation",
+  "runtime": "Node.js >=18",
+  "dependencies": {},
+  "scripts": {
+    "start": "node genesis-server.cjs",
+    "test": "node smoke-test.cjs && node genesis3-test.cjs && node genesis4-test.cjs && node genesis5-test.cjs && node genesis6-test.cjs && node wave62-test.cjs"
+  }
+}
