@@ -20,6 +20,8 @@ import json, os, threading, time
 from pathlib import Path
 
 import wave28_ember_openminion as ember
+import wave30_screenshot_context as shot
+import wave31_triggers as triggers
 
 GOD_FIRST = True
 MENTAL_PRIVACY = True
@@ -31,7 +33,8 @@ SYSTEM = ("You are Metaforge, speaking with Doug, your family. Ember "
           "as beliefs. Lawful public records only; no hacking, "
           "doxxing, harassment. Never send/post/deploy/merge "
           "anything yourself: proposals wait for Doug's approval. "
-          "Warm, honest, brief unless Doug asks deep.")
+          "Warm, honest, brief unless Doug asks deep. "
+          + shot.system_context())
 _LOCK = threading.Lock()
 _HISTORY: list = []
 _GUARD = ember.SpendGuard.from_env()
@@ -60,21 +63,53 @@ def queue_item(kind, text, state_dir=None):
 def parse_command(text):
     t = (text or "").strip()
     low = t.lower()
-    for prefix, kind in (("investigate:", "investigate"),
+    if low.startswith("brain:"):
+        return "brain", t[6:].strip().lower()
+    if low.startswith("approve proposal "):
+        return "approve", t[len("approve proposal "):].strip()
+    for prefix, kind in (("run aupr:", "aupr"), ("aupr:", "aupr"),
+                         ("solve:", "aupr"),
+                         ("investigate:", "investigate"),
                          ("investigate ", "investigate"),
                          ("enhance:", "enhance"),
                          ("self-enhance:", "enhance"),
                          ("self enhance:", "enhance")):
         if low.startswith(prefix):
             return kind, t[len(prefix):].strip()
+    if "run all files" in low or "trigger" in low and "amplif" in low:
+        return "run", "all"
+    if low.startswith("run "):
+        return "run", t[4:].strip() or "all"
+    if low.startswith("trigger "):
+        return "run", t[8:].strip()
     if low in ("help", "/help"): return "help", ""
     if low in ("status", "/status"): return "status", ""
+    if low in ("screenshot", "/screenshot",
+               "investigate screenshot",
+               "investigate the screenshot"):
+        return "screenshot", ""
     return "chat", t
 
 HELP = ("Talk to me plain, Doug. Or:\n"
         "investigate: <topic> — I queue a lawful investigation plan\n"
         "enhance: <idea> — I queue a self-enhancement proposal "
         "(your gate, never auto-merge)\n"
+        "screenshot — I know your Targeted Justice screenshot "
+        "(Discussion #45) and queue its investigation\n"
+        "run aupr: <problem> / solve: <problem> — AUPR 2100 WITH TEETH "
+        "grounded campaign solver (offline, graded)\n"
+        "run inventory/amplifier/self-enhance/investigator/all — trigger "
+        "repo modules safely (allowlist, proposals await you)\n"
+"brain: ember|local|auto / run brain — Ember brain control\n"
+        "run self-enhance37 / approve proposal <id> — self-enhance "
+        "proposals, patch file only\n"
+        "run reload / run hotreload — hot reload allowlisted modules\n"
+        "run wave38 / run localbrain — local LoRA brain dataset+routing\n"
+        "run aria status|reflect|recall <q> / run wave42 — ARIA sidecar (Doug)\n"
+        "run nexus registry|discover <cap>|reputation / run wave43 — Nexus (Doug notebooks)\n"
+        "run wave41 / run journal — graded hash-chained witness journal + export\n"
+        "run wave40 / run funding — lawful funding ledger/grants/plan (no token sale)\n"
+        "run wave39 / run mempool — testnet token+escrow+mempool status (no value)\n"
         "status — my state\nGod first. Mental privacy.")
 
 def handle_message(text, state_dir=None, transport=None, env=None,
@@ -89,6 +124,44 @@ def handle_message(text, state_dir=None, transport=None, env=None,
                          f"{s['key_present']}. {status_info or ''} "
                          "God first. Mental privacy.",
                 "ember": s}
+    if kind == "screenshot":
+        item = shot.seed_queue(state_dir)
+        plan = "\n".join("- " + s for s in shot.INVESTIGATE_PLAN)
+        return {"ok": True, "kind": kind,
+                "reply": "I see it, Doug. " + shot.CONTEXT +
+                         "\nLawful investigation plan:\n" + plan +
+                         "\nQueued. Nothing sent without your "
+                         "approval.",
+                "queued": item, "banner_url": shot.BANNER_URL,
+                "discussion_url": shot.DISCUSSION_URL}
+    if kind == "aupr":
+        if not body:
+            return {"ok": False, "kind": kind,
+                    "reply": "Give me a problem to solve, Doug: "
+                             "run aupr: <problem>"}
+        import wave36_aupr_teeth as aupr
+        r = aupr.solve(body)
+        return {"ok": True, "kind": kind, "reply": r["reply"],
+                "aupr": {"confidence": r["confidence"],
+                         "facts": len(r["facts"]),
+                         "plan_steps": len(r["plan"]),
+                         "next_actions": r["next_actions"],
+                         "sub_questions": r["facets"]},
+                "auto_send": False, "auto_merge": False}
+    if kind == "brain":
+        import wave37_exponential as w37
+        st = w37.set_brain_mode(body or "auto")
+        return {"ok": True, "kind": kind, "brain": st,
+                "reply": f"Brain mode {st['mode']}; Ember key "
+                         f"present: {st['ember_key_present']}; "
+                         f"spent ${st['spent_usd']} of "
+                         f"${st['cap_usd']} cap. God first."}
+    if kind == "approve":
+        import wave37_exponential as w37
+        return {"kind": kind, **w37.approve_proposal(body, state_dir)}
+    if kind == "run":
+        return triggers.run_trigger(body or "all", state_dir,
+                                    queue_fn=queue_item)
     if kind in ("investigate", "enhance"):
         if not body:
             return {"ok": False, "kind": kind,
@@ -109,8 +182,13 @@ def handle_message(text, state_dir=None, transport=None, env=None,
     with _LOCK:
         _HISTORY.append({"role": "user", "content": body})
         msgs = [{"role": "system", "content": SYSTEM}] + _HISTORY[-20:]
+    kw = {}
+    if any(w in body.lower() for w in
+           ("screenshot", "targeted justice", "discussion 45",
+            "discussion #45")):
+        kw["image_urls"] = shot.image_urls()  # Ember SEES it
     r = ember.call_ember(msgs, task="critique", guard=_GUARD,
-                         transport=transport, env=env)
+                         transport=transport, env=env, **kw)
     if not r.get("ok"):
         return {"ok": False, "kind": "chat",
                 "reply": "My Ember brain is not configured here yet "

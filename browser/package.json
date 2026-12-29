@@ -1,0 +1,1 @@
+{"description":"Agent-controllable Chromium extension + local bridge Wally can drive and hand back to Doug","engines":{"node":">=18"},"name":"wally-ai-browser","private":true,"scripts":{"cli":"node bridge/cli.js","start":"node bridge/server.js","test":"node --test tests/*.js"},"type":"commonjs","version":"0.1.0"}
